@@ -7,6 +7,6 @@ Heute erwecken wir die Vektor-Fachwerke aus Termin 03 statisch zum Leben! Wir le
 
 **Ablauf & Übungsaufgaben:**
 * 🎤 **Showcase T06:** Zwei ausgewählte Teams präsentieren ihre Multithreading-Benchmarks und Speedup-Messungen am Beamer.
-* **Stufe 1 (Basisaufgabe):** Aufstellen der Elementmatrix und Cholesky-Lösung für einen 3-Knoten-Kragträger mit Vergleich gegen geschlossene Handrechnung.
-* 🏭 **Stufe 2 – Track A (Industrie):** *Portalkran-Verformung unter Wanderlast* – Verschiebung mit Überhöhung, Nachweis des globalen Kräftegleichgewichts und Spannungs-Farbcodierung.
+* **Stufe 1 (Basisaufgabe):** Berechnung der Stabnormalkräfte und Visualisierung von Auflager- und Kraftpfeilen am 3-Knoten-Dreiecksträger, Modellierung eines 5-Knoten-Auslegerkrans mit analytischen Referenzwerten sowie Singularitäts-Test und Verifikation über automatisierte Unit-Tests.
+* 🏭 **Stufe 2 – Track A (Industrie):** *Portalkran-Verformung unter Wanderlast* – Verschiebung mit Überhöhung, Spannungs-Farbcodierung, rechnerischer Euler-Knicknachweis und Nachweis des globalen Kräftegleichgewichts.
 * 🎮 **Stufe 2 – Track B (Game):** *„Bridge Constructor Physics Engine“* – Kontinuierliche Cholesky-Berechnung bei LKW-Überfahrt mit Stabbruch bei Grenzlast und animiertem Einsturz.

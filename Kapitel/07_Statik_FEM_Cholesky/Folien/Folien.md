@@ -7,21 +7,22 @@ paginate: true
 math: mathjax
 ---
 
+<!-- _class: title -->
 <!-- _paginate: false -->
 <!-- _header: "" -->
 <!-- _footer: "" -->
 
-![bg right](./Titelbild.jpg)
+![bg](./Titelbild.jpg)
 
 # Kapitel 7: Statische Modelle
 
 Dieses Kapitel umfasst die folgenden Abschnitte:
 
-- 7.1: Einführung und historische Entwicklung
-- 7.2: Das ideale Fachwerk in 2D
-- 7.3: Das elastische Fachwerk in 2D
-- 7.4: Erweiterung der Berechnungsmodelle auf 3D
-- 7.5: Programmtechnische Umsetzung
+- 7.1: Statisches Gleichgewicht & Ideales Fachwerk
+- 7.2: Kinematik & Elementsteifigkeit $\mathbf{K}_e$
+- 7.3: Globales System, Blockpartitionierung & Cholesky
+- 7.4: Erweiterung auf 3D & Nichtlineare Gleichungssysteme
+- 7.5: C#-Umsetzung in `TrussFemSolver` & Verheiratung mit T03
 
 ---
 
@@ -34,42 +35,42 @@ Präsentation der Hausübung aus Termin 06 (**Stufe 1: Basisaufgabe** + **Stufe 
 <div class="columns">
 <div class="two">
 
-#### Stufe 2 – Track A: Monte-Carlo-Toleranzanalyse (Industrie)
-- Getriebe-Passungsspiel mit Maßketten
-- $10\,000\,000$ Bauteile parallel berechnet
+#### Track A: Toleranzanalyse (Industrie)
+- Maßketten-Simulation ($10^7$ Baugruppen)
 - Datenparallelität mit `Parallel.For` & TPL
-- Thread-sichere Aggregation (`Interlocked` / lokal)
-- *Code-Defense:* Skalierung & UI-Entkopplung
+- Thread-sichere Aggregation (`Interlocked`)
+- Amdahl-Skalierung & `Stopwatch`-Profil
+- *Code-Defense:* Cache-Lines & UI-Freigabe
 
 </div>
 <div class="two">
 
-#### Stufe 2 – Track B: Boids & Zombie-Horde (Game)
-- Schwarm-Simulation à la Craig Reynolds
-- $50\,000+$ Boids mit Nachbarschaftssuche
-- CPU-Skalierung: Von 12 FPS auf flüssige 60 FPS
-- Asynchroner Task-Loop mit `CancellationToken`
-- *Code-Defense:* Race Conditions & Not-Aus-Stresstest
+#### Track B: Boids & Zombie-Horde (Game)
+- Craig-Reynolds-Schwarm ($50\,000+$ Agenten)
+- Double-Buffering gegen Race Conditions
+- Skalierung von 12 FPS auf flüssige 60 FPS
+- Asynchrone UI via `IProgress<T>` & TPL
+- *Code-Defense:* Abbruch & Thread-Sicherheit
 
 </div>
 </div>
 
-> **Code-Defense (Säule 2b, 20 %):** Live-Vorführung am Beamer. Stresstest des kooperativen Not-Aus-Abbruchs (`CancellationToken`) unter Volllast.
+> **Code-Defense (Säule 2b, 20 %):** Live-Stresstest am Beamer: Wir prüfen kooperativen Not-Aus (`CancellationToken`), Thread-Sicherheit und Amdahl-Speedup direkt im Quellcode.
 
 ---
 
 <!-- _class: recap -->
 
-### Kontext & Einordnung: Von paralleler Infrastruktur zur gekoppelten Strukturmechanik
+### Kontext & Einordnung: Vom T03-Tragwerk zur FEM-Statik
 
 <div class="columns top">
 <div class="three">
 
-Mit **Termin 06** steht unser Unterbau – heute starten wir in die **4 Simulationsmodellarten (T07–T10)**:
+Mit **Termin 06** steht unsere Rechenbasis – nun folgen die **4 Simulationsmodellarten (T07–T10)**:
 
-- **Brücke zu T03 (2D-Canvas):** Unser Tragwerks-Editor exportierte bereits Knoten $(x, y)$, Stäbe und Lasten $\vec{F}$ als JSON – noch ohne Kräfte!
-- **Heute (1. Modellart: Statik):** Wir stellen die Steifigkeitsmatrix $\mathbf{K}$ auf und lösen $\mathbf{K} \cdot \mathbf{u} = \mathbf{f}$ via **Cholesky** (`Math.NET`).
-- **Ausblick:** Statik beschreibt das Gleichgewicht ($\sum \vec{F} = \mathbf{0}$) vor der Dynamik in T08–T10.
+- **Brücke zu T03:** Der 2D-Editor zeichnete Knoten, Stäbe und Lasten rein geometrisch – noch **ohne** Kräfte.
+- **Brücke zu T05:** Die SCARA-Kinematik invertieren wir am Ende per nichtlinearem Gleichungslöser.
+- **Heute (Statik):** Mit der **Finite-Elemente-Methode (FEM)** lösen wir $\mathbf{K}\mathbf{u} = \mathbf{f}$ via **Cholesky-Zerlegung**.
 
 </div>
 <div class="two">
@@ -79,976 +80,740 @@ Mit **Termin 06** steht unser Unterbau – heute starten wir in die **4 Simulati
 </div>
 </div>
 
+> **Ziel heute:** Dem geometrischen Tragwerk aus Termin 03 physikalische Elastizität, reale Kräfte und Verformungen einhauchen – vom einzelnen 2D-Stab bis zur schnellen Cholesky-Lösung und Kraftfluss-Visualisierung in C# (`Vorlage/TrussFemSolver.sln`).
+
 ---
-## 7.1: Einführung und historische Entwicklung
+
+![bg](./Illustrationen/Abschnitt_1.jpg)
+
+## 7.1: Statisches Gleichgewicht & Ideales Fachwerk
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
-- Brücke zu Termin 03 (2D-CAD) & 06 und Auftakt der 4 Modellarten
-- Definition eines statischen Modells
-- Das Fachwerk als Anwendungsbeispiel
-- Historischer Abriss der Fachwerktheorie
-- Typische Fragestellungen für die Modellierung
+- Statisches Gleichgewicht in Natur und Technik ($\sum \vec{F} = \vec{0}, \sum \vec{M} = \vec{0}$)
+- Bausteine und Annahmen des idealen 2D-Fachwerks
+- Schritt 1: Kräftegleichgewicht an einem konkreten Knoten mit Zahlen
+- Schritt 2: Das lineare Gleichungssystem (LGS) $\mathbf{A} \cdot \mathbf{s} = \mathbf{b}$ am 3-Knoten-Dreieck
+- Statische Bestimmtheit, Überbestimmtheit und kinematische Mechanismen
 
 ---
 
-### Was ist ein statisches Modell?
-
-- Beschreibt ein System im **Ruhezustand** (im mechanischen Gleichgewicht).
-- Alle wirkenden Kräfte und Momente kompensieren sich exakt zu Null:
-  $$\sum_{i=1}^n \vec{F}_i = \vec{0} \quad [\mathrm{N}] \qquad \text{und} \qquad \sum_{j=1}^m \vec{M}_j = \vec{0} \quad [\mathrm{N\cdot m}]$$
-- Das System ist **zeitunabhängig** ($\dot{\mathbf{x}} = \mathbf{0}$).
-- **Typische Fragestellung**: Welche Schnittkräfte ($S$) wirken in den Stäben eines Tragwerks und wie groß sind die elastischen Verformungen ($\mathbf{u}$) unter konstanter Nennlast?
-
----
-
-### Das Fachwerk als klassisches Beispiel
+### Ergebnis zuerst: Vom CAD-Entwurf zum Kräfteplan
 
 <div class="columns">
-<div>
+<div class="two">
 
-Ein **Fachwerk** ist ein Tragwerk, das aus einzelnen Stäben zusammengesetzt ist, die an ihren Enden durch Knoten (Gelenke) miteinander verbunden sind.
+Ein **statisches Modell** beschreibt ein System im Ruhezustand ($\dot{\mathbf{x}} = \mathbf{0}$):
 
-</div>
-<div>
+$$\sum_{i=1}^n \vec{F}_i = \vec{0}, \quad \sum_{j=1}^m \vec{M}_j = \vec{0}$$
 
-![](./Diagramme/Fachwerk_Topologie_2D.svg)
-
-</div>
-</div>
-
----
-
-### Historische Entwicklung
-
-- **Antike**: Römer nutzen grundlegende Prinzipien für Brücken und Aquädukte (Bögen, aber auch frühe Holzfachwerke).
-- **Mittelalter/Renaissance**: Bau von Dachstühlen in Kirchen und Kathedralen. Das Wissen ist rein empirisch (Erfahrungswissen).
-- **18. Jahrhundert**: Leonhard Euler leistet Pionierarbeit in der Balkentheorie und Stabilitätsanalyse (z.B. Knickung).
-- **19. Jahrhundert**: Das Zeitalter der Eisenbahn erfordert lange, stabile und leichte Brücken. Die Fachwerktheorie wird formalisiert.
-
----
-
-### Pioniere der Fachwerktheorie
-
-<div class="columns top">
-<div class="one">
-
-**Squire Whipple<br/>(1847)**
-- "A Work on Bridge Building"
-- Entwickelt als einer der ersten die korrekte mathematische Methode zur Berechnung der Kräfte in den Stäben eines Fachwerks (Ritter'sches Schnittverfahren, Knotenpunktverfahren).
+- **Praxis:** Druckstäbe (rot) vs. Zugstäbe (blau).
+- **Rechenziel:** Stabkräfte & grüne Lagerreaktionen.
+- **Lernweg:** Vom Gleichgewicht am Knoten über Elementmatrizen zum LGS.
 
 </div>
-<div class="one">
+<div class="three">
 
-**Karl Culmann & Luigi Cremona (ca. 1860)**
-- Entwickeln die **grafische Statik**.
-- Mit dem **Cremonaplan** können die Stabkräfte zeichnerisch ermittelt werden – eine geniale Methode für das Zeitalter ohne Computer.
-
-</div>
-<div class="one">
-
-**James Clerk Maxwell<br/>(1864)**
-- Führt das **Kräfteplanverfahren** ein und erkennt, dass die Stabkräfte als reziproke Figuren zum Lageplan des Fachwerks aufgefasst werden können.
+![](./Screenshots/FachwerkIdeal2D_Screenshot.png)
 
 </div>
 </div>
 
----
-
-### Fragestellungen an das Modell
-
-- **Stabilität**: Ist das Fachwerk unter der gegebenen Lagerung und Last statisch bestimmt und stabil?
-- **Interne Kräfte**: Welche Zug- oder Druckkraft wirkt in jedem einzelnen Stab? (Dimensionierung der Stäbe)
-- **Verformung**: Wie stark verschieben sich die Knoten unter der Last? (Nur mit elastischem Modell beantwortbar)
-- **Optimierung**: Wie kann das Fachwerk mit minimalem Materialeinsatz (Gewicht) für eine gegebene Last entworfen werden?
-
----
-## 7.2: Das ideale Fachwerk in 2D
-
-Dieser Abschnitt umfasst die folgenden Inhalte:
-
-- Annahmen und physikalische Grundlagen
-- Aufstellen des linearen Gleichungssystems (LGS)
-- Algorithmen zur Lösung des LGS
+> **Live-Ergebnis:** Farbcodierter Belastungsplan direkt aus Geometrie und Last.
 
 ---
 
-### Annahmen des idealen Fachwerks
-
-<div class="columns">
-<div>
-
-1.  Die Stäbe sind **gerade** und haben ein **vernachlässigbares Eigengewicht**.
-2.  Die Stäbe sind an ihren Enden durch **reibungsfreie Gelenke** (Knoten) verbunden.
-3.  Äußere Kräfte (Lasten) greifen **ausschließlich an den Knoten** an.
-
-**Folgerung**: In den Stäben treten nur **Normalkräfte** (Zug- oder Druckkräfte) in Längsrichtung auf, keine Biegemomente oder Querkräfte.
-
-</div>
-<div>
-
-**Modellelemente eines 2D-Fachwerks**:
-
-- **Knoten** (Gelenke)
-  - Geometrische Position $\vec{p}_i = (x_i, y_i)$
-- **Stäbe** (Verbindungselemente)
-  - Übertragen reine Normalkräfte
-  - *Gesucht*: Stabkräfte $S_j$ (Zug / Druck)
-- **Lasten** (Äußere Kräfte)
-  - Vektor $\vec{F}_{\text{ext}}$ mit Betrag, Richtung & Angriffspunkt an Knoten
-- **Lager** (Randbedingungen)
-  - Fixieren Freiheitsgrade
-  - *Gesucht*: Lagerreaktionskräfte ($A_x, A_y, C_y$)
-
-</div>
-</div>
-
----
-
-### Mathematische Beschreibung des Fachwerks
-
-Um das Fachwerk mathematisch zu beschreiben, definieren wir:
-
-1.  **Eine Menge von Knoten**: $N = \{n_1, n_2, ..., n_k\}$
-    - Jeder Knoten $n_i$ hat als Eigenschaften:
-        - Eine Position $\vec{p}_i = (x_i, y_i)$.
-        - Eine externe Kraft $\vec{F}_{ext,i}$ (kann auch $\vec{0}$ sein).
-        - Lagerbedingungen (z.B. fix in x/y, frei).
-
-2.  **Eine Menge von Stäben**: $R = \{r_1, r_2, ..., r_s\}$
-    - Jeder Stab $r_j$ verbindet zwei Knoten, z.B. $r_j = (n_a, n_b)$ mit $n_a, n_b \in N$.
-    - Jedem Stab ist eine unbekannte Stabkraft $S_j$ zugeordnet.
-
-Ziel ist es, die Stabkräfte $S_j$ und die Lagerreaktionen zu finden.
-
----
-
-### Kräftegleichgewicht in jedem Knoten
-
-Für einen Stab zwischen Knoten $i$ (Position $\vec{p}_i$) und Knoten $k$ (Position $\vec{p}_k$):
-1.  **Verbindungsvektor**: $\vec{v}_{ik} = \vec{p}_k - \vec{p}_i$
-2.  **Stablänge**: $L_{ik} = |\vec{v}_{ik}|$
-3.  **Normalisierter Richtungsvektor**: $\vec{e}_{ik} = \frac{\vec{v}_{ik}}{L_{ik}} = \begin{pmatrix} e_{x,ik} \\ e_{y,ik} \end{pmatrix}$
-
-Die Kraft, die der Stab auf den Knoten $i$ ausübt, ist $\vec{F}_i = S_{ik} \cdot \vec{e}_{ik}$.
-
-Das Gleichgewicht am Knoten $i$ lautet dann:
-
-$\sum_{k} (S_{ik} \cdot \vec{e}_{ik}) + \vec{F}_{ext,i} = \vec{0}$
-
-Aufgeteilt in Komponenten:
-- $\sum_{k} S_{ik} \cdot e_{x,ik} + F_{ext,ix} = 0$
-- $\sum_{k} S_{ik} \cdot e_{y,ik} + F_{ext,iy} = 0$
-
----
-
-### Gesamtes Gleichungssystem
-
-Stellt man die zwei Gleichgewichts-Gleichungen für jeden der $k$ Knoten auf, erhält man ein System von $2k$ linearen Gleichungen.
-
-$$
-\begin{pmatrix}
-e_{x,11} & e_{x,12} & \dots & e_{x,1s} & 1 & 0 & \dots \\
-e_{y,11} & e_{y,12} & \dots & e_{y,1s} & 0 & 1 & \dots \\
-\vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \ddots \\
-e_{x,k1} & e_{x,k2} & \dots & e_{x,ks} & 0 & 0 & \dots \\
-e_{y,k1} & e_{y,k2} & \dots & e_{y,ks} & 0 & 0 & \dots
-\end{pmatrix}
-\cdot
-\begin{pmatrix}
-S_1 \\
-\vdots \\
-S_s \\
-F_{Lager,1,x} \\
-F_{Lager,1,y} \\
-\vdots
-\end{pmatrix}
-=
-\begin{pmatrix}
--F_{ext,1,x} \\
--F_{ext,1,y} \\
-\vdots \\
--F_{ext,k,x} \\
--F_{ext,k,y}
-\end{pmatrix}
-$$
-
-- Die Matrix enthält die Koeffizienten ($e_{x,ik}, e_{y,ik}$) für jede Stabkraft $S_j$ und jede Lagerkraft in jeder Knotengleichung.
-- Viele Einträge in der Matrix sind Null, da ein Stab nur an zwei Knoten angreift.
-
----
-
-### Das lineare Gleichungssystem (LGS)
-
-Allgemein schreiben wir das lineare Gleichungssystem so:
-
-$A \cdot x = b$
-
-Und so nennen wir die Variablen dieses Gleichungssystems:
-
-- $A$: Die **Koeffizientenmatrix** (Geometriematrix). Sie enthält die normierten Richtungsvektoren der Stäbe und beschreibt, wie die Stäbe an den Knoten "zusammenhängen".
-- $x$: Der **Lösungsvektor**. Er enthält die unbekannten Stabkräfte und Lagerreaktionen (die Gesuchten in unserer Problemstellung).
-- $b$: Der **Lastvektor**. Er enthält die an den Knoten angreifenden externen Kräfte (gegebene Größen in unserer Problemstellung).
-
----
-
-### Lösbarkeit des Gleichungssystems
-
-Ein LGS $A \cdot x = b$ ist genau dann eindeutig lösbar, wenn die Koeffizientenmatrix $A$ **quadratisch** und **regulär** (invertierbar) ist.
-
-- **Quadratisch**: Die Anzahl der Gleichungen muss der Anzahl der Unbekannten entsprechen. Für ein statisch bestimmtes Fachwerk ist dies der Fall ($2k = s + l$).
-- **Regulär**: Die Determinante der Matrix muss ungleich null sein ($\det(A) \neq 0$).
-    - Physikalisch bedeutet eine singuläre Matrix ($\det(A) = 0$), dass das Fachwerk **instabil** ist. Es würde unter Last kollabieren oder sich als Mechanismus bewegen.
-    - Dies wird auch als **kinematische Unbestimmtheit** bezeichnet.
-
-Die Lösbarkeit hängt also direkt von der statischen Bestimmtheit und Stabilität des Fachwerks ab.
-
----
-
-### Lösung des LGS: Algorithmen
-
-<div class="columns top">
-<div class="one">
-
-**Direkte Löser**
-- Finden die exakte Lösung (abgesehen von Rundungsfehlern) in einer endlichen Anzahl von Schritten.
-- **Gauß-Elimination**: Umformung der Matrix $A$ in eine obere Dreiecksmatrix.
-- **LU-Zerlegung**: Zerlegung von $A$ in eine untere ($L$) und eine obere ($U$) Dreiecksmatrix.
-
-</div>
-<div class="one">
-
-**Iterative Löser**
-- Starten mit einer Schätzung und verbessern die Lösung schrittweise.
-- Oft effizienter für sehr große, dünn besetzte Systeme.
-- Beispiele: Jacobi-Verfahren, Gauß-Seidel-Verfahren.
-
-</div>
-</div>
-
----
-
-### Direkter Löser: Gauß-Elimination
-
-Das Gauß'sche Eliminationsverfahren ist ein klassischer Algorithmus zur Lösung von LGS.
-
-**Vorgehen:**
-1.  **Vorwärtselimination**: Das LGS $A \cdot x = b$ wird durch zeilenweise Umformungen in eine obere Dreiecksform $U \cdot x = c$ gebracht.
-    - Für jede Spalte $j$ von $1$ bis $n-1$:
-    - Eliminiere die Koeffizienten unterhalb der Diagonalen ($A_{ij}$ mit $i > j$) durch Subtraktion eines Vielfachen der $j$-ten Zeile.
-    - Die gleichen Operationen werden auf den Vektor $b$ angewendet.
-2.  **Rückwärtseinsetzen**: Das gestaffelte System wird von unten nach oben gelöst.
-    - $x_n = c_n / U_{nn}$
-    - $x_i = (c_i - \sum_{j=i+1}^{n} U_{ij} \cdot x_j) / U_{ii}$ für $i = n-1, ..., 1$.
-
----
-
-### Direkter Löser: LU-Zerlegung
-
-Die LU-Zerlegung faktorisiert die Matrix $A$ in ein Produkt aus einer unteren Dreiecksmatrix $L$ und einer oberen Dreiecksmatrix $U$, d.h. $A = L \cdot U$
-
-**Vorgehen:**
-1.  **Zerlegung**: Finde $L$ und $U$. Dies geschieht oft mit einer Variante des Gauß-Algorithmus. $L$ enthält die Multiplikatoren der Elimination, $U$ ist das Ergebnis der Vorwärtselimination.
-2.  **Löse $A \cdot x = b$ in zwei Schritten:**
-    - Ersetze $A$ durch $L \cdot U \implies L \cdot (U \cdot x) = b$.
-    - Definiere $y = U \cdot x$.
-    - **Vorwärtseinsetzen**: Löse $L \cdot y = b$ nach $y$.
-    - **Rückwärtseinsetzen**: Löse $U \cdot x = y$ nach $x$.
-
-**Vorteil**: Die teure Zerlegung muss nur einmal berechnet werden. Danach können LGS mit derselben Matrix $A$ aber unterschiedlichen Lastvektoren $b$ sehr schnell gelöst werden.
-
----
-
-### Iterative Löser (z.B. Jacobi-Verfahren)
-
-Iterative Löser nähern sich der Lösung schrittweise an. Sie sind besonders für große, dünn besetzte Matrizen geeignet.
-
-**Grundidee:**
-1.  Forme die Gleichung $A \cdot x = b$ um, sodass $x$ auf einer Seite isoliert wird.
-2.  Zerlege dazu $A$ in $A = D + R$, wobei $D$ die Diagonale von $A$ ist und $R$ den Rest enthält.
-3.  $D \cdot x + R \cdot x = b \implies D \cdot x = b - R \cdot x \implies x = D^{-1} \cdot (b - R \cdot x)$
-4.  Daraus wird eine Iterationsvorschrift:
-    $x^{(k+1)} = D^{-1} \cdot (b - R \cdot x^{(k)})$
-5.  Starte mit einem Schätzwert $x^{(0)}$ und wiederhole die Iteration, bis die Änderung $\|x^{(k+1)} - x^{(k)}\|$ klein genug ist.
-
----
-## 7.3: Das elastische Fachwerk in 2D
-
-Dieser Abschnitt umfasst die folgenden Inhalte:
-
-- Grenzen des idealen Fachwerks (Verformungen)
-- Hooke'sches Gesetz & Stabsteifigkeitsmatrix in lokalen Koordinaten
-- Koordinatentransformation & globale Stabsteifigkeit
-- Assemblierung der globalen Gesamtsteifigkeitsmatrix
-- Einbau von Randbedingungen & statische Kondensation
-- Numerische Lösung und Schnittkraftberechnung
-
----
-
-### Grenzen des idealen Fachwerks
-
-- Das ideale Fachwerkmodell kann nur die **Kräfte** berechnen.
-- Es kann **keine Aussage über Verformungen** treffen, da die Stäbe als unendlich steif angenommen werden.
-- In der Realität ist jeder Werkstoff elastisch und verformt sich unter Last.
-- **Fragestellung**: Wie stark verschieben sich die Knoten, wenn eine Last angreift?
-
----
-
-### Das elastische Modell: Neue Annahmen
-
-- Die Stäbe sind nicht mehr starr, sondern **elastisch**. Ihr Verhalten wird durch das **Hooke'sche Gesetz** beschrieben.
-- Die Knoten sind weiterhin **gelenkig**.
-- Die entscheidende neue Unbekannte sind nicht die Stabkräfte, sondern die **Knotenverschiebungen** $\mathbf{u}$.
-
----
-
-### Hooke'sches Gesetz für einen Stab
-
-Die Kraft $S$ in einem Stab ist proportional zu seiner Längenänderung $\Delta L$.
-
-$S = \frac{E \cdot A}{L_0} \cdot \Delta L$
-
-- $E$: **Elastizitätsmodul** (Materialkonstante, z.B. für Stahl ca. 210 GPa)
-- $A$: **Querschnittsfläche** des Stabes
-- $L_0$: **Anfangslänge** des Stabes
-- Der Term $\frac{E \cdot A}{L_0}$ wird als **Stabsteifigkeit** $k$ bezeichnet.
-
----
-
-### Von der Knotenverschiebung zur Längenänderung
+### Bausteine & Annahmen des idealen 2D-Fachwerks
 
 <div class="columns">
 <div class="three">
 
-- Die Längenänderung $\Delta L$ eines Stabes hängt von den Verschiebungen seiner beiden Endknoten ab.
-- Für einen Stab zwischen Knoten $i$ und $j$ mit Verschiebungsvektoren $\vec{u}_i$ und $\vec{u}_j$.
-- Die exakte Längenänderung ist die Differenz zwischen der neuen Länge $L'$ (nach der Verformung) und der ursprünglichen Länge $L$.
-
-- **Neuer Stabvektor**: $\vec{L}' = (\vec{p}_j + \vec{u}_j) - (\vec{p}_i + \vec{u}_i) = \vec{L} + (\vec{u}_j - \vec{u}_i)$
-- **Neue Länge**: $L' = |\vec{L}'|$
-- **Exakte Längenänderung**: $\Delta L = L' - L$
-
-Diese Formel ist nichtlinear. Für die **Finite-Elemente-Methode** wird sie üblicherweise linearisiert.
+![](./Diagramme/Fachwerk_Topologie_2D.svg)
 
 </div>
-<div>
-
-![](./Diagramme/Stablaengenaenderung.tikz.svg)
-
-</div>
-</div>
-
----
-
-### Herleitung der Näherungsformel (1/2)
-
-<div class="columns">
 <div class="two">
 
-Um die exakte, nichtlineare Formel zu linearisieren, betrachten wir das Quadrat der neuen Länge $L'^2$. Sei $\Delta \vec{u} = \vec{u}_j - \vec{u}_i$.
+Ein **ideales Fachwerk** nutzt vier klare Modellannahmen (wichtig für das LGS):
 
-$L'^2 = |\vec{L} + \Delta \vec{u}|^2 = (\vec{L} + \Delta \vec{u}) \cdot (\vec{L} + \Delta \vec{u})$
-
-Ausmultiplizieren des Skalarprodukts ergibt:
-
-$L'^2 = \vec{L} \cdot \vec{L} + 2(\vec{L} \cdot \Delta \vec{u}) + \Delta \vec{u} \cdot \Delta \vec{u}$
-$L'^2 = L^2 + 2(\vec{L} \cdot \Delta \vec{u}) + |\Delta \vec{u}|^2$
-
-Die neue Länge ist somit:
-
-$L' = \sqrt{L^2 + 2(\vec{L} \cdot \Delta \vec{u}) + |\Delta \vec{u}|^2}$
-
-</div>
-<div>
-
-![](./Diagramme/Stablaengenaenderung.tikz.svg)
+- **Knoten ($N$ Gelenke):** Reibungsfreie Bolzen für alle äußeren Lastangriffe.
+- **Stäbe ($M$ Elemente):** Gerade Elemente $S_1, S_2, S_3, S_4, S_5, S_6, S_7$ (nur Längskräfte, keine Biegung!).
+- **Lager ($r$ Sperren):** **Festlager** ($R_{1x}, R_{1y}$), **Loslager** ($R_{3y}$); Last $F$ an Knoten 5; Regel $2N = M + r$.
+- **Notation im Kurs:** Knoten zählen wir mit $N$ und Stäbe mit $M$ (so bleibt $k$ später für die Federsteifigkeit frei!).
 
 </div>
 </div>
 
 ---
 
-### Herleitung der Näherungsformel (2/2)
+### Schritt 1: Kräftegleichgewicht an einem Knoten
 
-<div class="columns">
+<div class="columns top">
 <div class="two">
 
-$L' = L \sqrt{1 + \frac{2(\vec{L} \cdot \Delta \vec{u})}{L^2} + \frac{|\Delta \vec{u}|^2}{L^2}}$
+Wir schneiden Endknoten $K_3 = (2, 2)$ ($S_1: K_1\to K_3$, $S_2: K_2\to K_3$) frei; nach außen zeigen $-\vec{n}_1, -\vec{n}_2$ unter $45^\circ$, Last $F_{\text{ext}}$ mit $F_y = -10\,\text{kN}$ nach unten:
 
-Für die Annahme **kleiner Verschiebungen** gilt $|\Delta \vec{u}| \ll L$. Daher kann der quadratische Term $\frac{|\Delta \vec{u}|^2}{L^2}$ vernachlässigt werden.
-
-$L' \approx L \sqrt{1 + \frac{2(\vec{L} \cdot \Delta \vec{u})}{L^2}}$
-
-Mit der Taylor-Näherung $\sqrt{1+x} \approx 1 + \frac{x}{2}$ für kleine $x$ erhalten wir:
-
-$L' \approx L \left(1 + \frac{1}{2} \cdot \frac{2(\vec{L} \cdot \Delta \vec{u})}{L^2}\right) = L + \frac{\vec{L} \cdot \Delta \vec{u}}{L}$
-
-Die Längenänderung $\Delta L = L' - L$ ist damit:
-
-$\Delta L \approx \frac{\vec{L} \cdot \Delta \vec{u}}{L} = \left(\frac{\vec{L}}{L}\right) \cdot \Delta \vec{u} = \vec{e} \cdot (\vec{u}_j - \vec{u}_i)$
+- **Actio = Reactio (Newton 3):** Stabkraft am anderen Ende dreht ihr Vorzeichen um.
+- **Gleichgewicht ($\sum F_x = 0$, $\sum F_y = 0$):**
+  - $-0{,}707\,S_1 + 0{,}707\,S_2 = 0 \implies S_1 = S_2$
+  - $-0{,}707\,S_1 - 0{,}707\,S_2 - 10\,\text{kN} = 0$
+  - $\implies S_1 = S_2 = -7{,}07\,\text{kN}$ (**Druck** $< 0$)
 
 </div>
-<div>
+<div class="two">
 
-![](./Diagramme/Stablaengenaenderung_Approximation.tikz.svg)
+![](./Diagramme/Knotengleichgewicht_2D_Zahlen.svg)
 
 </div>
 </div>
+
+> **Merksatz:** Ein negatives Vorzeichen ($S_1 < 0$) bedeutet **Druck** (Stab stützt $K_3$), positives Vorzeichen bedeutet **Zug**!
 
 ---
 
-### Stab-Steifigkeitsbeziehung
+### Schritt 2: Das LGS $\mathbf{A} \cdot \mathbf{s} = \mathbf{b}$ am 3-Knoten-Dreieck
 
-<div class="columns">
-<div>
+Schreiben wir $\sum (S \cdot \vec{n}) = -\vec{F}_{\text{ext}}$ für das 3-Knoten-Dreieck ($K_1=(0,0)$ Festlager, $K_2=(4,0)$ Loslager, $K_3=(2,2)$ Last; $S_1: K_1\to K_3$, $S_2: K_2\to K_3$, $S_3: K_1\to K_2$), entsteht direkt ein konkretes $6 \times 6$-LGS:
 
-Kombiniert man Hooke'sches Gesetz und die Längenänderung, erhält man die Beziehung zwischen Knotenverschiebungen $\mathbf{u}_e$ und Knotenkräften $\mathbf{f}_e$:
-
-$$
-\mathbf{k}_e \cdot \mathbf{u}_e = \mathbf{f}_e
-$$
-
-- $\mathbf{u}_e = (u_{ix}, u_{iy}, u_{jx}, u_{jy})^T$
-- $\mathbf{f}_e = (f_{ix}, f_{iy}, f_{jx}, f_{jy})^T$
-- $\mathbf{k}_e$: Symmetrische $4 \times 4$-Elementsteifigkeitsmatrix
-
-</div>
-<div>
-
-$$
-\frac{EA}{L}
-\begin{pmatrix}
- e_x^2 & e_x e_y & -e_x^2 & -e_x e_y \\
- e_x e_y & e_y^2 & -e_x e_y & -e_y^2 \\
--e_x^2 & -e_x e_y & e_x^2 & e_x e_y \\
--e_x e_y & -e_y^2 & e_x e_y & e_y^2
-\end{pmatrix}
-\begin{pmatrix} u_{ix} \\ u_{iy} \\ u_{jx} \\ u_{jy} \end{pmatrix}
+$$\underbrace{\begin{pmatrix}
++\tfrac{1}{\sqrt{2}} & 0 & +1 & 1 & 0 & 0 \\
++\tfrac{1}{\sqrt{2}} & 0 & 0 & 0 & 1 & 0 \\
+0 & -\tfrac{1}{\sqrt{2}} & -1 & 0 & 0 & 0 \\
+0 & +\tfrac{1}{\sqrt{2}} & 0 & 0 & 0 & 1 \\
+-\tfrac{1}{\sqrt{2}} & +\tfrac{1}{\sqrt{2}} & 0 & 0 & 0 & 0 \\
+-\tfrac{1}{\sqrt{2}} & -\tfrac{1}{\sqrt{2}} & 0 & 0 & 0 & 0
+\end{pmatrix}}_{\mathbf{A} \in \mathbb{R}^{6 \times 6} \text{ (Geometrie, unsymmetrisch!)}}
+\cdot
+\underbrace{\begin{pmatrix} S_1 \\ S_2 \\ S_3 \\ R_{1x} \\ R_{1y} \\ R_{2y} \end{pmatrix}}_{\mathbf{s} \text{ (Unbekannte)}}
 =
-\begin{pmatrix} f_{ix} \\ f_{iy} \\ f_{jx} \\ f_{jy} \end{pmatrix}
-$$
+\underbrace{\begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 0 \\ +10\,\text{kN} \end{pmatrix}}_{\mathbf{b} = -\mathbf{f}_{\text{ext}}}$$
 
-**$2 \times 2$-Blockstruktur** mit dyadischem Produkt $\vec{e}\vec{e}^T$:
-$$
-\mathbf{k}_e = \begin{pmatrix} \mathbf{k}_{ii} & \mathbf{k}_{ij} \\ \mathbf{k}_{ji} & \mathbf{k}_{jj} \end{pmatrix} = \frac{EA}{L}\begin{pmatrix} \vec{e}\vec{e}^T & -\vec{e}\vec{e}^T \\ -\vec{e}\vec{e}^T & \vec{e}\vec{e}^T \end{pmatrix}
-$$
-
-</div>
-</div>
+- **Vorzeichenflip & Lösung:** Startknoten erhält $+\vec{n}$, Endknoten $-\vec{n}$; da $\mathbf{A}$ unsymmetrisch ist, löst man per Gauß oder Lower-Upper-Zerlegung (LU) ([Anhang B](./Folien_Anhang_B_LGS_Algorithmen_und_Cholesky.md)).
 
 ---
 
-### Herleitung der Stab-Steifigkeitsmatrix (1/2)
+<!-- _class: activity -->
 
-Gesucht ist die Matrix $\mathbf{k}_{\text{Stab}}$ mit $\mathbf{f}_{\text{Stab}} = \mathbf{k}_{\text{Stab}} \mathbf{u}$:
+### Frage: Statische Bestimmtheit & Lager-Falle
 
-1. **Kräfte am Stab**: Die Stabkraft $S$ wirkt an den Knoten $i$ und $j$: $\mathbf{f}_i = -S \mathbf{e}$, $\mathbf{f}_j = S \mathbf{e}$.
-2. **Knotenkraftvektor**:
-   $$\mathbf{f}_{\text{Stab}} = \begin{pmatrix} \mathbf{f}_i \\ \mathbf{f}_j \end{pmatrix} = S \begin{pmatrix} -\mathbf{e} \\ \mathbf{e} \end{pmatrix} = \frac{EA}{L} \Delta L \begin{pmatrix} -e_x & -e_y & e_x & e_y \end{pmatrix}^T$$
-3. **Längenänderung in Matrixform**:
-   $$\Delta L \approx \begin{pmatrix} -e_x & -e_y & e_x & e_y \end{pmatrix} \mathbf{u} \quad \text{mit} \quad \mathbf{u} = \begin{pmatrix} u_{ix} & u_{iy} & u_{jx} & u_{jy} \end{pmatrix}^T$$
+Prüfen Sie drei Fachwerk-Varianten ($2N$ Gleichungen vs. $M$ Stäbe + $r$ Lagerreaktionen):
 
----
+| Szenario | Knoten $N$ | Stäbe $M$ | Lager $r$ | Gleichungen $2N$ vs. $M+r$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **A: Standard-Dreieck** (Festlager + Loslager) | $3$ | $3$ | $3$ | $6 = 6$ |
+| **B: Überkreuzte Halle** (+1 Diagonalstab) | $4$ | $6$ | $3$ | $8 < 9$ |
+| **C: Dreieck ohne X-Sperre** (2 Loslager!) | $3$ | $3$ | $2$ | $6 > 5$ |
 
-### Herleitung der Stab-Steifigkeitsmatrix (2/2)
+1. Welches Szenario führt zu einer **singulären Matrix** ($\det \mathbf{A} = 0$) und einem Mechanismus?
+2. Warum liefert `A.Solve(b)` bei **Szenario B** keine eindeutige Kraftverteilung mehr?
+3. Wie viele Stäbe braucht ein 5-Knoten-Auslegerkran (Aufgabe 1.2) bei $r = 3$ Lagern?
 
-Setzt man die Matrixform für $\Delta L$ in die Gleichung für $\mathbf{f}_{\text{Stab}}$ ein, erhält man:
-
-$$
-\mathbf{f}_{\text{Stab}} = \frac{EA}{L} \left( \begin{pmatrix} -e_x & -e_y & e_x & e_y \end{pmatrix} \mathbf{u} \right) \begin{pmatrix} -e_x \\ -e_y \\ e_x \\ e_y \end{pmatrix}
-$$
-
-Durch Ausmultiplizieren der Vektoren (äußeres Produkt) ergibt sich die **4x4-Stab-Steifigkeitsmatrix** $\mathbf{k}_{\text{Stab}}$:
-
-$$
-\mathbf{k}_{\text{Stab}} = \frac{EA}{L} \begin{pmatrix}
-e_x^2 & e_x e_y & -e_x^2 & -e_x e_y \\
-e_y e_x & e_y^2 & -e_y e_x & -e_y^2 \\
--e_x^2 & -e_x e_y & e_x^2 & e_x e_y \\
--e_y e_x & -e_y^2 & e_y e_x & e_y^2
-\end{pmatrix}
-$$
-
-Diese Matrix beschreibt den linearen Zusammenhang zwischen den 4 Verschiebungs-Freiheitsgraden eines Stabes und den daraus resultierenden 4 Knotenkräften im globalen Koordinatensystem.
+> **Aufgabe:** Diskutieren Sie zu zweit **3 Minuten** lang und begründen Sie mechanisch und algebraisch!
 
 ---
 
-### Alternative FEM-Sicht: Koordinatentransformation
+<!-- _class: solution -->
 
-In der Finiten-Elemente-Methode (FEM) wird die globale Matrix standardmäßig über eine **Transformationsmatrix $\mathbf{T}$** aus dem lokalen 1D-Stab abgeleitet:
+### Auflösung: Mechanismus, Bestimmtheit & Überbestimmtheit
 
-1. **Lokale Elementsteifigkeit:** Im mitrotierenden Stab-System ($\xi$-Achse):
-   $$\mathbf{f}^{loc} = \mathbf{k}_e^{loc} \mathbf{u}^{loc} \quad \text{mit} \quad \mathbf{k}_e^{loc} = \frac{EA}{L} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}$$
-2. **Kinematische Transformation:** $\mathbf{u}^{loc} = \mathbf{T} \mathbf{u}$ mit $\mathbf{T} = \begin{pmatrix} e_x & e_y & 0 & 0 \\ 0 & 0 & e_x & e_y \end{pmatrix}$ ($e_x = \cos\alpha, e_y = \sin\alpha$)
-3. **Globale Elementsteifigkeit via Kontragredienz:**
-   $$\mathbf{f} = \mathbf{T}^T \mathbf{f}^{loc} = \mathbf{T}^T (\mathbf{k}_e^{loc} \mathbf{T} \mathbf{u}) \implies \mathbf{k}_e^{glob} = \mathbf{T}^T \mathbf{k}_e^{loc} \mathbf{T} \equiv \mathbf{k}_{\text{Stab}}$$
+1. **Szenario C (Unterbestimmt / Mechanismus, $M + r < 2N$):** Ohne horizontale Sperre rollt das gesamte Fachwerk widerstandslos weg. Die Matrix $\mathbf{A}$ besitzt nur Rang $5 < 6$ ($\det \mathbf{A} = 0$) – keine eindeutige Lösung möglich.
+2. **Szenario B (Statisch überbestimmt, $M + r > 2N$):** Bei $9$ Unbekannten auf $8$ Gleichgewichtsgleichungen ist $\mathbf{A}$ rechteckig ($8 \times 9$). Ohne Stabsteifigkeiten gibt es **unendlich viele** mathematische Gleichgewichtslösungen!
+3. **5-Knoten-Auslegerkran (Aufgabe 1.2):** Aus $2N = M + r$ folgt $2 \cdot 5 = M + 3 \implies M = 7$ Stäbe.
+4. **Konsequenz für das Modell:** Um auch statisch überbestimmte Bauwerke (wie Kran- und Brücken-Fachwerke) eindeutig zu lösen, müssen wir die **elastische Dehnung** jedes Stabes berücksichtigen!
+5. **Übergang zur FEM:** Genau das liefert die direkte Steifigkeitsmethode in Abschnitt 7.2.
 
-> [!NOTE]
-> Beide Wege führen zum identischen Resultat. Die Transformationsmatrix-Methode $\mathbf{T}^T \mathbf{k}_e^{loc} \mathbf{T}$ ist der universelle FEM-Standard für Balken, Schalen und 3D-Volumenelemente.
-
----
-
-### Assemblierung der globalen Steifigkeitsmatrix
-
-- Der entscheidende Schritt ist die "Assemblierung": Die einzelnen Stab-Steifigkeitsmatrizen werden zu einer **globalen Steifigkeitsmatrix** $\mathbf{K}$ für das gesamte Fachwerk zusammengesetzt.
-- Das Prinzip lautet: Die globale Steifigkeit an einem Knoten ist die Summe der Steifigkeiten aller Stäbe, die an diesem Knoten zusammentreffen.
-- Dieser Prozess folgt einem festen Algorithmus und lässt sich gut programmieren.
+> **Merksatz:** Das ideale Fachwerk ($\mathbf{A}\mathbf{s}=\mathbf{b}$) scheitert bei Überbestimmtheit – die **elastische FEM** in Abschnitt 7.2 löst jedes stabile System eindeutig!
 
 ---
 
-### Das globale Gleichungssystem
+![bg](./Illustrationen/Abschnitt_2.jpg)
 
-Das Ergebnis ist wieder ein lineares Gleichungssystem, diesmal für das elastische Fachwerk:
-
-$$\mathbf{K} \mathbf{u} = \mathbf{f}$$
-
-- $\mathbf{K}$: Die **globale Steifigkeitsmatrix**. Sie hängt von der Geometrie und den Materialeigenschaften (E, A) ab. Sie ist quadratisch, symmetrisch und (für stabile Fachwerke) positiv definit.
-- $\mathbf{u}$: Der Vektor der unbekannten **Knotenverschiebungen**.
-- $\mathbf{f}$: Der Vektor der bekannten **externen Knotenkräfte**.
-
----
-
-### Einbau der Randbedingungen: Blockpartitionierung
-
-- Unbeschränktes $\mathbf{K}\mathbf{u} = \mathbf{f}$ ist singulär; Lagerung erzwingt $\mathbf{u}_p = \mathbf{0}$ ($p \equiv A$: Auflager; $f \equiv B$: frei).
-- Zeile 1 bestimmt Verschiebungen: $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f$; Zeile 2 liefert Lagerreaktionen: $\mathbf{f}_p = \mathbf{K}_{pf}\mathbf{u}_f$.
-
-![](./Diagramme/LGS_Partitionierung_Matrix.svg)
-
----
-
-### Lösung des partitionierten Systems & Auflagerreaktionen
-
-- **Verschiebungen freier Knoten ($\mathbf{u}_f \equiv \mathbf{u}_B$):**
-  - Bei starren Lagern ($\mathbf{u}_p = \mathbf{0}$) entfällt der Koppelterm:
-    $$\mathbf{K}_{ff} \mathbf{u}_f = \mathbf{f}_f \iff \mathbf{K}_{BB} \mathbf{u}_B = \mathbf{f}_B$$
-  - $\mathbf{K}_{ff}$ ist **symmetrisch positiv-definit (SPD)** $\implies$ Direkte Cholesky-Zerlegung $\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^T$.
-  - Aufwand: $\mathcal{O}(\frac{1}{3} n_f^3)$ statt $\mathcal{O}(\frac{2}{3} n_f^3)$ (LU) bzw. $\mathcal{O}(2 n_f^3)$ (Inversion).
-- **Lagerreaktionskräfte ($\mathbf{f}_p \equiv \mathbf{f}_A$):**
-  - Unbekannte Lagerkräfte folgen aus der 2. Zeile des partitionierten Systems:
-    $$\mathbf{f}_p = \mathbf{K}_{pf} \mathbf{u}_f + \mathbf{K}_{pp} \mathbf{u}_p \xrightarrow{\mathbf{u}_p = \mathbf{0}} \mathbf{f}_p = \mathbf{K}_{pf} \mathbf{u}_f$$
-- **Nomenklatur-Mapping:**
-  - International: $f$ (*free*), $p$ (*prescribed*)
-  - Deutschsprachig: $B$ (*beweglich*), $A$ (*Auflager*)
-
----
-
-### Lösung und Ergebnisse: Stabkräfte & Knicknachweis
-
-1. **Löse $\mathbf{K}_{ff} \mathbf{u}_f = \mathbf{f}_f$ nach $\mathbf{u}_f$ auf**: Liefert die Verschiebungen aller freien Knoten.
-2. **Post-Processing (Normalkraft $S_e$ pro Stab):**
-   $$S_e = \frac{EA}{L} \cdot \Delta L = \frac{EA}{L} \left[ \vec{e}_{ij} \cdot (\vec{u}_j - \vec{u}_i) \right] \quad (S_e > 0\text{: Zug}, \ S_e < 0\text{: Druck})$$
-3. **Festigkeits- und Stabilitätsnachweis (Euler-Knickung):**
-   - **Fließgrenze (Zug & Druck):** $|\sigma_e| = \frac{|S_e|}{A} \le R_{p0,2}$
-   - **Euler-Knicklast für schlanke Druckstäbe ($S_e < 0$, beidseitig gelenkig – Euler-Fall 2):**
-     $$N_{\text{knick}} = \frac{\pi^2 \cdot E \cdot I}{L^2} \quad \implies \quad \text{Stabilitätsversagen falls } |S_e| \ge N_{\text{knick}}$$
-     *(mit Flächenträgheitsmoment $I\ [\mathrm{m^4}]$, z. B. Kreisrohr: $I = \frac{\pi}{64}(D^4 - d^4)$).*
-
----
-## 7.4: Erweiterung der Berechnungsmodelle auf 3D
+## 7.2: Kinematik der Verformung & Elementsteifigkeit $\mathbf{K}_e$
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
-- Erweiterung der Freiheitsgrade von 2D auf 3D
-- Anpassung des idealen Fachwerk-Modells für 3D
-- Anpassung des elastischen Fachwerk-Modells für 3D
-- Numerische Lösungsverfahren (LU vs. Cholesky)
+- Vom idealen zum elastischen Fachwerk (Hooke'sches Gesetz)
+- Schritt 1: Längenänderung $\Delta L$ durch Vektorprojektion auf die Stabachse
+- Schritt 2: Von der Stabkraft $N$ zu 4 Knotenkräften (Vorzeichen verständlich hergeleitet)
+- Schritt 3: Äußeres Produkt — Aufbau der $4 \times 4$-Elementsteifigkeitsmatrix $\mathbf{K}_e$
+- Konkretes $45^\circ$-Zahlenbeispiel und 1:1-Umsetzung in `TrussElement.cs`
 
 ---
 
-### Vom 2D- zum 3D-Fachwerk
-
-Die grundlegenden physikalischen Prinzipien (Kräftegleichgewicht, Hooke\'sches Gesetz) bleiben exakt gleich. Die Mathematik wird lediglich um eine Dimension erweitert:
-
-<div class="columns top">
-<div class="one">
-
-**2D**
-- Knoten haben 2 Freiheitsgrade (DOF): $u_x, u_y$.
-- Gleichgewicht in 2 Richtungen: $\sum F_x = 0, \sum F_y = 0$.
-- Geometrie durch Vektoren in $\mathbb{R}^2$.
-
-</div>
-<div class="one">
-
-**3D**
-- Knoten haben 3 Freiheitsgrade (DOF): $u_x, u_y, u_z$.
-- Gleichgewicht in 3 Richtungen: $\sum F_x = 0, \sum F_y = 0, \sum F_z = 0$.
-- Geometrie durch Vektoren in $\mathbb{R}^3$.
-
-</div>
-</div>
-
----
-
-### **Ideales** Fachwerk in 3D
-
-<div class="columns">
-<div>
-
-- **Knotenpunktverfahren**: An jedem Knoten werden nun **drei** Gleichgewichtsgleichungen aufgestellt.
-- Für ein Fachwerk mit $k$ Knoten, $s$ Stäben und $l$ Lagerreaktionen muss gelten: $3k = s + l$ (statische Bestimmtheit).
-- Das LGS $A \cdot x = b$ wird entsprechend größer, das Prinzip ist aber identisch. Die Koeffizienten in $A$ sind nun die Richtungskosinusse der Stäbe im 3D-Raum.
-
-</div>
-<div>
-
-![](./Screenshots/FachwerkIdeal3D_Screenshot.png)
-
-</div>
-</div>
-
----
-
-### Kräftegleichgewicht im 3D-Knoten
-
-Für jeden freien Knoten im Fachwerk muss die Summe aller Kräfte in jeder Raumrichtung null ergeben. Ein Stab $j$, der am Knoten $i$ angreift, übt eine Kraft $S_j$ aus, die entlang der Stabachse wirkt.
-
-- **Stabvektor**: $\vec{L}_j = \vec{P}_k - \vec{P}_i$ (Vektor von Knoten $i$ zu Knoten $k$)
-- **Einheitsvektor**: $\vec{e}_j = \frac{\vec{L}_j}{|\vec{L}_j|}$
-- **Kraftvektor**: $\vec{F}_j = S_j \cdot \vec{e}_j = S_j \cdot \begin{pmatrix} e_{j,x} \\ e_{j,y} \\ e_{j,z} \end{pmatrix}$
-
-Das Gleichgewicht am Knoten $i$ lautet dann:
-
-$$\sum_{j} \vec{F}_j + \vec{F}_{\text{ext},i} = \vec{0} \ [\mathrm{N}] \implies \begin{cases} \sum_j S_j \cdot e_{j,x} + F_{\text{ext},i,x} = 0 \\ \sum_j S_j \cdot e_{j,y} + F_{\text{ext},i,y} = 0 \\ \sum_j S_j \cdot e_{j,z} + F_{\text{ext},i,z} = 0 \end{cases}$$
-
----
-
-### Matrixdarstellung für einen Knoten
+### Vom idealen zum elastischen Fachwerk (Hooke'sches Gesetz)
 
 <div class="columns">
 <div class="two">
 
-Die drei Gleichgewichtsgleichungen für einen Knoten lassen sich in Matrixform schreiben. Für einen Knoten, an dem die Stäbe 1, 2 und 3 angreifen, sieht das so aus:
+Jeder Stab wirkt wie eine **lineare Feder** nach **Hooke**:
 
-$$
-\begin{pmatrix}
-e_{1,x} & e_{2,x} & e_{3,x} \\
-e_{1,y} & e_{2,y} & e_{3,y} \\
-e_{1,z} & e_{2,z} & e_{3,z}
-\end{pmatrix}
-\cdot
-\begin{pmatrix}
-S_1 \\ S_2 \\ S_3
-\end{pmatrix}
-=
-\begin{pmatrix}
--F_{ext,x} \\ -F_{ext,y} \\ -F_{ext,z}
-\end{pmatrix}
-$$
+$$N = \underbrace{\frac{E \cdot A}{L}}_{k} \cdot \Delta L$$
 
-- Die Matrix enthält die x-, y- und z-Komponenten der Einheitsvektoren der Stäbe.
-- Der Vektor $S$ enthält die unbekannten Stabkräfte.
-- Der Vektor auf der rechten Seite enthält die externen Kräfte.
+- $E=210\,\text{GPa},\; A=10^{-4}\,\text{m}^2,\; L=2\,\text{m} \implies k=1{,}05\cdot 10^7\,\text{N/m}$
+- **Gesucht:** **Knotenverschiebungen $\mathbf{u}$** ($N \equiv S$); großes $k$ hält $\Delta L$ klein.
+- **Praxis-Analogie:** Großer Querschnitt $A$ und kurzes $L$ liefern hohe Steifigkeit $k$.
 
 </div>
-<div>
+<div class="three">
 
-![](./Diagramme/Kraeftegleichgewicht_3D.svg)
+![](./Screenshots/FachwerkElastisch2D_Screenshot.png)
 
 </div>
 </div>
+
+> **Fazit:** $\mathbf{K}\mathbf{u}=\mathbf{f}$ löst auch statisch überbestimmte Bauwerke eindeutig!
 
 ---
 
-### Globales Gleichungssystem
-
-Stellt man die Gleichungen für alle $k$ Knoten auf, erhält man ein großes lineares Gleichungssystem mit $3k$ Gleichungen.
-
-$A \cdot s = f_{ext}$
-
-- **$A$ (Geometriematrix)**: Eine $3k \times s$ Matrix, die die Geometrie des Fachwerks beschreibt (die Richtungskosinusse der Stäbe). Jede Spalte entspricht einem Stab, jede Zeile einer Gleichgewichtsrichtung an einem Knoten.
-- **$s$ (Stabkraftvektor)**: Ein Vektor der Länge $s$ mit den unbekannten Stabkräften.
-- **$f_{ext}$ (Lastvektor)**: Ein Vektor der Länge $3k$, der die externen Kräfte an allen Knoten enthält.
-
-Nach Einbau der Lagerbedingungen (statisch bestimmtes System) wird die Matrix $A$ quadratisch ($s \times s$) und kann gelöst werden.
-
----
-
-### **Elastisches** Fachwerk in 3D
+### Schritt 1: Längenänderung durch Projektion auf die Stabachse
 
 <div class="columns">
-<div>
+<div class="two">
 
-- **Knotenverschiebungen**: Der Vektor $\mathbf{u}$ enthält nun für jeden Knoten drei Komponenten ($u_x, u_y, u_z$).
-- **Dimensionsunabhängige Vektorformel:** Die in Abschnitt 7.2 über Taylor-Linearisierung ($|\Delta \vec{u}| \ll L$) hergeleitete Längenänderung gilt in $\mathbb{R}^3$ identisch:
-  $$\Delta L \approx \vec{e}_{ij} \cdot (\vec{u}_j - \vec{u}_i), \quad S = \frac{EA}{L} \Delta L, \quad \vec{f}_j = -\vec{f}_i = S \cdot \vec{e}_{ij}$$
-- **Stab-Steifigkeitsmatrix**: $\mathbf{k}_{\text{Stab}}$ wird zur $6 \times 6$-Matrix, die globale Steifigkeitsmatrix $\mathbf{K}$ hat die Dimension $3k \times 3k$.
+Wie stark dehnt sich ein Stab ($L = 2{,}0\,\text{m}$) bei kleinen Verschiebungen $\vec{u}_i, \vec{u}_j$?
+
+- **Projektion auf Stabachse $\vec{n}$:**
+  $$\Delta L \approx \vec{n}^\top (\vec{u}_j - \vec{u}_i)$$
+- **Axial ($u_{\text{par}} = 2\,\text{mm}$):** Wirkt $1:1$ direkt als $\Delta L = +2{,}000\,\text{mm}$ Dehnung.
+- **Quer ($u_{\text{perp}} = 2\,\text{mm}$):** $\vec{n}^\top \vec{u}_{\text{perp}} = 0 \implies \approx 0{,}001\,\text{mm}$ (2. Ordnung).
+- **Taylor-Beweis:** Siehe [Anhang A](./Folien_Anhang_A_FEM_Herleitungen_und_3D.md).
 
 </div>
-<div>
+<div class="three">
+
+![](./Diagramme/Stabdehnung_Projektion_Kontrast.svg)
+
+</div>
+</div>
+
+---
+
+### Schritt 2: Von der Stabkraft $N$ zu 4 Knotenkräften (Vorzeichen!)
+
+<div class="columns top">
+<div class="two">
+
+Ein 2D-Stab hat vier Verschiebungen $\mathbf{u}_e = (u_{xi}, u_{yi}, u_{xj}, u_{yj})^\top$ und Richtung $\vec{n} = (\cos\alpha, \sin\alpha)^\top = (c, s)^\top$ *(wie $\vec{n}_1, \vec{n}_2$ in 7.1)*:
+
+1. **Zugtest ($\Delta L > 0 \implies N > 0$):** Für Gleichgewicht am gedehnten Stab zieht $\mathbf{f}_i = -N\vec{n}$ an Knoten $i$ entgegen $\vec{n}$ und $\mathbf{f}_j = +N\vec{n}$ an Knoten $j$ entlang $\vec{n}$.
+2. **Zeilenvektor $\mathbf{b}$:** $\Delta L = \begin{bmatrix} -c & -s & c & s \end{bmatrix} \mathbf{u}_e = \mathbf{b}\mathbf{u}_e$.
+3. **Kraftvektor:** $\mathbf{f}_e = N \cdot \mathbf{b}^\top = \frac{E \cdot A}{L}\,\Delta L\,\mathbf{b}^\top$.
+
+</div>
+<div class="two">
+
+![](./Diagramme/Stabkraefte_4DOF_Schema.svg)
+
+</div>
+</div>
+
+> **Eselsbrücke:** „Endknoten $j$ minus Startknoten $i$“ bei $\Delta L$ und „Zug nach außen“ bei $\mathbf{f}_e$ ergeben denselben Vektor $\mathbf{b}$ *(äußere Kräfte auf den Stab — nach Newton 3 entgegengesetzt zu $+\vec{n}/-\vec{n}$ auf den Knoten in 7.1)*!
+
+---
+
+### Schritt 3: Äußeres Produkt — die $4 \times 4$-Elementmatrix $\mathbf{K}_e$
+
+<div class="columns top">
+<div class="two">
+
+Setzt man $\Delta L = \mathbf{b}\mathbf{u}_e$ in $\mathbf{f}_e = \frac{E \cdot A}{L}\mathbf{b}^\top \Delta L$ ein, entsteht durch äußeres Produkt (`4×1` mal `1×4`) die Elementmatrix $\mathbf{K}_e$:
+
+$$\mathbf{f}_e = \underbrace{\left(\frac{E \cdot A}{L} \mathbf{b}^\top \mathbf{b}\right)}_{\mathbf{K}_e \in \mathbb{R}^{4 \times 4}} \mathbf{u}_e$$
+
+- **Blockstruktur mit dyadischem Produkt $\vec{n}\vec{n}^\top$:**
+  $$\mathbf{K}_e = \frac{E \cdot A}{L} \begin{bmatrix} \vec{n}\vec{n}^\top & -\vec{n}\vec{n}^\top \\ -\vec{n}\vec{n}^\top & \vec{n}\vec{n}^\top \end{bmatrix}$$
+
+</div>
+<div class="two">
+
+**Ausgeschriebene $4 \times 4$-Elementsteifigkeitsmatrix:**
+
+$$\mathbf{K}_e = \frac{E \cdot A}{L} \begin{pmatrix}
+ c^2 &  c s & -c^2 & -c s \\
+ c s &  s^2 & -c s & -s^2 \\
+-c^2 & -c s &  c^2 &  c s \\
+-c s & -s^2 &  c s &  s^2
+\end{pmatrix}$$
+
+- **Symmetrie:** $\mathbf{K}_e = \mathbf{K}_e^\top$ (Basis für Cholesky!).
+- **Rang 1:** Ein 1D-Stab liefert in 4 Koordinaten nur **1** axiale Federsteifigkeit.
+- **Singularität frei schwebend:** Ohne Lagerung existiert für jede Verschiebung eine Nullmode.
+
+</div>
+</div>
+
+> **Alternative FEM-Sicht:** Über die Transformationsmatrix folgt exakt dasselbe $\mathbf{K}_e = \mathbf{T}^\top \mathbf{k}_{\text{loc}} \mathbf{T}$ – siehe [Anhang A](./Folien_Anhang_A_FEM_Herleitungen_und_3D.md).
+
+---
+
+### Rechenprobe ($45^\circ$-Stab) & C#-Code in `TrussElement.cs`
+
+<div class="columns top">
+<div class="two">
+
+Für einen $45^\circ$-Stab ($c = s = \frac{1}{\sqrt{2}}$) gilt $c^2 = c s = s^2 = 0{,}5$. Mit $k = \frac{E \cdot A}{L}$ (`YoungsModulus`, `Area`, `l`) lautet $\mathbf{K}_e$:
+
+$$\mathbf{K}_e = k \begin{pmatrix}
++0{,}5 & +0{,}5 & -0{,}5 & -0{,}5 \\
++0{,}5 & +0{,}5 & -0{,}5 & -0{,}5 \\
+-0{,}5 & -0{,}5 & +0{,}5 & +0{,}5 \\
+-0{,}5 & -0{,}5 & +0{,}5 & +0{,}5
+\end{pmatrix}$$
+
+- **`Direction`:** Liefert `(c, s)` aus `Length`.
+
+</div>
+<div class="three">
+
+```csharp
+public Matrix<double> ComputeElementStiffnessMatrix()
+{
+    double l = Length;
+    var (c, s) = Direction;
+    double k = (YoungsModulus * Area) / l;
+
+    var ke = DenseMatrix.OfArray(new double[,] {
+        {  c * c * k,  c * s * k, -c * c * k, -c * s * k },
+        {  c * s * k,  s * s * k, -c * s * k, -s * s * k },
+        { -c * c * k, -c * s * k,  c * c * k,  c * s * k },
+        { -c * s * k, -s * s * k,  c * s * k,  s * s * k }
+    });
+    return ke;
+}
+```
+
+</div>
+</div>
+
+> **1:1-Deckung:** Vergleichen Sie jede einzelne Zeile und jedes Vorzeichen von `ke` in `TrussElement.cs` direkt mit der $4\times 4$-Formel – null Abstraktionslücke!
+
+---
+
+<!-- _class: activity -->
+
+### Aufgabe: Stabsteifigkeit & Dehnung von Hand prüfen
+
+Ein horizontaler Stahlstab eines 2D-Fachwerks ist links fest eingespannt ($u_{0x} = u_{0y} = 0$) und wird rechts am Knoten $1$ durch eine horizontale Zugkraft belastet:
+
+| Parameter | Symbol | Zahlenwert (SI-Einheiten) |
+| :--- | :---: | :--- |
+| Elastizitätsmodul (Baustahl) | $E$ | $210\,\text{GPa} = 2{,}1 \cdot 10^{11}\,\text{N/m}^2$ |
+| Querschnittsfläche | $A$ | $1{,}0\,\text{cm}^2 = 1{,}0 \cdot 10^{-4}\,\text{m}^2$ |
+| Unverformte Stablänge | $L$ | $2{,}0\,\text{m}$ |
+| Äußere Horizontalkraft | $F_x$ | $+31{,}5\,\text{kN} = +3{,}15 \cdot 10^4\,\text{N}$ |
+
+1. Berechnen Sie die axiale Federsteifigkeit $k = \frac{E \cdot A}{L}$ in $\text{N/m}$.
+2. Bestimmen Sie die horizontale Verschiebung $u_{1x} = F_x / k$ in Millimetern ($\text{mm}$).
+3. Ist die Annahme kleiner Verschiebungen ($|\Delta L| \ll L$) für die Linearisierung erfüllt?
+
+> **Aufgabe:** Rechnen Sie die drei Schritte **ohne Laptop** in **3 Minuten** durch!
+
+---
+
+<!-- _class: solution -->
+
+### Auflösung: Steifigkeit $k$ und Knotenverschiebung $u_{1x}$
+
+1. **Axiale Federsteifigkeit $k$:**
+   $$k = \frac{E \cdot A}{L} = \frac{2{,}1 \cdot 10^{11}\,\text{N/m}^2 \cdot 1{,}0 \cdot 10^{-4}\,\text{m}^2}{2{,}0\,\text{m}} = \frac{2{,}1 \cdot 10^7\,\text{N}}{2{,}0\,\text{m}} = 1{,}05 \cdot 10^7\,\frac{\text{N}}{\text{m}}$$
+2. **Knotenverschiebung $u_{1x}$:**
+   $$u_{1x} = \frac{F_x}{k} = \frac{3{,}15 \cdot 10^4\,\text{N}}{1{,}05 \cdot 10^7\,\text{N/m}} = 3{,}0 \cdot 10^{-3}\,\text{m} = 3{,}0\,\text{mm}$$
+3. **Prüfung der Linearisierung:** Mit $\Delta L / L = 0{,}15\,\%$ gilt $|\Delta\vec{u}| \ll L$; dieses Prinzip prüft `TestSingleBarTension()` ($20\,\text{kN} \to 2\,\text{mm}$), ein analoges Zahlenbeispiel prüft **Quiz 03**!
+4. **Lagerkraft-Probe:** Die Stabnormalkraft $N_e = k \cdot \Delta L = +31{,}5\,\text{kN}$ (Zug) steht im exakten Gleichgewicht mit der Gegenkraft $-31{,}5\,\text{kN}$ an der Wand.
+
+> **Merksatz:** Zehnerpotenzfehler bei $\text{cm}^2 \to \text{m}^2$ ($10^{-4}$) oder $\text{kN} \to \text{N}$ ($10^3$) sind in FEM-Programmen Fehlerursache Nummer 1!
+
+---
+
+![bg](./Illustrationen/Abschnitt_3.jpg)
+
+## 7.3: Globales System, Blockpartitionierung & Cholesky
+
+Dieser Abschnitt umfasst die folgenden Inhalte:
+
+- Schritt 4: Assemblierung (*Scatter-Add*) der globalen Steifigkeitsmatrix $\mathbf{K}$
+- Der Code der Assemblierung in `GlobalStiffnessMatrix.cs`
+- Starrkörpermoden & Kontrast: Warum Penalty-Hacks scheitern und Blockpartitionierung gewinnt
+- Zweischritt-Lösung per Cholesky auf $\mathbf{K}_{ff}$ und Auflagerreaktionen $\mathbf{f}_p$
+- Post-Processing: Normalkräfte $N_e$, Euler-Knicknachweis und Gleichgewichtsinvariante
+
+---
+
+### Schritt 4: Assemblierung (Scatter-Add) zur Gesamtmatrix $\mathbf{K}$
+
+<div class="columns">
+<div class="two">
+
+Wie verschmelzen Elementmatrizen $\mathbf{K}_{e1}, \mathbf{K}_{e2}$ ($\mathbf{K}_e$) zur Gesamtmatrix $\mathbf{K} \in \mathbb{R}^{2N \times 2N}$?
+
+- **Freiheitsgrad (DOF)-Mapping:** `DofX = 2*Id`, `DofY = 2*Id+1` (`[0,1]`, `[2,3]`, `[4,5]`).
+- **Scatter-Add (`+=`):** An Knoten 1 addieren sich $k_1 = 150$ und $k_2 = 250$ zu **`150 + 250 = 400`** *(1D-X-Blöcke)*.
+- **Wichtig:** Ohne Lager bleibt $\mathbf{K}$ noch **singulär**!
+
+</div>
+<div class="three">
+
+![](./Diagramme/Assemblierung_DOF_Mapping.svg)
+
+</div>
+</div>
+
+---
+
+### Der Code der Assemblierung (`GlobalStiffnessMatrix.cs`) *(fertig in der Vorlage)*
+
+Jeder Knoten besitzt einen globalen Freiheitsgrad (`Node.DofX`, `Node.DofY`), den `AssembleGlobalMatrix()` direkt aufsummiert (`TotalDofs` $= 2N$):
+
+```csharp
+public Matrix<double> AssembleGlobalMatrix()
+{
+    var kGlobal = new DenseMatrix(TotalDofs, TotalDofs); // N Knoten -> 2*N Freiheitsgrade
+
+    foreach (var elem in Elements)
+    {
+        var ke = elem.ComputeElementStiffnessMatrix(); // 4x4 Elementmatrix K_e
+        int[] dofs = { elem.Node1.DofX, elem.Node1.DofY, elem.Node2.DofX, elem.Node2.DofY };
+
+        for (int r = 0; r < 4; r++)
+            for (int c = 0; c < 4; c++)
+                kGlobal[dofs[r], dofs[c]] += ke[r, c]; // Scatter-Add am gemeinsamen Knoten!
+    }
+    return kGlobal;
+}
+```
+
+- **Achtung:** Überschreiben (`=`) statt Addieren (`+=`) löscht alle vorherigen Stäbe am gemeinsamen Knoten!
+
+---
+
+### Starrkörpermoden & Kontrast: Penalty-Hack vs. Blockpartitionierung
+
+Ohne Lager besitzt $\mathbf{K}$ **3 Starrkörpermoden** ($\Delta x, \Delta y, \Delta\varphi$). Die Partitionierung trennt freie ($f$ = *free*) von gesperrten ($p$ = *prescribed* / vorgeschrieben) DOFs ($\mathbf{K}_{ff}, \mathbf{K}_{fp}, \mathbf{K}_{pf}, \mathbf{K}_{pp}, \mathbf{u}_f, \mathbf{u}_p, \mathbf{f}_f, \mathbf{f}_p$):
+
+![](./Diagramme/LGS_Partitionierung_Kontrast.svg)
+
+---
+
+### Zweischritt-Lösung: Cholesky auf $\mathbf{K}_{ff}$ & Lagerreaktionen $\mathbf{f}_p$
+
+<div class="columns top">
+<div class="three">
+
+Wegen starrer Lager ($\mathbf{u}_p = \mathbf{0}$) entfällt $\mathbf{K}_{fp}\mathbf{u}_p$ *(deutsch oft $B \equiv f$ „beweglich“, $A \equiv p$ „Auflager“)*:
+
+1. **Verschiebungen:** $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f$ (`uf`)
+   - $\mathbf{K}_{ff}$ ist **symmetrisch positiv definit (SPD)** $\implies$ **Cholesky** $\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^\top$.
+   - $\mathcal{O}(\frac{1}{3}n^3)$ (**2× schneller** als LU; $n = 300 \implies 9\cdot 10^6$ vs. $18\cdot 10^6$ FLOPs); einmaliges $\mathbf{L}$ spart bei Lastserien.
+2. **Auflagerkräfte:** $\mathbf{f}_p = \mathbf{K}_{pf}\mathbf{u}_f$ (`fp` exakt aus den berechneten Knotenverschiebungen).
+3. **Vertiefung:** $3\times 3$-Zahlenbeispiel und Konditionszahl $\kappa(\mathbf{K})$ in [Anhang B](./Folien_Anhang_B_LGS_Algorithmen_und_Cholesky.md).
+
+</div>
+<div class="two">
+
+```csharp
+// 1. K_ff = L * L^T -> u_f
+var uf = kff.Cholesky().Solve(ff);
+
+// 2. Exakte Lagerkräfte f_p
+var fp = kpf.Multiply(uf);
+```
+
+| Merkmal | LU | Cholesky |
+| :--- | :---: | :---: |
+| Matrix-Typ | Beliebig | **SPD** |
+| Aufwand | $\frac{2}{3}n^3$ | **$\frac{1}{3}n^3$** |
+| Speicher | $L, U$ | **Nur $L$** |
+| Stabilitätscheck | Nein | **Ja (Radikand)** |
+
+</div>
+</div>
+
+---
+
+### Post-Processing: Normalkräfte $N_e$, Euler-Knickung & Gleichgewicht
+
+<div class="columns">
+<div class="two">
+
+Aus den Verschiebungen $\mathbf{u}_f$ (alle $\vec{u}_i, \vec{u}_j$) folgen drei zentrale Nachweise:
+
+1. **Stabnormalkraft $N_e$:** $N_e = \frac{E \cdot A}{L}\,\Delta L = \frac{E \cdot A}{L}\,\vec{n}^\top(\vec{u}_j - \vec{u}_i)$ *(Zug $N_e > 0$: $\sigma_e = N_e / A \le R_{p02}$, z. B. $235\,\text{MPa}$)*
+2. **Euler-Knicklast:** $N_{\text{knick}} = \frac{\pi^2 E I}{L^2}$, $I = \frac{\pi}{64}(D^4-(D-2t)^4)$ *(Rohr $80\times 5\,\text{mm}, L=3\,\text{m} \implies 191{,}6\,\text{kN}$; Kranlast $\ge 100\,\text{kN} \implies |N_{\max}| \ge 200\,\text{kN}$!)*
+3. **Invariante:** $\|\sum \vec{F}_{\text{ext}} + \sum \vec{F}_{\text{Lager}}\| < 10^{-8}\,\text{N}$.
+
+</div>
+<div class="two">
+
+![](./Diagramme/Normalkraft_und_Knickung_Schema.svg)
+
+</div>
+</div>
+
+> **Showcase-Tipp:** Prüfen Sie die Gleichgewichtssumme in Track A & B in jedem Zeitschritt automatisiert!
+
+---
+
+<!-- _class: activity -->
+
+### Frage: Bug-Hunt bei Lagerung & Penalty-Methode
+
+Ein Kommilitone hat in seinem Solver testweise zwei Änderungen vorgenommen und beobachtet Abstürze sowie stark verfälschte Lagerkräfte:
+
+```csharp
+// Stelle 1 (Dreiecksträger mit Knoten 0 bei (0,0) und Knoten 1 bei (4,0)):
+// model.FixDof(n1.DofX);  // <-- testweise auskommentiert!
+model.FixDof(n1.DofY);
+model.FixDof(n2.DofY);
+
+// Stelle 2 (Eigener Randbedingungs-Versuch anstelle von Partition()):
+kGlobal[dof, dof] += 1.0e19; // Penalty ~10^12 * k statt K_ff und K_pf zu extrahieren
+```
+
+1. Warum wirft `kff.Cholesky()` bei **Stelle 1** eine Exception? Welche Starrkörpermode entsteht?
+2. Warum verrauscht **Stelle 2** (Penalty-Trick) die Verschiebungen und Lagerkräfte $\mathbf{f}_p$?
+3. Was passiert bei einem Zeilen-Hack `kGlobal[dof, *] = 0` und `kGlobal[dof, dof] = 1` mit Cholesky?
+
+> **Aufgabe:** Analysieren Sie alle drei Fragen in **3 Minuten** zu zweit (direkte Vorbereitung auf Aufgabe 1.3!).
+
+---
+
+<!-- _class: solution -->
+
+### Auflösung: Starrkörper-Modus & Symmetrie-Verlust
+
+1. **Stelle 1 (Horizontale Starrkörpermode):** Mit nur zwei Y-Sperren fehlt jegliche horizontale Festhaltung. Das gesamte Dreieck gleitet starr in $X$-Richtung ($\Delta L = 0$, Formänderungsenergie $0$), sodass $\mathbf{K}_{ff}$ einen Null-Eigenwert hat ($\det \mathbf{K}_{ff} = 0$) und nicht mehr SPD ist (`ArgumentException` in `Math.NET`).
+2. **Stelle 2 (Penalty-Konditionierung):** Die riesigen $10^{19}$-Einträge ($\sim 10^{12}\cdot k$) neben $k \approx 10^7$ treiben die Konditionszahl $\kappa(\mathbf{K}) \sim 10^{12}$ hoch und erzeugen **Stellenauslöschung** bei den kleinen Verschiebungen in 64-Bit-Gleitkommaarithmetik.
+3. **Zeilen-Überschreiben:** Nullt man nur Zeile `dof` ohne die zugehörige Spalte zu eliminieren, wird $\mathbf{K} \neq \mathbf{K}^\top$ **unsymmetrisch** – die Cholesky-Faktorisierung bricht sofort ab!
+4. **Konsequenz:** Immer über `free`- und `prescribed`-Indexmengen exakt in $\mathbf{K}_{ff}$ und $\mathbf{K}_{pf}$ partitionieren.
+5. **Übungstest (`Aufgabe 1.3`):** `CholeskySolver.Solve()` fängt die `Math.NET`-Exception sauber ab und meldet den kinematischen Mechanismus explizit an die Anwendung weiter.
+
+> **Merksatz:** Submatrix-Partitionierung schützt Symmetrie und Konditionszahl gleichermaßen!
+
+---
+
+![bg](./Illustrationen/Abschnitt_4.jpg)
+
+## 7.4: Erweiterung auf 3D & Nichtlineare Gleichungssysteme
+
+Dieser Abschnitt umfasst die folgenden Inhalte:
+
+- Dimensionsunabhängige FEM: Vom 2D- ($4\times 4$) zum 3D-Stab ($6\times 6$)
+- 3D-Kräftegleichgewicht am Raumknoten ($3N$ Freiheitsgrade)
+- Brücke zu Termin 05: Wenn $\mathbf{K}\mathbf{u} = \mathbf{f}$ nichtlinear wird (Inverse Kinematik (IK) via Newton-Raphson)
+- Verfahrens-Überblick: Wann nutze ich LU, Cholesky oder Newton-Raphson?
+
+---
+
+### Dimensionsunabhängige FEM: Vom 2D- ($4\times 4$) zum 3D-Stab ($6\times 6$)
+
+<div class="columns">
+<div class="two">
+
+3D-Erweiterung über Raumvektor $\vec{n} = (c_x, c_y, c_z)^\top$:
+
+| Kennwert | 2D | 3D |
+| :--- | :---: | :---: |
+| DOFs / Knoten | $2$ | **$3$:** $u_x, u_y, u_z$ |
+| Starrkörpermoden | $3$ | **$6$:** $3\,\text{T}, 3\,\text{R}$ |
+| Matrix $\mathbf{K}_e$ | $4 \times 4$ | **$6 \times 6$** |
+| System $\mathbf{K}$ | $2N \times 2N$ | **$3N \times 3N$** |
+
+</div>
+<div class="three">
 
 ![](./Screenshots/FachwerkElastisch3D_Screenshot.png)
 
 </div>
 </div>
 
----
-
-### Die 3D-Stab-Steifigkeitsmatrix (1/2)
-
-Ziel ist es, eine Matrix $\mathbf{k}_{\text{Stab}}$ zu finden, die die Knotenverschiebungen $\mathbf{u}$ direkt mit den resultierenden Knotenkäften $\mathbf{f}_{\text{Stab}}$ in Beziehung setzt: $\mathbf{f}_{\text{Stab}} = \mathbf{k}_{\text{Stab}} \mathbf{u}$.
-
-- **Vektor der Knotenverschiebungen**: $\mathbf{u} = (u_{ix}, u_{iy}, u_{iz}, u_{jx}, u_{jy}, u_{jz})^T$
-- **Vektor der Stabkräfte**: $\mathbf{f}_{\text{Stab}} = (\mathbf{f}_i^T, \mathbf{f}_j^T)^T$
-
-Setzt man die Formeln für $\Delta L$ und $S$ in die Kraftgleichungen ein, erhält man:
-
-$$
-\mathbf{f}_{\text{Stab}} = \frac{EA}{L} \cdot \Delta L \begin{pmatrix} -e_x \\ -e_y \\ -e_z \\ e_x \\ e_y \\ e_z \end{pmatrix} = \frac{EA}{L} \left( \begin{pmatrix} -e_x & -e_y & -e_z & e_x & e_y & e_z \end{pmatrix} \mathbf{u} \right) \begin{pmatrix} -e_x \\ -e_y \\ -e_z \\ e_x \\ e_y \\ e_z \end{pmatrix}
-$$
+> **Skalierungsprinzip:** Der 3D-Stab nutzt exakt dasselbe dyadische Produkt $\frac{E\cdot A}{L}\vec{n}\vec{n}^\top$, nur mit 3D-Vektor $\vec{n} \in \mathbb{R}^3$!
 
 ---
 
-### Die 3D-Stab-Steifigkeitsmatrix (2/2)
-
-Das Ausmultiplizieren der Vektoren führt zur **6x6-Stab-Steifigkeitsmatrix** $\mathbf{k}_{\text{Stab}}$:
-
-$$
-\mathbf{k}_{\text{Stab}} = \frac{EA}{L} \begin{pmatrix}
-e_x^2 & e_x e_y & e_x e_z & -e_x^2 & -e_x e_y & -e_x e_z \\
-e_y e_x & e_y^2 & e_y e_z & -e_y e_x & -e_y^2 & -e_y e_z \\
-e_z e_x & e_z e_y & e_z^2 & -e_z e_x & -e_z e_y & -e_z^2 \\
--e_x^2 & -e_x e_y & -e_x e_z & e_x^2 & e_x e_y & e_x e_z \\
--e_y e_x & -e_y^2 & -e_y e_z & e_y e_x & e_y^2 & e_y e_z \\
--e_z e_x & -e_z e_y & -e_z^2 & e_z e_x & e_z e_y & e_z^2
-\end{pmatrix}
-$$
-
-Diese Matrix beschreibt den Zusammenhang zwischen den 6 Verschiebungs-Freiheitsgraden eines Stabes und den daraus resultierenden 6 Knotenkräften im globalen Koordinatensystem.
-
----
-
-### Globales Gleichungssystem
-
-Die globale Steifigkeitsmatrix $\mathbf{K}$ des gesamten Fachwerks wird durch "Assemblierung" der einzelnen Stab-Steifigkeitsmatrizen $\mathbf{k}_{\text{Stab}}$ aufgebaut.
-
-- Für jeden Stab werden die 36 Elemente seiner $\mathbf{k}_{\text{Stab}}$-Matrix an die richtigen Positionen in der globalen Matrix $\mathbf{K}$ addiert. Die Positionen ergeben sich aus den globalen Freiheitsgraden der beiden Knoten des Stabes.
-- Dieser Prozess wird als **Direkte Steifigkeitsmethode** bezeichnet.
-
-Das resultierende globale Gleichungssystem lautet:
-
-$$
-\mathbf{K} \mathbf{u} = \mathbf{f}
-$$
-
-- $\mathbf{K}$: Globale Steifigkeitsmatrix (Größe $3k \times 3k$ für $k$ Knoten)
-- $\mathbf{u}$: Globaler Vektor der unbekannten Knotenverschiebungen
-- $\mathbf{f}$: Globaler Vektor der externen Kräfte
-
----
-
-### Numerische Lösung des Gleichungssystems
-
-Partitioniertes System: $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f - \mathbf{K}_{fp}\mathbf{u}_p \iff \mathbf{K}_{BB}\mathbf{u}_B = \mathbf{f}_B - \mathbf{K}_{BA}\mathbf{u}_A$
-
-<div class="columns top">
-<div>
-
-**Ideales Fachwerk ($\mathbf{A} \mathbf{x} = \mathbf{b}$)**
-- Regulär, nicht symmetrisch
-- LU-Faktorisierung mit Pivotisierung:
-```csharp
-// O(2/3 n^3) Aufwand
-Vector<double> x = A.Solve(b);
-```
-- Nie explizit invertieren (`A.Inverse()`)!
-
-</div>
-<div>
-
-**Elastisches Fachwerk ($\mathbf{K}_{ff} \mathbf{u}_f = \mathbf{f}_f'$)**
-- $\mathbf{K}_{ff} \equiv \mathbf{K}_{BB}$ ist **symmetrisch positiv-definit**
-- **Cholesky-Zerlegung** ($\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^T$):
-```csharp
-// O(1/3 n^3): 2x schneller als LU
-var uB = kBB.Cholesky().Solve(fB);
-```
-- Robuster Fallback bei Singularität
-
-</div>
-</div>
-
----
-## 7.5: Programmtechnische Umsetzung
-
-Dieser Abschnitt umfasst die folgenden Inhalte:
-
-- Datenstrukturen zur Repräsentation eines Fachwerks
-- Klassen für Knoten (`Node`), Stäbe (`Rod`) und das Fachwerk (`Truss`)
-- Verwendung von numerischen Bibliotheken am Beispiel von `Math.NET Numerics`
-
----
-
-### Programmtechnische Umsetzung: Datenstrukturen für das ideale 2D-Fachwerk
+### 3D-Kräftegleichgewicht am Raumknoten
 
 <div class="columns">
-<div class="one">
+<div class="three">
 
-Das Modell umfasst drei zentrale Klassen:
+An jedem Knoten $i$ stehen für die Stäbe $j = 1, 2, 3$ nun **drei** Gleichgewichtsbedingungen in $x, y, z$ (Kräfte $N_1, N_2, N_3$ bzw. $N_j$ und Richtungen $\vec{n}_1, \vec{n}_2, \vec{n}_3$):
 
-- **`Truss`**: Gesamtes Fachwerk mit `Node`- und `Rod`-Listen. `Solve()` berechnet das Gleichgewicht.
-- **`Node`**: Koordinaten, Lagerung (`FixX`, `FixY`) und Lasten (`ForceX`, `ForceY`).
-- **`Rod`**: Stab zwischen zwei Knoten; speichert die Stabkraft `Force`.
+$$\sum N_j \cdot \vec{n}_j + \vec{F}_{\text{ext}} = \vec{0}$$
+
+$$\begin{bmatrix} \vec{n}_1 & \vec{n}_2 & \vec{n}_3 \end{bmatrix} \begin{pmatrix} N_1 \\ N_2 \\ N_3 \end{pmatrix} = -\vec{F}_{\text{ext}}$$
 
 </div>
 <div class="two">
 
-![](./Diagramme/Model.svg)
+![](./Diagramme/Kraeftegleichgewicht_3D.svg)
 
 </div>
 </div>
+
+> **Mindestlagerung 3D & Dimension:** Ein räumliches Fachwerk (Abzählkriterium 3·N = M + r, jede Elementmatrix besitzt die Dimension 6×6) erfordert mindestens **6** Auflagerreaktionen in nicht-kollinearen Richtungen, sonst bleibt eine Drehachse im Raum frei ([Anhang A](./Folien_Anhang_A_FEM_Herleitungen_und_3D.md)).
 
 ---
 
-### Die `Node`-Klasse
+### Brücke zu T05: Wenn $\mathbf{K}\mathbf{u} = \mathbf{f}$ nichtlinear wird (Newton-Raphson)
 
-<div class="columns">
-<div>
+<div class="columns top">
+<div class="two">
 
-Die `Node`-Klasse speichert alle relevanten Informationen für einen einzelnen Knotenpunkt:
-- **`Name`**: Ein Bezeichner für den Knoten.
-- **`PositionX`, `PositionY`**: Die Koordinaten des Knotens in der 2D-Ebene.
-- **`FixX`, `FixY`**: Boole'sche Werte, die angeben, ob der Knoten in X- oder Y-Richtung als Festlager fixiert ist.
-- **`ForceX`, `ForceY`**: Die an diesem Knoten angreifenden externen Kräfte (Lasten).
+In **Termin 05** berechneten wir die SCARA-Vorwärtskinematik ($L_1, L_2$, Winkel $\theta_1, \theta_2$):
+
+$$x = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2)$$
+$$z = -\big(L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2)\big)$$
+
+- **Residuum zu $\mathbf{p}_{\text{soll}}$:** $\mathbf{r}(\boldsymbol{\theta}) = (x, z)^\top - \mathbf{p}_{\text{soll}} = \mathbf{0}$.
+- **Newton-Schritt:** Analog zu 1D ($f'\delta = -f$) löst $\mathbf{J}(\boldsymbol{\theta}) \cdot \boldsymbol{\delta} = -\mathbf{r}(\boldsymbol{\theta})$ nach $\boldsymbol{\delta} = (\Delta\theta_1, \Delta\theta_2)^\top$.
+- **Konvergenz:** Abseits von Singularitäten sinkt $\|\mathbf{r}\|_2$ in 4–6 Schritten unter $10^{-6}\,\text{m}$.
 
 </div>
-<div>
+<div class="two">
+
+![](./Diagramme/Newton_Raphson_SCARA_IK.svg)
+
+</div>
+</div>
+
+> **Kreis geschlossen:** Newton-Raphson ersetzt ein nichtlineares System schrittweise durch lineare Tangenten-LGS!
+
+---
+
+### Jacobi-Matrix $\mathbf{J}$, Singularität & Damped Least Squares (DLS)
+
+<div class="columns top">
+<div class="three">
+
+Die **Jacobi-Matrix $\mathbf{J}$** sammelt alle partiellen Ableitungen des TCP $(x, z)$ nach $(\theta_1, \theta_2)$ als lokale Tangente:
+
+$$\mathbf{J}(\boldsymbol{\theta}) = \begin{pmatrix} \frac{\partial x}{\partial \theta_1} & \frac{\partial x}{\partial \theta_2} \\ \frac{\partial z}{\partial \theta_1} & \frac{\partial z}{\partial \theta_2} \end{pmatrix}, \quad \det\mathbf{J} = -L_1 L_2 \sin\theta_2$$
+
+- **Singularität ($\theta_2 = 0^\circ / 180^\circ$):** $\det\mathbf{J} = 0 \implies$ reine Newton-Schritte explodieren!
+- **Rettung (DLS):** $\lambda > 0 \implies \big(\mathbf{J}^\top\mathbf{J} + \lambda^2\mathbf{I}\big)\boldsymbol{\delta} = -\mathbf{J}^\top\mathbf{r}$ ist SPD.
+- **Einheiten (T05):** Winkel in Radiant ([Anhang C](./Folien_Anhang_C_Nichtlineare_LGS_Newton_Raphson.md)).
+
+</div>
+<div class="two">
 
 ```csharp
-public class Node
-{
-    public string Name { get; set; }
-    
-    // Position des Knotens
-    public double PositionX { get; set; }
-    public double PositionY { get; set; }
-
-    // Lagerung des Knoten (true = fixiert)
-    public bool FixX { get; set; }
-    public bool FixY { get; set; }
-
-    // Last- oder Lagerkraft
-    public double ForceX { get; set; }
-    public double ForceY { get; set; }
-}
+// Normalfall vs. Singularitätsschutz (DLS)
+// J(theta_1, theta_2) mit L_1, L_2 und det(J) = -L_1 * L_2 * sin(theta_2)
+var delta = Math.Abs(J.Determinant()) > 1e-3
+    ? J.Solve(-r)
+    : (J.TransposeThisAndMultiply(J)
+       + lambda * lambda * DenseMatrix.CreateIdentity(2))
+      .Cholesky().Solve(-J.TransposeThisAndMultiply(r));
 ```
 
+- **Cholesky im IK-Loop:** Selbst am Arbeitsraum-Rand bleibt das gedämpfte System positiv definit.
+- **Dämpfung ($\lambda = 0{,}05$):** Hält die Schrittweite $\boldsymbol{\delta}$ auch exakt auf $\det\mathbf{J} = 0$ beschränkt.
+
 </div>
 </div>
+
+> **Merksatz:** Damped Least Squares (DLS) verwandelt eine singuläre $\mathbf{J}$ in ein garantiert lösbares SPD-System!
 
 ---
 
-### Die `Rod`-Klasse
+### Cholesky vs. LU vs. Newton-Raphson im Verfahrens-Überblick
+
+Welcher numerische Löser passt zu welcher Aufgabenstellung?
+
+| Problemklasse | Beispiel | Matrix-Eigenschaft | Bester Löser | Besonderheit |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ideales Fachwerk** | $\mathbf{A}\mathbf{s} = \mathbf{b}$ (7.1) | Regulär, **unsymmetrisch** | **LU** (`A.Solve(b)`) | $\mathcal{O}(\frac{2}{3}n^3)$, Pivotisierung |
+| **Elastische FEM** | $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f$ (7.3) | **SPD** (symm. pos. def.) | **Cholesky** (`kff.Cholesky()`) | $\mathcal{O}(\frac{1}{3}n_f^3)$, prüft Stabilität |
+| **Große Netze** | $n_f > 10^5$ DOFs | SPD, dünn besetzt | **Sparse Cholesky / CG** | Konjugierte Gradienten (CG) |
+| **Nichtlinear** | **SCARA-IK**, große Seile | Abhängig von $\boldsymbol{\theta}, \mathbf{u}$ | **Newton-Raphson** ($\mathbf{J}$) | $\mathbf{J}\boldsymbol{\delta} = -\mathbf{r}$ iterativ |
+
+> **Merksatz:** Einmaliges Faktorisieren ($\mathbf{L}$) spart bei **Wanderlasten (Track A & B)** Zeit, weil $\mathbf{L}$ für alle Lastpositionen wiederverwendet wird!
+
+---
+
+<!-- _class: activity -->
+
+### Frage: Solver-Wahl & SCARA-Singularität
+
+Ordnen Sie den drei praxisnahen Problemstellungen aus Termin 05 und Termin 07 jeweils den passenden Gleichungslöser zu und prüfen Sie die numerischen Grenzbereiche:
+
+1. **Elastischer 3D-Portalkran ($120$ Stäbe, wandernde Last $\mathbf{f}_f(t)$):**  
+   Welcher Algorithmus (**LU**, **Cholesky** oder **Newton-Raphson**) ist hier optimal – und wie oft muss $\mathbf{K}_{ff}$ faktorisiert werden, solange kein Stab bricht?
+2. **Ideales 2D-Dreieck ($\mathbf{A}\mathbf{s} = \mathbf{b}$, $6\times 6$, unsymmetrisch):**  
+   Warum lässt sich hier `Cholesky()` nicht einsetzen, und welches Verfahren nutzt `A.Solve(b)` stattdessen?
+3. **SCARA-Roboterarm im Grenzbereich ($\theta_2 = 0^\circ$, gestreckt):**  
+   Was passiert geometrisch und algebraisch mit dem Newton-Schritt $\mathbf{J}\boldsymbol{\delta} = -\mathbf{r}$ bei radialen Zielpunkten außerhalb der Reichweite?
+
+> **Aufgabe:** Diskutieren und begründen Sie alle drei Fälle in **3 Minuten** mit Ihrem Team-Partner *(prüfen Sie dabei Symmetrie, Rechenzeit und Singularität)*!
+
+---
+
+<!-- _class: solution -->
+
+### Auflösung: Passender Löser, Multi-Load-Case & Singularität
+
+1. **3D-Portalkran (Elastische FEM):** Da $\mathbf{K}_{ff}$ symmetrisch positiv definit (SPD) ist, gewinnt **Cholesky** ($2\times$ schneller als LU, prüft Stabilität). Solange kein Stab bricht, genügt **eine einzige** Zerlegung $\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^\top$ für alle Lastpositionen – danach kosten $100$ Wanderlasten nur noch Vorwärts-/Rückwärtseinsetzen mit $\mathcal{O}(n_f^2)$!
+2. **Ideales 2D-Dreieck ($\mathbf{A}\mathbf{s}=\mathbf{b}$):** Da die Geometriematrix $\mathbf{A}$ nicht symmetrisch ist, scheitert Cholesky; `A.Solve(b)` verwendet die **LU-Zerlegung** mit partieller Pivotisierung ($\mathbf{P}\mathbf{A}=\mathbf{L}\mathbf{U}$).
+3. **SCARA-Singularität ($\theta_2 = 0^\circ$ oder $180^\circ$):** Bei gestrecktem bzw. komplett eingefaltetem Arm werden die Spalten der Jacobi-Matrix $\mathbf{J}$ kollinear ($\det\mathbf{J} = -L_1 L_2 \sin\theta_2 = 0$). *Damped Least Squares* $(\mathbf{J}^\top\mathbf{J}+\lambda^2\mathbf{I})\boldsymbol{\delta} = -\mathbf{J}^\top\mathbf{r}$ stabilisiert die Iteration auch am Rand des Arbeitsraums ([Anhang C](./Folien_Anhang_C_Nichtlineare_LGS_Newton_Raphson.md)).
+4. **Praxisregel für `TrussFemSolver`:** Prüfen Sie vor dem Löseraufruf stets Symmetrie, Matrixstruktur und ob sich die Zerlegung $\mathbf{L}$ cachen lässt.
+
+> **Merksatz:** Die Struktur der Matrix ($\mathbf{A}$ vs. SPD $\mathbf{K}_{ff}$ vs. nichtlinear $\mathbf{r}$) diktiert immer die Wahl des Lösers – und entscheidet über Faktorisierungs-Caching sowie Konvergenz!
+
+---
+
+![bg](./Illustrationen/Abschnitt_5.jpg)
+
+## 7.5: C#-Umsetzung in `TrussFemSolver` & Verheiratung mit T03
+
+Dieser Abschnitt umfasst die folgenden Inhalte:
+
+- Saubere Software-Architektur der Übungsvorlage (`TrussFemSolver.sln`)
+- Blockpartitionierung in C# (`GlobalStiffnessMatrix.Partition`)
+- Cholesky-Lösung, Fehlerfang und Gleichgewichtscheck (`CholeskySolver.Solve`)
+- Verheiratung mit Termin 03: Canvas-Koordinaten, Einheiten und Verformungsüberhöhung
+
+---
+
+### Software-Architektur der Vorlage (`TrussFemSolver.sln`)
 
 <div class="columns">
-<div>
+<div class="two">
 
-Die `Rod`-Klasse ist die einfachste Struktur:
-- Sie verbindet zwei Knoten (`NodeA`, `NodeB`).
-- Das `Force`-Feld speichert das Ergebnis der Berechnung: die Zug- (positiv) oder Druckkraft (negativ) im Stab.
+Strikte Trennung von **FEM-Kern** (`Fem/`) und UI:
+
+- **`Node` & `TrussElement`:** `DofX`, `DofY`, $\mathbf{K}_e$, Stabkraft.
+- **`GlobalStiffnessMatrix`:** Assemblierung & Blöcke (`Kff`, `Kpf`, `Ff`).
+- **`CholeskySolver` & `FemSolution`:** Lösen $\mathbf{u}_f$, $\mathbf{f}_p$ + Check.
+- **Übung:** `TrussFemSolver.sln` (nicht `Beispiele/`).
 
 </div>
-<div>
+<div class="three">
 
-```csharp
-public class Rod
-{
-    public Node NodeA { get; set; }
-    public Node NodeB { get; set; }
-    
-    // Berechnetes Ergebnis
-    public double Force { get; set; }
-}
-```
+![](./Diagramme/TrussFemSolver_Architektur.svg)
 
 </div>
 </div>
 
 ---
 
-### Die `Truss`-Klasse
+### Blockpartitionierung (`Partition()`) *(fertig in der Vorlage)*
 
-<div class="columns">
-<div>
+<div class="columns top">
+<div class="two">
 
-Die `Truss`-Klasse orchestriert das Modell:
-- Sie hält Listen für alle Knoten und Stäbe.
-- `AddNode` und `AddRod` sind "Factory"-Methoden, um das Fachwerk einfach aufzubauen.
-- Die `Solve`-Methode (hier nur angedeutet) ist der Ort, an dem die Koeffizientenmatrix `A` und der Lastvektor `b` aufgebaut und das LGS gelöst wird.
+So trennt `Partition()` in `GlobalStiffnessMatrix.cs` die Gesamtmatrix `kGlobal` sauber auf:
 
-</div>
-<div>
-
-```csharp
-public class Truss
-{
-    public List<Node> Nodes = new List<Node>();
-    public List<Rod> Rods = new List<Rod>();
-
-    public Node AddNode(double posX, double posY,
-        bool fixX, bool fixY, double fx, double fy)
-    {
-        // Knoten erzeugen, registrieren und zurückgeben
-    }
-
-    public Rod AddRod(Node a, Node b) => /* Stab registrieren */;
-
-    public void Solve() => /* LGS A*x = b aufbauen und lösen */;
-}
-```
+- **`prescribed` & `free`:** Sortierte Indizes der gesperrten (`FixedDofs`) und freien DOFs (`TotalDofs`).
+- **`kff` & `ff`:** Submatrix $\mathbf{K}_{ff}$ und Lasten `ExternalForces` (`i`, `j`).
+- **`kpf`:** Koppelblock $\mathbf{K}_{pf}$ für die Auflagerkräfte.
 
 </div>
-</div>
-
----
-
-### Erweiterung: Datenmodell für das elastische Fachwerk (FEM)
-
-<div class="columns">
-<div>
-
-Für die FEM-Berechnung werden die Datenstrukturen erweitert:
-
-- **`ElasticNode`**: Verschiebungen `DisplacementX`, `DisplacementY` ($u_x, u_y$).
-- **`ElasticRod`**: Elastizitätsmodul `Elasticity` ($E$) und Querschnittsfläche `Area` ($A$).
-- **Schnittkraft (Post-Processing):** Nach Lösen von $\mathbf{K}_{BB} \mathbf{u}_B = \mathbf{f}_B'$:
-  $$S = \frac{EA}{L} \left[ \mathbf{e} \cdot (\mathbf{u}_j - \mathbf{u}_i) \right]$$
-
-</div>
-<div>
-
-```csharp
-public class ElasticNode : Node {
-    public double DisplacementX { get; set; }
-    public double DisplacementY { get; set; }
-}
-public class ElasticRod : Rod {
-    public double Elasticity { get; set; } // E [Pa]
-    public double Area { get; set; }       // A [m^2]
-    public double ComputeNormalForce() {
-        var (a, b) = ((ElasticNode)NodeA, (ElasticNode)NodeB);
-        double dx = b.PositionX - a.PositionX, dy = b.PositionY - a.PositionY;
-        double L = Math.Sqrt(dx * dx + dy * dy);
-        double du = (b.DisplacementX - a.DisplacementX) * (dx / L) + (b.DisplacementY - a.DisplacementY) * (dy / L);
-        return (Elasticity * Area / L) * du;
-    }
-}
-```
-
-</div>
-</div>
-
----
-
-### C#-Implementierung: Index-Partitionierung (`Kff`, `Kpf`, `Ff`)
-
-Extraktion der freien (`free`) und gesperrten (`prescribed`) Freiheitsgrade aus $\mathbf{K}_{\text{global}}$ (`GlobalStiffnessMatrix.cs`):
+<div class="three">
 
 ```csharp
 var prescribed = FixedDofs.OrderBy(d => d).ToArray();
-var free = Enumerable.Range(0, TotalDofs).Except(FixedDofs).OrderBy(d => d).ToArray();
+var free = Enumerable.Range(0, TotalDofs)
+                     .Except(FixedDofs).OrderBy(d => d).ToArray();
 
+var kGlobal = AssembleGlobalMatrix();
 var kff = new DenseMatrix(free.Length, free.Length);
 var ff  = new DenseVector(free.Length);
 for (int i = 0; i < free.Length; i++) {
@@ -1062,29 +827,59 @@ for (int i = 0; i < prescribed.Length; i++)
         kpf[i, j] = kGlobal[prescribed[i], free[j]];
 ```
 
+</div>
+</div>
+
+> **Sauberkeit zahlt sich aus:** Kein einziger Penalty-Wert verunreinigt `kff` – volle Symmetrie bleibt bitgenau erhalten!
+
 ---
 
-### Verwendung von Bibliotheken (`Math.NET Numerics`)
+### Cholesky-Lösung & Gleichgewicht (`Solve()`) *(fertig in der Vorlage)*
 
-- Numerische Bibliotheken bieten hochoptimierte und stabile LGS-Löser.
-- **Ideales Fachwerk:** Direkte Lösung via `A.Solve(b)` (LU-Zerlegung)
-- **Elastisches Fachwerk:** Cholesky-Zerlegung `kff.Cholesky().Solve(ff)` ($\mathbf{K}_{ff} \equiv \mathbf{K}_{BB}$)
+In `CholeskySolver.Solve(model)` folgen auf `model.Partition()` exakt drei Schritte – inklusive Absicherung gegen einen kinematischen Mechanismus (`try / catch`):
 
 ```csharp
-using MathNet.Numerics.LinearAlgebra;
+var (freeDofs, prescribedDofs, kff, kpf, ff) = model.Partition();
 
-// Ideales Fachwerk: Direkte LU-Lösung mit partieller Pivotisierung
-Vector<double> x = A.Solve(b);
-
-// Elastisches Fachwerk: Cholesky-Zerlegung (LL^T) & Auflagerreaktionen f_p = K_pf * u_f
 Vector<double> uf;
 try {
-    uf = kff.Cholesky().Solve(ff);
-} catch (ArgumentException ex) { // Falls K_ff nicht positiv definit (Mechanismus!)
-    throw new InvalidOperationException("Tragwerk kinematisch instabil!", ex);
+    uf = kff.Cholesky().Solve(ff); // K_ff = L * L^T
+} catch (Exception ex) {           // Falls K_ff nicht positiv definit (z. B. Aufgabe 1.3 / Stabbruch!)
+    throw new InvalidOperationException("Tragwerk kinematisch instabil (Mechanismus)!", ex);
 }
-Vector<double> fp = kpf.Multiply(uf); // Auflagerreaktionskräfte
+
+var uGlobal = new DenseVector(model.TotalDofs);
+for (int i = 0; i < freeDofs.Length; i++) uGlobal[freeDofs[i]] = uf[i]; // u_p bleibt 0
+
+Vector<double> fp = kpf.Multiply(uf); // Exakte Auflagerkräfte f_p = K_pf * u_f
+// Danach: Elementkräfte N_e berechnen & |SumFx|, |SumFy| < 1e-8 N in FemSolution prüfen!
 ```
+
+- **Track-B-Brücke:** Reißt bei Fahrzeug-Überfahrt ein zentraler Stab, fangen Sie diese Exception ab und lösen die **Einsturz-Animation** aus (`TriggerBridgeCollapse()`).
+
+---
+
+### Verheiratung mit Termin 03: JSON-Schnittstelle, Einheiten & Überhöhung
+
+<div class="columns top">
+<div class="two">
+
+Vom T03-Canvas in den FEM-Solver:
+
+- **JSON (`T03TrussImporter`):** `Id` $1 \dots N \to 0 \dots N-1$; `IsFixedSupport`/`IsRollerSupport` $\to$ `FixDof`.
+- **Einheiten:** Lasten $\text{kN} \to \text{N}$ ($\cdot 1000$); $E = 210\,\text{GPa}, A = 10^{-4}\,\text{m}^2$ ergänzen.
+- **Überhöhung:** $+Y$ oben $\to$ `ToScreen`; $\vec{p}_{\text{vis}} = \vec{p}_i + \alpha_{\text{scale}} \cdot \vec{u}_i$ ($u_f, f_p, N_e$).
+- **Farbcode:** Zug ($N_e > 0$) blau, Druck ($N_e < 0$) rot, Last rot, Lager grün.
+
+</div>
+<div class="two">
+
+![](./Diagramme/T03_Canvas_T07_FEM_Pipeline.svg)
+
+</div>
+</div>
+
+> **Showcase-Check:** Prüfen Sie nach dem Spiegeln von $Y$, dass alle grünen Auflagerpfeile in die physikalisch richtige Richtung zeigen!
 
 ---
 
@@ -1092,12 +887,37 @@ Vector<double> fp = kpf.Multiply(uf); // Auflagerreaktionskräfte
 
 # Zusammenfassung Kapitel 7
 
-- **Statische Modelle** beschreiben Systeme im Kräfte- und Momentengleichgewicht.
-- Das **ideale Fachwerk (2D und 3D)** beruht auf reinen Zug- und Druckstäben mit gelenkigen Knoten und führt zu einem linearen Gleichungssystem $\mathbf{A} \mathbf{s} = \mathbf{f}$.
-- Das **elastische Fachwerk (2D und 3D)** berücksichtigt die Dehnbarkeit der Stäbe nach dem Hooke'schen Gesetz. Die Linearisierung für kleine Verformungen führt zur Stab-Steifigkeitsmatrix $\mathbf{k}_{\text{Stab}}$.
-- Durch **Assemblierung** aller Stabsteifigkeiten und Einbau der Randbedingungen entsteht das globale Gleichungssystem $\mathbf{K} \mathbf{u} = \mathbf{f}$.
-- Für die **programmtechnische Lösung** des LGS eignen sich direkte Verfahren (Gauß, LU) und iterative Methoden (z.B. mit `Math.NET Numerics`).
-- Die Visualisierung der berechneten Verformungen und Kräfte erfolgt über 2D-Vektorgrafiken (Kapitel 3) bzw. 3D-OpenGL (Kapitel 5).
+- **Statisches Gleichgewicht:** Ein System ruht, wenn $\sum \vec{F} = \vec{0}$ und $\sum \vec{M} = \vec{0}$ gelten; im idealen Fachwerk ($\mathbf{A}\mathbf{s}=\mathbf{b}$) scheitern wir bei Überbestimmtheit ($M+r > 2N$).
+- **Kinematik & Elementsteifigkeit:** Projektion $\Delta L \approx \vec{n}^\top(\vec{u}_j - \vec{u}_i)$ und Hooke'sches Gesetz ($N = \frac{E \cdot A}{L}\Delta L$) ergeben die symmetrische $4\times 4$-Matrix $\mathbf{K}_e = \frac{E \cdot A}{L}\mathbf{b}^\top\mathbf{b}$.
+- **Assemblierung & Blockpartitionierung:** *Scatter-Add* (`+=`) baut $\mathbf{K}$ auf; saubere $f/p$-Partitionierung erhält die SPD-Eigenschaft von $\mathbf{K}_{ff}$ für Cholesky ($\mathbf{L}\mathbf{L}^\top$, $\frac{1}{3}n^3$) und liefert Lagerkräfte $\mathbf{f}_p = \mathbf{K}_{pf}\mathbf{u}_f$.
+- **3D & Nichtlineare Systeme:** Das Blockschema $\vec{n}\vec{n}^\top$ skaliert nahtlos auf $6\times 6$; nichtlineare Probleme (SCARA-IK) lösen wir iterativ mit Newton-Raphson ($\mathbf{J}\boldsymbol{\delta} = -\mathbf{r}$).
+- **Verheiratung mit T03:** `TrussFemSolver.sln` rechnet rein in SI-Einheiten und koppelt Ergebnisse über `FemSolution` mit überhöhten Verformungen und Farbcodes an den WPF-Canvas.
+
+---
+
+<!-- _class: appendix -->
+
+### Vertiefung im Selbststudium: Anhänge A–C
+
+Vertiefende Herleitungen, Zahlenbeispiele und C#-Code finden Sie in drei optionalen Anhängen:
+
+<div class="columns">
+<div class="two">
+
+- **[Anhang A: FEM-Herleitungen & 3D](./Folien_Anhang_A_FEM_Herleitungen_und_3D.md)**  
+  Taylor-Reihe, Energie $\Pi(\mathbf{u})$, Transformation $\mathbf{T}^\top\mathbf{k}_{\text{loc}}\mathbf{T}$, $6\times 6$-Matrix und alle 4 Euler-Knickfälle.
+- **[Anhang B: LGS & Cholesky im Detail](./Folien_Anhang_B_LGS_Algorithmen_und_Cholesky.md)**  
+  Gauß & LU ($3\times 3$), Cholesky $L_{jj}$, Sparse-Netze (Cuthill-McKee), Jacobi, CG & Kondition $\kappa$.
+- **[Anhang C: Nichtlineare LGS & Newton](./Folien_Anhang_C_Nichtlineare_LGS_Newton_Raphson.md)**  
+  SCARA-IK aus T05, analytische Jacobi-Matrix $\mathbf{J}$, Singularitätsschutz & `Math.NET`-Code.
+
+</div>
+<div class="two">
+
+![](./Diagramme/Anhang_Uebersicht_T07.svg)
+
+</div>
+</div>
 
 ---
 
@@ -1107,8 +927,15 @@ Vector<double> fp = kpf.Multiply(uf); // Auflagerreaktionskräfte
 
 Mit der FEM-Steifigkeitsmatrix $\mathbf{K}\mathbf{u} = \mathbf{f}$ und der Cholesky-Zerlegung beherrschen wir nun das **zeitunabhängige statische Gleichgewicht** ($\sum \vec{F} = \mathbf{0}$):
 
-- **Wo Statik endet:** Sobald Antriebskräfte, Trägheiten und Dämpfungen wirken ($\sum \vec{F} = m \cdot \ddot{\mathbf{x}} \neq \mathbf{0}$), reicht kein einzelnes lineares Gleichungssystem mehr aus.
-- **Nächster Schritt (Termin 08):** Wir steigen ein in **kontinuierliche Differentialgleichungen (ODEs)**, modulare S-Functions, **Runge-Kutta 4 (RK4)** und geschlossene PID-Regelkreise!
+- **Wo Statik endet:** Sobald Antriebskräfte, Massenträgheit und Dämpfung wirken ($\sum \vec{F} = m \cdot \ddot{\mathbf{x}} \neq \mathbf{0}$), verändert sich der Zustand kontinuierlich über die Zeit $t$.
+- **Nächster Schritt (Termin 08):** Wir steigen ein in **kontinuierliche gewöhnliche Differentialgleichungen (ODEs)** im Zustandsraum, modulare `ISFunction`-Bausteine, **Runge-Kutta 4 (RK4)** und geschlossene PID-Regelkreise mit Anti-Windup!
+
+```csharp
+// T07 Statik (heute):         uf = kff.Cholesky().Solve(ff); // sum(F) = 0, zeitunabhängig
+// T08 Dynamik (nächste Woche): x = rk4.Step(t, x, dt);        // dx/dt = f(t, x, u), m * x'' = sum(F)
+```
+
+> **Showcase-Fokus (T08):** Vorführung von Portalkran (Track A) / Bridge Constructor (Track B) inkl. Live-Stabbruch-Stresstest auf `K_ff`!
 
 ---
 
@@ -1116,28 +943,29 @@ Mit der FEM-Steifigkeitsmatrix $\mathbf{K}\mathbf{u} = \mathbf{f}$ und der Chole
 
 ### Hausübung Termin 07: Statik, FEM & Cholesky
 
-**Stufe 1 (Basisaufgabe `1.1`–`1.3` für alle Teams auf `TrussFemSolver.sln`):** Auflager-/Kraftpfeile, 5-Knoten-Auslegerkran & Singularitäts-Test ([Aufgabenblatt 07](../Uebung/Aufgabenblatt.md)) $\to$ **Stufe 2 (Vertiefung – Wahl: Track A ODER Track B, 10 Pkt.):**
+**Stufe 1 (Basisaufgabe `1.1`–`1.4` auf `TrussFemSolver.sln`):** Stabnormalkraft (`ComputeNormalForce`) + Canvas-Pfeile/-Lager, 5-Knoten-Auslegerkran, Singularitäts-Test & `dotnet test` ([Aufgabenblatt 07](../Uebung/Aufgabenblatt.md)) $\to$ **Stufe 2 (Vertiefung im Wahlmodell – Track A ODER Track B, 10 Pkt.):**
 
 <div class="columns">
 <div class="two">
 
 #### Stufe 2 – Track A: Portalkran-FEM (Industrie)
-- **Verheiratung mit T03:** 2D-WPF-Canvas
-- Reale Hallenkran-Geometrie ($24\,\text{m}$)
-- Wanderlast $F_{\text{Last}} = 50\,\text{kN}$ (Laufkatze)
-- Math.NET Cholesky-Lösung für $\mathbf{u}$
-- Farbgradient (Zug blau, Druck rot)
+- **T03-Brücke:** 2D-WPF-Canvas & JSON ($24\,\text{m}$)
+- Laufkatze ($50\,\text{kN}$ Nenn-, $\ge 100\,\text{kN}$ Überlast)
+- Cholesky-Lösung für Verschiebungen $\mathbf{u}$
+- Überhöhte Verformung & Zug-/Druck-Farben
+- Euler-Knicknachweis ($N_{\text{knick}}$) & $\sum\vec{F}=\vec{0}$
 
 </div>
 <div class="two">
 
 #### Stufe 2 – Track B: Bridge Constructor (Game)
-- **Verheiratung mit T03:** Interaktive Brücke
-- LKW-Überfahrt mit dynamischer Achslast
-- Cholesky-Statik in jedem Zeitschritt
-- Knicknachweis & Bruch ($S \ge S_{\text{krit}}$)
-- Dynamischer Einsturz kollabierender Stäbe
+- **T03-Brücke:** Interaktive Brücke & JSON ($20\,\text{m}$)
+- Lastkraftwagen (LKW)-Überfahrt (15 + 25 kN)
+- Schrittweise Cholesky-Statik alle $50\,\text{ms}$
+- Stabbruch bei $|N_e| > N_{\text{zul}}$ & Re-Assemblierung
+- Einsturz-Animation bei singulärer $\mathbf{K}_{ff}$
 
 </div>
 </div>
 
+> **Code-Defense (Säule 2b, 20 %):** Live am Beamer prüfen wir das globale Kräftegleichgewicht ($\|\sum\vec{F}\| < 10^{-8}\,\text{N}$), die exakte Blockpartitionierung ohne Penalty-Tricks und das saubere Abfangen singulärer Matrizen bei Stabbruch!

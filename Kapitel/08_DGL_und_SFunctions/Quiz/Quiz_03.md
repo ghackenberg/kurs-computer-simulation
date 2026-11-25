@@ -15,7 +15,7 @@
 Dieses Quiz überprüft zu Beginn von Termin 08 nach dem Prinzip der strikten Rückwärts-Kausalität ausschließlich den Stoff der vorangegangenen Termine 05, 06 und 07 (Kapitel 05, 06 und 07): die mathematische 3D-Visualisierung mit `SharpGL`/OpenGL (Szenengraph, homogene Matrizen, Kugelkoordinaten-Orbitkamera), die parallele Hochleistungsverarbeitung in C#/.NET (TPL, Amdahlsches Gesetz, Race Conditions, False Sharing) sowie das Aufstellen und Lösen linearer Gleichungssysteme elastischer 2D-Fachwerke mit `Math.NET Numerics` (Steifigkeitsmatrix, Lagerung, Cholesky-Zerlegung).
 
 ### Stoffabgrenzung & Tabu-Grenzen (Rückwärts-Kausalität)
-* **Geprüfte Inhalte (Termin 05, 06 & 07):** Kapitel 05 (SharpGL 3D-Pipeline, Kugelkoordinaten-Orbit-Kamera & Gimbal-Lock-Schutz, homogene $4 \times 4$-Matrizen, Szenengraph `glPushMatrix`/`glPopMatrix`, Vorwärtskinematik, Phong-Beleuchtung), Kapitel 06 (TPL `Parallel.For`, Partitionierung, Race Conditions, `Interlocked` vs. `lock`, False Sharing auf CPU-Cache-Lines, Amdahlsches Gesetz & Speedup), Kapitel 07 (Statische 2D-FEM-Fachwerke, Federsteifigkeit $k = EA/L$, globale Steifigkeitsmatrix $\mathbf{K}$, Blockpartitionierung $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f$, Starrkörpermoden & Lagerungen, Cholesky-Zerlegung $\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^\top$).
+* **Geprüfte Inhalte (Termin 05, 06 & 07):** Kapitel 05 (SharpGL 3D-Pipeline, Kugelkoordinaten-Orbit-Kamera & Gimbal-Lock-Schutz, homogene $4 \times 4$-Matrizen, Szenengraph `glPushMatrix`/`glPopMatrix`, Vorwärtskinematik, Phong-Beleuchtung), Kapitel 06 (TPL `Parallel.For`, Partitionierung, Race Conditions, `Interlocked` vs. `lock`, False Sharing auf CPU-Cache-Lines, Amdahlsches Gesetz & Speedup), Kapitel 07 (Statische 2D/3D-FEM-Fachwerke, Abzählkriterium $2N=M+r$ bzw. $3N=M+r$, Elementsteifigkeitsmatrix $4\times 4$ und $6\times 6$, Blockpartitionierung $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f$, 3 bzw. 6 Starrkörpermoden, Cholesky-Zerlegung $\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^\top$, nichtlineares Newton-Raphson-Verfahren für SCARA-IK mit Jacobi-Matrix $\mathbf{J}$, Singularität $\det\mathbf{J}=-L_1 L_2\sin\theta_2=0$ & Damped Least Squares).
 * **Strikte Tabu-Grenzen (ab Termin 08+):**
   - ❌ **KEINE** kontinuierlichen ODE-Solver höherer Ordnung wie Heun (RK2) oder Runge-Kutta-4 (RK4), Butcher-Tableaus, S-Functions oder Anti-Windup Clamping (Kapitel 08 – wird erst nach dem Quiz gelehrt!)
   - ❌ **KEINE** diskreten Ereignissysteme (DES), `PriorityQueue` oder Warteschlangen nach Little's Gesetz (Kapitel 09)
@@ -34,7 +34,7 @@ Dieses Quiz überprüft zu Beginn von Termin 08 nach dem Prinzip der strikten R�
 | **Q3.5** | 3D-Orbitkamera: Kugelkoordinaten & Pol-Singularität (Gimbal Lock) | 3D-Kinematik (Single-Choice, 4 Optionen) | Analysieren (L4) | 1,0 |
 | **Q3.6** | Multicore-Speicherarchitektur: False Sharing auf CPU-Cache-Lines | Performance-Analyse (Single-Choice, 4 Optionen) | Analysieren / Bewerten (L4) | 1,0 |
 | **Q3.7** | Homogene $4 \times 4$-Matrizen, Szenengraph & Phong-Beleuchtung | Vernetztes Wissen (Multiple-Select, 4 Optionen) | Verstehen / Analysieren (L3) | 1,0 |
-| **Q3.8** | Statik-FEM: Reduziertes System $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f$ & Cholesky-Zerlegung | Vernetztes Wissen (Multiple-Select, 4 Optionen) | Verstehen / Differenzieren (L3) | 1,0 |
+| **Q3.8** | Statik-FEM 2D/3D, Cholesky-Zerlegung & Newton-Raphson (SCARA-IK) | Vernetztes Wissen (Multiple-Select, 4 Optionen) | Verstehen / Differenzieren (L3) | 1,0 |
 | **Gesamt** | **3× Numerisch (5,0 P.) + 3× Single-Choice (3,0 P.) + 2× Multiple-Select (2,0 P.)** | | | **10,0 Pkt.** |
 
 ---
@@ -213,19 +213,19 @@ In einer 3D-Simulation eines Mehrachs-Industrieroboters (`SharpGL`) werden die A
 
 ---
 
-### Frage 3.8: Statik-FEM: Reduziertes System $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f$ & Cholesky-Zerlegung (Multiple-Select – 1,0 Punkte)
+### Frage 3.8: Statik-FEM 2D/3D, Cholesky-Zerlegung & Newton-Raphson (Multiple-Select – 1,0 Punkte)
 
 #### Fragetext
-Bei der statischen FE-Berechnung eines ebenen 2D-Fachwerks wird nach dem Einbau der Randbedingungen (Lagerungen) das reduzierte lineare Gleichungssystem $\mathbf{K}_{ff} \cdot \mathbf{u}_f = \mathbf{f}_f$ für die freien Freiheitsgrade mittels **Cholesky-Zerlegung** ($\mathbf{K}_{ff} = \mathbf{L} \cdot \mathbf{L}^\top$) in `Math.NET Numerics` gelöst. Welche Bedingungen und Eigenschaften sind **zwingend zutreffend**?  
+In Kapitel 07 werden statische 2D- und 3D-Fachwerke nach dem Einbau der Lagerungen mittels **Cholesky-Zerlegung** gelöst und nichtlineare kinematische Systeme (wie die SCARA-Inverse-Kinematik aus T05) iterativ mit dem **Newton-Raphson-Verfahren** berechnet. Welche Aussagen sind **zwingend zutreffend**?  
 *(Wählen Sie alle richtigen Aussagen; 2 bis 3 Antworten sind korrekt)*
 
 #### Antwortoptionen
-* [x] A) Damit die reduzierte Steifigkeitsmatrix $\mathbf{K}_{ff}$ symmetrisch positiv definit (SPD) ist, müssen in der 2D-Ebene alle drei Starrkörpermoden (zwei Translationen, eine Rotation) durch Lagerungen sowie innere Mechanismen verhindert sein.
-* [x] B) Die Cholesky-Zerlegung nutzt die Symmetrie und positive Definitheit von $\mathbf{K}_{ff}$ gezielt aus, benötigt im Vergleich zur allgemeinen LU-Zerlegung nur etwa halb so viele Gleitkommaoperationen und kommt ohne Zeilenpivotisierung aus.
-* [ ] C) Die ungefilterte Gesamtsteifigkeitsmatrix $\mathbf{K}$ (vor dem Streichen der gelagerten Freiheitsgrade) besitzt ausschließlich strikt positive Eigenwerte und kann daher immer direkt ohne Randbedingungen per Cholesky faktorisiert werden.
-* [ ] D) Wenn an einem unbelasteten freien Knoten des Fachwerks der äußere Lastvektor-Eintrag gleich Null ist ($f_i = 0$), wird die zugehörige Hauptdiagonale in $\mathbf{K}_{ff}$ automatisch zu Null und die Cholesky-Zerlegung bricht mit einer Division durch Null ab.
+* [x] A) Bei 3D-Fachwerken besitzt jedes Stabelement eine $6\times 6$-Matrix; damit $\mathbf{K}_{ff}$ symmetrisch positiv definit (SPD) ist, müssen alle $6$ Starrkörpermoden im Raum durch nicht-kollineare Lagerungen gesperrt sein.
+* [x] B) Cholesky faktorisiert SPD-Systeme ($\mathbf{K}_{ff}$ oder beim nichtlinearen SCARA-Newton-Schritt auch das gedämpfte Damped-Least-Squares-System $\mathbf{J}^\top\mathbf{J}+\lambda^2\mathbf{I}$ bei Singularität $\det\mathbf{J}=0$) ohne Zeilenpivotisierung.
+* [ ] C) Die ungelagerte Gesamtmatrix $\mathbf{K}$ eines 3D-Fachwerks hat stets nur strikt positive Eigenwerte; zudem hängt die statische Bestimmtheit $2N = M + r$ am 5-Knoten-Kragträger direkt von der äußeren Last $F$ ab.
+* [ ] D) Bei einem unbelasteten freien Knoten ($f_i = 0$) wird die Diagonale in $\mathbf{K}_{ff}$ automatisch Null, und die nichtlineare SCARA-IK konvergiert mit einem einzigen linearen Newton-Schritt immer exakt ohne Loop.
 
 #### Didaktische Begründung
-* *A und B sind korrekt (+50 % je Option).*
-* *C ist falsch (-50 %):* Vor dem Einbau der Lagerungen kann sich das gesamte Tragwerk frei im Raum verschieben und drehen (Starrkörperbewegung ohne Formänderungsenergie $\mathbf{u}^\top \mathbf{K} \mathbf{u} = 0$). Die ungelagerte Gesamtmatrix $\mathbf{K}$ ist daher nur positiv *semidefinit* ($\det(\mathbf{K}) = 0$, mindestens 3 Eigenwerte sind Null) und singulär!
-* *D ist falsch (-50 %):* Die Steifigkeitsmatrix $\mathbf{K}_{ff}$ hängt ausschließlich von der Geometrie und den Stabsteifigkeiten $EA/L$ ab, niemals vom äußeren Lastvektor $\mathbf{f}_f$. Auch unbelastete Knoten besitzen durch die angeschlossenen Stäbe strikt positive Diagonaleinträge.
+* *A und B sind korrekt (+50 % je Option):* Im 3D-Raum hat jeder Knoten $3$ Freiheitsgrade ($3N$ gesamt, $6\times 6$-Elementmatrix) und der freie Körper $6$ Starrkörpermoden ($3$ Translationen, $3$ Rotationen). Bei der nichtlinearen SCARA-IK liefert *Damped Least Squares* $(\mathbf{J}^\top\mathbf{J}+\lambda^2\mathbf{I})\boldsymbol{\delta}=-\mathbf{J}^\top\mathbf{r}$ auch am gestreckten Arm ($\det\mathbf{J}=-L_1 L_2\sin\theta_2=0$) eine strikt SPD-Matrix für Cholesky.
+* *C ist falsch (-50 %):* Ohne Lagerung besitzt die 3D-Gesamtmatrix $\mathbf{K}$ sechs Null-Eigenwerte (singulär, nur positiv semidefinit). Außerdem ist das Abzählkriterium $2N = M + r$ (beim 5-Knoten-Kragträger $10 = 7 + 3$) rein topologisch und unabhängig von der Last $F$.
+* *D ist falsch (-50 %):* Die Steifigkeitsmatrix $\mathbf{K}_{ff}$ hängt nur von Geometrie und $EA/L$ ab, nicht vom Lastvektor $\mathbf{f}_f$; und nichtlineare Gleichungen $\mathbf{r}(\boldsymbol{\theta})=\mathbf{0}$ benötigen stets mehrere Newton-Iterationen bis $\|\mathbf{r}\|_2 < \text{tol}$.

@@ -133,8 +133,23 @@ namespace TrussFemSolver.Fem
             return model;
         }
 
-        // TODO [Stufe 1 - Aufgabe 1.2]:
-        // Implementieren Sie hier public static GlobalStiffnessMatrix CreateCantileverStage1Model(double loadFy = -10_000.0)
-        // für einen 5-Knoten-Auslegerkran (7 Stäbe) mit Wandlager links bei (0,0) und (0,2) sowie Kraglast rechts bei (4,0).
+        /// <summary>
+        /// Erstellt den 2-feldrigen 5-Knoten-Auslegerkran (Stufe 1 - Aufgabe 1.2).
+        /// Anzeige-Knoten K1 (Id=0, (0,0)) Festlager [DofX, DofY], K2 (Id=1, (0,2)) Horizontal-Führung [DofX],
+        /// K3 (Id=2, (2,0)), K4 (Id=3, (2,2)), K5 (Id=4, (4,0)) mit Kraglast loadFy (Standard -10 kN).
+        /// 7 Stäbe (Variante mit fallenden Zugdiagonalen K2->K3 und K4->K5), E = 210 GPa, A = 1e-4 m^2.
+        /// </summary>
+        public static GlobalStiffnessMatrix CreateCantileverStage1Model(double loadFy = -10_000.0)
+        {
+            // TODO [Stufe 1 - Aufgabe 1.2]:
+            // Bauen Sie hier den 5-Knoten-Auslegerkran mit exakt 7 Stäben auf:
+            //   Knoten (1-basierte UI-Nummer = Id + 1):
+            //     K1(Id=0: 0,0) FixX+FixY, K2(Id=1: 0,2) FixX, K3(Id=2: 2,0), K4(Id=3: 2,2), K5(Id=4: 4,0) mit loadFy
+            //   Stäbe (E = 210e9, A = 1e-4):
+            //     Untergurt: K1->K3, K3->K5 | Obergurt: K2->K4
+            //     Pfosten: K1->K2, K3->K4   | Zugdiagonalen: K2->K3, K4->K5
+            throw new NotImplementedException(
+                "TODO [Stufe 1 - Aufgabe 1.2]: CreateCantileverStage1Model() in CholeskySolver.cs implementieren.");
+        }
     }
 }

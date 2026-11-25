@@ -106,19 +106,19 @@ namespace IdealesFachwerk2D
 
                 if (rod.Force < 0)
                 {
-                    // Druckkraft
-                    double blue = rod.Force / rodMinF * 255;
+                    // Druckkraft (Rot)
+                    double red = rod.Force / rodMinF * 255;
 
-                    Color color = Color.FromRgb(0, 0, (byte)blue);
+                    Color color = Color.FromRgb((byte)red, 0, 0);
 
                     line.Stroke = new SolidColorBrush(color);
                 }
                 else
                 {
-                    // Zugkraft
-                    double red = rod.Force / rodMaxF * 255;
+                    // Zugkraft (Blau)
+                    double blue = rod.Force / rodMaxF * 255;
 
-                    Color color = Color.FromRgb((byte)red, 0, 0);
+                    Color color = Color.FromRgb(0, 0, (byte)blue);
 
                     line.Stroke = new SolidColorBrush(color);
                 }
@@ -185,12 +185,12 @@ namespace IdealesFachwerk2D
                     line2.X2 = nodeLeft;
                     line2.Y2 = nodeTop;
 
-                    line2.Stroke = new SolidColorBrush(Colors.Orange);
+                    line2.Stroke = new SolidColorBrush(Colors.Red);
                     line2.StrokeThickness = 1;
 
                     MyCanvas.Children.Add(line2);
 
-                    AddArrowHead(line2, Colors.Orange);
+                    AddArrowHead(line2, Colors.Red);
                 }
                 else if (node.FixY)
                 {
@@ -225,12 +225,12 @@ namespace IdealesFachwerk2D
                     line2.X2 = nodeLeft;
                     line2.Y2 = nodeTop;
 
-                    line2.Stroke = new SolidColorBrush(Colors.Orange);
+                    line2.Stroke = new SolidColorBrush(Colors.Red);
                     line2.StrokeThickness = 1;
 
                     MyCanvas.Children.Add(line2);
 
-                    AddArrowHead(line2, Colors.Orange);
+                    AddArrowHead(line2, Colors.Red);
                 }
                 else
                 {
@@ -246,12 +246,12 @@ namespace IdealesFachwerk2D
                     line.X2 = nodeLeft;
                     line.Y2 = nodeTop;
 
-                    line.Stroke = new SolidColorBrush(Colors.Orange);
+                    line.Stroke = new SolidColorBrush(Colors.Red);
                     line.StrokeThickness = 1;
 
                     MyCanvas.Children.Add(line);
 
-                    AddArrowHead(line, Colors.Orange);
+                    AddArrowHead(line, Colors.Red);
                 }
             }
 

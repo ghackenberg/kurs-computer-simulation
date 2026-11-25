@@ -220,15 +220,15 @@ namespace ElastischesFachwerk3D
                 {
                     Vector<double> position = node.FinalVector();
 
-                    ColoredLineVertices(gl, position - inputForce * 20, position, 0, 1, 0);
-                    ColoredLineVertices(gl, position, position + outputForce * 20, 1, 1, 0);
+                    ColoredLineVertices(gl, position - inputForce * 20, position, 1, 0, 0);
+                    ColoredLineVertices(gl, position, position + outputForce * 20, 0, 0.7, 0);
                 }
                 else if (drawInitial)
                 {
                     Vector<double> position = node.InitialVector();
 
-                    ColoredLineVertices(gl, position - inputForce * 20, position, 0, 1, 0);
-                    ColoredLineVertices(gl, position, position + outputForce * 20, 1, 1, 0);
+                    ColoredLineVertices(gl, position - inputForce * 20, position, 1, 0, 0);
+                    ColoredLineVertices(gl, position, position + outputForce * 20, 0, 0.7, 0);
                 }
             }
 
@@ -257,9 +257,9 @@ namespace ElastischesFachwerk3D
 
                 if (drawFinal)
                 {
-                    double r = rod.Force > 0 ? 0.5 + 0.5 * (rod.Force / forceRodMax) : 0;
+                    double r = rod.Force < 0 ? 0.5 + 0.5 * (rod.Force / forceRodMin) : 0;
                     double g = 0;
-                    double b = rod.Force < 0 ? 0.5 + 0.5 * (rod.Force / forceRodMin) : 0;
+                    double b = rod.Force > 0 ? 0.5 + 0.5 * (rod.Force / forceRodMax) : 0;
 
                     ColoredVertex(gl, u.FinalX, u.FinalY, u.FinalZ, r, g, b);
                     ColoredVertex(gl, v.FinalX, v.FinalY, v.FinalZ, r, g, b);

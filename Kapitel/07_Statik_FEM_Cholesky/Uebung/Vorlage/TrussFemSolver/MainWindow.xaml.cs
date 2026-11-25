@@ -1,17 +1,32 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using Microsoft.Win32;
 using TrussFemSolver.Fem;
 
 namespace TrussFemSolver
 {
     public partial class MainWindow : Window
     {
+        private static readonly DoubleCollection UndeformedDashArray;
+        private static readonly SolidColorBrush LabelBackgroundBrush;
+
+        static MainWindow()
+        {
+            UndeformedDashArray = new DoubleCollection { 4, 3 };
+            UndeformedDashArray.Freeze();
+
+            LabelBackgroundBrush = new SolidColorBrush(Color.FromArgb(180, 255, 255, 255));
+            LabelBackgroundBrush.Freeze();
+        }
+
         private GlobalStiffnessMatrix? _currentModel;
         private FemSolution? _currentSolution;
+        private string? _loadedJsonPath;
 
         public MainWindow()
         {
@@ -24,27 +39,39 @@ namespace TrussFemSolver
             double loadKn = LoadSlider.Value;
             double loadN = loadKn * 1000.0;
 
-            int selectedIndex = ModelSelector?.SelectedIndex ?? 0;
-            if (selectedIndex == 0)
-            {
-                // Stufe 1: Standard 3-Knoten-Dreiecksträger
-                _currentModel = CholeskySolver.CreateStage1Model(loadFy: loadN);
-            }
-            else if (selectedIndex == 1)
-            {
-                // TODO [Stufe 2 Track A - Industrie]: Portalkran mit Wanderlast
-                // Implementieren Sie hier die Fachwerktopologie des Krans
-                _currentModel = CholeskySolver.CreateStage1Model(loadFy: loadN);
-            }
-            else
-            {
-                // TODO [Stufe 2 Track B - Simulation Game]: Bridge Constructor Fachwerk
-                // Implementieren Sie hier eine Brückengeometrie mit mehreren Feldern
-                _currentModel = CholeskySolver.CreateStage1Model(loadFy: loadN);
-            }
-
             try
             {
+                if (!string.IsNullOrEmpty(_loadedJsonPath))
+                {
+                    _currentModel = T03TrussImporter.LoadFromFile(_loadedJsonPath);
+                }
+                else
+                {
+                    int selectedIndex = ModelSelector?.SelectedIndex ?? 0;
+                    if (selectedIndex == 0)
+                    {
+                        // Stufe 1 (1.1): Standard 3-Knoten-Dreiecksträger
+                        _currentModel = CholeskySolver.CreateStage1Model(loadFy: loadN);
+                    }
+                    else if (selectedIndex == 1)
+                    {
+                        // Stufe 1 (1.2): 5-Knoten-Auslegerkran
+                        _currentModel = CholeskySolver.CreateCantileverStage1Model(loadFy: loadN);
+                    }
+                    else if (selectedIndex == 2)
+                    {
+                        // TODO [Stufe 2 Track A - Industrie]: Portalkran mit Wanderlast
+                        // Implementieren Sie hier die Fachwerktopologie des Krans (Nennlast 50 kN, Überlast >= 100 kN -> Euler-Knicken)
+                        _currentModel = CholeskySolver.CreateStage1Model(loadFy: loadN);
+                    }
+                    else
+                    {
+                        // TODO [Stufe 2 Track B - Simulation Game]: Bridge Constructor Fachwerk
+                        // Implementieren Sie hier eine Brückengeometrie mit LKW-Wanderlast & Stabbruch (|N| > N_zul)
+                        _currentModel = CholeskySolver.CreateStage1Model(loadFy: loadN);
+                    }
+                }
+
                 _currentSolution = CholeskySolver.Solve(_currentModel);
                 UpdateTelemetry();
                 RenderCanvas();
@@ -63,15 +90,23 @@ namespace TrussFemSolver
             double maxDisp = _currentSolution.Displacements.Select(Math.Abs).Max();
             DispStatus.Text = $"Max. Verschiebung: {maxDisp * 1000.0:F3} mm";
 
-            // Auflagerkräfte
-            var reacY = _currentSolution.ReactionForces.Where(kv => kv.Key % 2 == 1).Select(kv => kv.Value).ToList();
-            if (reacY.Count >= 2)
+            // Auflagerkräfte (X- und Y-Reaktionen generisch formatieren)
+            if (_currentSolution.ReactionForces.Count > 0)
             {
-                ReactionStatus.Text = $"F_y1: {reacY[0] / 1000.0:F2} kN | F_y2: {reacY[1] / 1000.0:F2} kN";
+                var parts = _currentSolution.ReactionForces
+                    .OrderBy(kv => kv.Key)
+                    .Take(4)
+                    .Select(kv =>
+                    {
+                        int nodeNum = kv.Key / 2 + 1;
+                        string axis = kv.Key % 2 == 0 ? "x" : "y";
+                        return $"F_{axis}{nodeNum}: {kv.Value / 1000.0:F2} kN";
+                    });
+                ReactionStatus.Text = string.Join(" | ", parts);
             }
             else
             {
-                ReactionStatus.Text = $"Auflager: {reacY.Count} Vertikalkräfte";
+                ReactionStatus.Text = "Auflagerkräfte: keine";
             }
 
             // Max. Spannung
@@ -84,7 +119,7 @@ namespace TrussFemSolver
             // Gleichgewicht
             if (_currentSolution.IsEquilibriumSatisfied)
             {
-                EquilibriumStatus.Text = $"Gleichgewicht OK (Err < 1e-8 N)";
+                EquilibriumStatus.Text = "Gleichgewicht OK (Err < 1e-8 N)";
                 EquilibriumStatus.Foreground = Brushes.ForestGreen;
             }
             else
@@ -139,7 +174,7 @@ namespace TrussFemSolver
                     X2 = p2.X, Y2 = p2.Y,
                     Stroke = Brushes.LightGray,
                     StrokeThickness = 2,
-                    StrokeDashArray = new DoubleCollection { 4, 3 }
+                    StrokeDashArray = UndeformedDashArray
                 };
                 TrussCanvas.Children.Add(undeformedLine);
             }
@@ -156,7 +191,9 @@ namespace TrussFemSolver
                 var p2 = ToScreen(elem.Node2.X + ux2, elem.Node2.Y + uy2);
 
                 double force = _currentSolution.ElementForces.GetValueOrDefault(elem.Id, 0.0);
-                Brush color = force >= 0.0 ? Brushes.SteelBlue : Brushes.Crimson;
+                Brush color = Math.Abs(force) < 1e-6
+                    ? Brushes.SlateGray
+                    : (force > 0.0 ? Brushes.SteelBlue : Brushes.Crimson);
 
                 var deformedLine = new Line
                 {
@@ -175,7 +212,7 @@ namespace TrussFemSolver
                     FontSize = 11,
                     FontWeight = FontWeights.Bold,
                     Foreground = color,
-                    Background = new SolidColorBrush(Color.FromArgb(180, 255, 255, 255))
+                    Background = LabelBackgroundBrush
                 };
                 Canvas.SetLeft(text, mid.X - 25);
                 Canvas.SetTop(text, mid.Y - 15);
@@ -214,9 +251,11 @@ namespace TrussFemSolver
             }
 
             // TODO [Stufe 1 - Aufgabe 1.1]:
-            // Zeichnen Sie hier die Auflager-Symbole (anhand von _currentModel.FixedDofs)
-            // sowie rote Kraftpfeile für äußere Lasten (_currentModel.ExternalForces) und
-            // grüne Kraftpfeile für die berechneten Auflagerreaktionen (_currentSolution.ReactionForces)!
+            // Zeichnen Sie hier über eine Schleife über _currentModel.Nodes:
+            //   1. Auflager-Symbole (Festlager: FixX && FixY; Loselager Y: FixY; Wand-Loselager X: FixX)
+            //   2. Rote Kraftpfeile für äußere Lasten (fx = ExternalForces[node.DofX] / 1000.0, fy = ExternalForces[node.DofY] / 1000.0)
+            //   3. Grüne Kraftpfeile für Auflagerreaktionen (_currentSolution.ReactionForces, ebenfalls in kN umrechnen mit / 1000.0
+            //      und Rausch-Schwelle > 1e-6 kN beachten, damit bei Resultierenden keine Null-Pfeile gezeichnet werden)!
         }
 
         private void LoadSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -225,7 +264,8 @@ namespace TrussFemSolver
             {
                 LoadText.Text = $"{LoadSlider.Value:F1} kN";
             }
-            if (IsLoaded) RunSimulation();
+            if (!IsLoaded || LoadText == null) return;
+            RunSimulation();
         }
 
         private void DeformScaleSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -234,17 +274,35 @@ namespace TrussFemSolver
             {
                 ScaleText.Text = $"{(int)DeformScaleSlider.Value}x";
             }
-            if (IsLoaded) RenderCanvas();
+            if (!IsLoaded || ScaleText == null) return;
+            RenderCanvas();
         }
 
         private void ModelSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (IsLoaded) RunSimulation();
+            if (!IsLoaded || ModelSelector == null) return;
+            _loadedJsonPath = null;
+            RunSimulation();
         }
 
         private void Recalculate_Click(object sender, RoutedEventArgs e)
         {
             RunSimulation();
+        }
+
+        private void LoadT03Json_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFileDialog
+            {
+                Filter = "T03 Fachwerk JSON (*.json)|*.json|Alle Dateien (*.*)|*.*",
+                Title = "T03-Fachwerk-Export laden"
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                _loadedJsonPath = dialog.FileName;
+                RunSimulation();
+            }
         }
 
         private void TrussCanvas_SizeChanged(object sender, SizeChangedEventArgs e)

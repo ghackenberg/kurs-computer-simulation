@@ -205,8 +205,8 @@ namespace IdealesFachwerk3D
                 Vector<double> inputForce = node.InputForceVector();
                 Vector<double> outputForce = node.OutputForceVector();
 
-                ColoredLineVertices(gl, position - inputForce, position, 0, 1, 0);
-                ColoredLineVertices(gl, position, position + outputForce, 1, 1, 0);
+                ColoredLineVertices(gl, position - inputForce, position, 1, 0, 0);
+                ColoredLineVertices(gl, position, position + outputForce, 0, 0.7, 0);
             }
 
             gl.End();
@@ -222,9 +222,9 @@ namespace IdealesFachwerk3D
                 Node u = rod.NodeA;
                 Node v = rod.NodeB;
 
-                double r = rod.Force > 0 ? 0.5 + 0.5 * (rod.Force / forceRodMax) : 0;
+                double r = rod.Force < 0 ? 0.5 + 0.5 * (rod.Force / forceRodMin) : 0;
                 double g = 0;
-                double b = rod.Force < 0 ? 0.5 + 0.5 * (rod.Force / forceRodMin) : 0;
+                double b = rod.Force > 0 ? 0.5 + 0.5 * (rod.Force / forceRodMax) : 0;
 
                 ColoredVertex(gl, u.PositionX, u.PositionY, u.PositionZ, r, g, b);
                 ColoredVertex(gl, v.PositionX, v.PositionY, v.PositionZ, r, g, b);

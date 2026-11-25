@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    <linearGradient id="grad-sem-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f3ff" />
+      <stop offset="100%" stop-color="#ede9fe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-accent-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+    <marker id="arr-loc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-primary-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-tr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-accent-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+  </defs>
+  <style>
+    
+/* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-success { fill: url(#grad-sem-success); stroke: #15803d; }
+      .sem-success-bg { fill: url(#grad-sem-success); stroke: none; }
+      .sem-success-stroke { stroke: #15803d; }
+      .sem-success-fill { fill: url(#grad-sem-success-fill); }
+      .sem-success-text { fill: #166534; }
+      .sem-accent { fill: url(#grad-sem-accent); stroke: #7c3aed; }
+      .sem-accent-bg { fill: url(#grad-sem-accent); stroke: none; }
+      .sem-accent-stroke { stroke: #7c3aed; }
+      .sem-accent-fill { fill: url(#grad-sem-accent-fill); }
+      .sem-accent-text { fill: #6d28d9; }
+      .sem-card { fill: url(#grad-sem-card); stroke: #cbd5e1; }
+      .sem-card-bg { fill: url(#grad-sem-card); stroke: none; }
+      .sem-card-stroke { stroke: #cbd5e1; }
+      .sem-card-fill { fill: #cbd5e1; }
+      .sem-card-text { fill: #1e293b; }
+      .sem-muted { fill: url(#grad-sem-muted); stroke: #94a3b8; }
+      .sem-muted-bg { fill: url(#grad-sem-muted); stroke: none; }
+      .sem-muted-stroke { stroke: #94a3b8; }
+      .sem-muted-fill { fill: url(#grad-sem-muted-fill); }
+      .sem-muted-text { fill: #334155; }
+      .sem-neutral { fill: url(#grad-sem-neutral); stroke: #334155; }
+      .sem-neutral-bg { fill: url(#grad-sem-neutral); stroke: none; }
+      .sem-neutral-stroke { stroke: #334155; }
+      .sem-neutral-fill { fill: url(#grad-sem-neutral-fill); }
+      .sem-neutral-text { fill: #0f172a; }
+      /* @svg-palette:end */
+text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- LINKS: Lokales 1D-System (xi-Achse) -->
+  <rect class="sem-primary" x="-35" y="14" width="198" height="224" rx="10" stroke-width="2" />
+  <text class="sem-primary-text" x="64" y="42" font-size="16" font-weight="700" text-anchor="middle">Lokal (1D-Achse)</text>
+
+  <line class="sem-primary-stroke" x1="2" y1="108" x2="126" y2="108" stroke-width="7" stroke-linecap="round" />
+  <circle class="sem-primary-stroke" cx="2" cy="108" r="7" fill="#ffffff" stroke-width="2.5" />
+  <circle class="sem-primary-stroke" cx="126" cy="108" r="7" fill="#ffffff" stroke-width="2.5" />
+
+  <line class="sem-primary-stroke" x1="2" y1="78" x2="38" y2="78" stroke-width="2.5" marker-end="url(#arr-loc)" />
+  <text class="sem-primary-text" x="20" y="68" font-size="14" font-weight="700" text-anchor="middle">u_loc1</text>
+
+  <line class="sem-primary-stroke" x1="126" y1="78" x2="156" y2="78" stroke-width="2.5" marker-end="url(#arr-loc)" />
+  <text class="sem-primary-text" x="130" y="68" font-size="14" font-weight="700" text-anchor="middle">u_loc2</text>
+
+  <rect class="sem-card" x="-21" y="142" width="170" height="82" rx="6" stroke-width="1.2" />
+  <text class="sem-primary-text" x="64" y="166" font-size="14.5" font-weight="700" text-anchor="middle">k_loc (2 × 2)</text>
+  <text class="sem-card-text" x="64" y="191" font-size="14" font-family="Consolas, monospace" text-anchor="middle">k · [ +1  -1 ]</text>
+  <text class="sem-card-text" x="64" y="213" font-size="14" font-family="Consolas, monospace" text-anchor="middle">    [ -1  +1 ]</text>
+
+  <!-- MITTE: Transformationsmatrix T (großzügige Pills, 128px breit) -->
+  <line class="sem-accent-stroke" x1="168" y1="92" x2="310" y2="92" stroke-width="3.5" marker-end="url(#arr-tr)" />
+  <rect class="sem-accent" x="176" y="42" width="128" height="36" rx="6" stroke-width="1.5" />
+  <text class="sem-accent-text" x="240" y="66" font-size="14.5" font-weight="700" text-anchor="middle">u_loc = T·u_e</text>
+
+  <line class="sem-accent-stroke" x1="312" y1="164" x2="170" y2="164" stroke-width="3.5" marker-end="url(#arr-tr)" />
+  <rect class="sem-accent" x="176" y="180" width="128" height="36" rx="6" stroke-width="1.5" />
+  <text class="sem-accent-text" x="240" y="204" font-size="14.5" font-weight="700" text-anchor="middle">f_e = T^T·f_loc</text>
+
+  <!-- RECHTS: Globales 2D-System -->
+  <rect class="sem-success" x="317" y="14" width="198" height="224" rx="10" stroke-width="2" />
+  <text class="sem-success-text" x="416" y="42" font-size="16" font-weight="700" text-anchor="middle">Global (2D-Ebene)</text>
+
+  <line class="sem-muted-stroke" x1="342" y1="126" x2="435" y2="126" stroke-width="1.5" stroke-dasharray="4,4" />
+  <line class="sem-success-stroke" x1="342" y1="126" x2="458" y2="74" stroke-width="7" stroke-linecap="round" />
+  <path class="sem-neutral-stroke" d="M 389 126 A 47 47 0 0 0 385 107" fill="none" stroke-width="2" />
+  <text class="sem-neutral-text" x="408" y="118" font-size="14.5" font-weight="700">alpha</text>
+  <circle class="sem-success-stroke" cx="342" cy="126" r="6" fill="#ffffff" stroke-width="2.5" />
+  <circle class="sem-success-stroke" cx="458" cy="74" r="6" fill="#ffffff" stroke-width="2.5" />
+
+  <rect class="sem-card" x="331" y="142" width="170" height="82" rx="6" stroke-width="1.2" />
+  <text class="sem-success-text" x="416" y="166" font-size="14.5" font-weight="700" text-anchor="middle">K_e (4 × 4)</text>
+  <text class="sem-card-text" x="416" y="191" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">DOFs: u_xi, u_yi</text>
+  <text class="sem-card-text" x="416" y="213" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">      u_xj, u_yj</text>
+
+  <!-- UNTEN: Kontragredienz-Kasten -->
+  <rect class="sem-card" x="-30" y="256" width="540" height="106" rx="10" stroke-width="1.5" />
+  <text class="sem-accent-text" x="240" y="286" font-size="16" font-weight="700" text-anchor="middle">
+    Kontragredienz-Prinzip:  K_e = T^T · k_loc · T
+  </text>
+  <text class="sem-card-text" x="240" y="314" font-size="14.5" font-family="Consolas, monospace" text-anchor="middle">
+    T = [ c  s  0  0 ;  0  0  c  s ]   (c = cos(alpha), s = sin(alpha))
+  </text>
+  <text class="sem-card-text" x="240" y="342" font-size="14.5" text-anchor="middle">
+    Garantiert Energieerhaltung:  u_e^T · K_e · u_e = u_loc^T · k_loc · u_loc
+  </text>
+</svg>

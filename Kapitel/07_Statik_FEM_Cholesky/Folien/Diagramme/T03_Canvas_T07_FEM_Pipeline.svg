@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+    <marker id="arr-p1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-primary-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-p2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-warning-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-p3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-success-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+  </defs>
+  <style>
+    
+/* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-info { fill: url(#grad-sem-info); stroke: #0369a1; }
+      .sem-info-bg { fill: url(#grad-sem-info); stroke: none; }
+      .sem-info-stroke { stroke: #0369a1; }
+      .sem-info-fill { fill: url(#grad-sem-info-fill); }
+      .sem-info-text { fill: #075985; }
+      .sem-success { fill: url(#grad-sem-success); stroke: #15803d; }
+      .sem-success-bg { fill: url(#grad-sem-success); stroke: none; }
+      .sem-success-stroke { stroke: #15803d; }
+      .sem-success-fill { fill: url(#grad-sem-success-fill); }
+      .sem-success-text { fill: #166534; }
+      .sem-warning { fill: url(#grad-sem-warning); stroke: #b45309; }
+      .sem-warning-bg { fill: url(#grad-sem-warning); stroke: none; }
+      .sem-warning-stroke { stroke: #b45309; }
+      .sem-warning-fill { fill: url(#grad-sem-warning-fill); }
+      .sem-warning-text { fill: #92400e; }
+      /* @svg-palette:end */
+text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- Schritt 1: T03 Geometrie-Frontend -->
+  <rect class="sem-primary" x="-25" y="12" width="530" height="76" rx="8" stroke-width="2" />
+  <text class="sem-primary-text" x="240" y="38" font-size="16" font-weight="700" text-anchor="middle">1. T03 JSON-Export: VectorTrussCanvas (WPF)</text>
+  <text class="sem-primary-text" x="240" y="61" font-size="14" text-anchor="middle">Nodes (1-basierte Id, IsFixed/IsRoller), Bars, Loads [kN]</text>
+  <text class="sem-primary-text" x="240" y="79" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">ohne E/A · Welt (+Y oben) ↔ Screen (+Y unten)</text>
+
+  <line class="sem-primary-stroke" x1="240" y1="88" x2="240" y2="112" stroke-width="3" marker-end="url(#arr-p1)" />
+
+  <!-- Schritt 2: T03->T07 Mapping & SI-Einheiten-Konvertierung -->
+  <rect class="sem-warning" x="-25" y="118" width="530" height="70" rx="8" stroke-width="2" />
+  <text class="sem-warning-text" x="240" y="144" font-size="16" font-weight="700" text-anchor="middle">2. T03TrussImporter: Mapping &amp; SI-Einheiten</text>
+  <text class="sem-warning-text" x="240" y="170" font-size="14" font-family="Consolas, monospace" text-anchor="middle">Id 1..N → 0..N-1 · kN → N (·1000) · +E (210e9), +A (1e-4)</text>
+
+  <line class="sem-warning-stroke" x1="240" y1="188" x2="240" y2="212" stroke-width="3" marker-end="url(#arr-p2)" />
+
+  <!-- Schritt 3: FEM Cholesky-Kern -->
+  <rect class="sem-info" x="-25" y="218" width="530" height="58" rx="8" stroke-width="2" />
+  <text class="sem-info-text" x="240" y="244" font-size="16" font-weight="700" text-anchor="middle">3. CholeskySolver.Solve(model)</text>
+  <text class="sem-info-text" x="240" y="266" font-size="14" font-family="Consolas, monospace" text-anchor="middle">u_f (m), Auflagerkräfte f_p (N), Stabkräfte N_e (N)</text>
+
+  <line class="sem-success-stroke" x1="240" y1="276" x2="240" y2="300" stroke-width="3" marker-end="url(#arr-p3)" />
+
+  <!-- Schritt 4: Verformungsüberhöhung & Farbcode -->
+  <rect class="sem-success" x="-25" y="306" width="530" height="62" rx="8" stroke-width="2" />
+  <text class="sem-success-text" x="240" y="331" font-size="16" font-weight="700" text-anchor="middle">4. RenderCanvas(): Überhöhung &amp; Zug/Druck-Farbe</text>
+  <text class="sem-success-text" x="240" y="354" font-size="14.5" font-family="Consolas, monospace" text-anchor="middle">p_vis = p_i + alpha_scale · u_i  |  Blau: Zug, Rot: Druck</text>
+</svg>

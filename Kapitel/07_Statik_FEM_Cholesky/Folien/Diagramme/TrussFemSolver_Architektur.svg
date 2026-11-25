@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+    <marker id="arr-arch" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-primary-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-arch-ok" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-success-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+  </defs>
+  <style>
+    
+/* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-info { fill: url(#grad-sem-info); stroke: #0369a1; }
+      .sem-info-bg { fill: url(#grad-sem-info); stroke: none; }
+      .sem-info-stroke { stroke: #0369a1; }
+      .sem-info-fill { fill: url(#grad-sem-info-fill); }
+      .sem-info-text { fill: #075985; }
+      .sem-success { fill: url(#grad-sem-success); stroke: #15803d; }
+      .sem-success-bg { fill: url(#grad-sem-success); stroke: none; }
+      .sem-success-stroke { stroke: #15803d; }
+      .sem-success-fill { fill: url(#grad-sem-success-fill); }
+      .sem-success-text { fill: #166534; }
+      .sem-warning { fill: url(#grad-sem-warning); stroke: #b45309; }
+      .sem-warning-bg { fill: url(#grad-sem-warning); stroke: none; }
+      .sem-warning-stroke { stroke: #b45309; }
+      .sem-warning-fill { fill: url(#grad-sem-warning-fill); }
+      .sem-warning-text { fill: #92400e; }
+      /* @svg-palette:end */
+text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- TOP LEFT: Node & TrussElement -->
+  <rect class="sem-info" x="-36" y="14" width="256" height="122" rx="8" stroke-width="2" />
+  <text class="sem-info-text" x="92" y="40" font-size="16" font-weight="700" text-anchor="middle">Node &amp; TrussElement</text>
+  <text class="sem-info-text" x="-24" y="66" font-size="13.5" font-family="Consolas, monospace">DofX = 2*Id, DofY = 2*Id+1</text>
+  <text class="sem-info-text" x="-24" y="90" font-size="12.5" font-family="Consolas, monospace">ComputeElementStiffnessMatrix()</text>
+  <text class="sem-info-text" x="-24" y="114" font-size="12.5" font-family="Consolas, monospace">ComputeNormalForce(uGlobal)</text>
+
+  <!-- TOP RIGHT: GlobalStiffnessMatrix -->
+  <rect class="sem-primary" x="250" y="14" width="266" height="122" rx="8" stroke-width="2" />
+  <text class="sem-primary-text" x="383" y="40" font-size="16" font-weight="700" text-anchor="middle">GlobalStiffnessMatrix</text>
+  <text class="sem-primary-text" x="264" y="66" font-size="13.5" font-family="Consolas, monospace">Nodes, Elements, FixedDofs</text>
+  <text class="sem-primary-text" x="264" y="90" font-size="13.5" font-family="Consolas, monospace">AssembleGlobalMatrix()</text>
+  <text class="sem-primary-text" x="264" y="114" font-size="13.5" font-family="Consolas, monospace">Partition() -&gt; Kff, Kpf, Ff</text>
+
+  <!-- Pfeil Nodes -> GlobalStiffnessMatrix -->
+  <line class="sem-primary-stroke" x1="220" y1="75" x2="244" y2="75" stroke-width="3" marker-end="url(#arr-arch)" />
+
+  <!-- MIDDLE: CholeskySolver -->
+  <rect class="sem-warning" x="60" y="168" width="380" height="84" rx="8" stroke-width="2" />
+  <text class="sem-warning-text" x="250" y="195" font-size="16.5" font-weight="700" text-anchor="middle">CholeskySolver.Solve(model)</text>
+  <text class="sem-warning-text" x="250" y="220" font-size="14" font-family="Consolas, monospace" text-anchor="middle">uf = kff.Cholesky().Solve(ff)</text>
+  <text class="sem-warning-text" x="250" y="241" font-size="14" font-family="Consolas, monospace" text-anchor="middle">fp = kpf.Multiply(uf) + Mechanismus-Schutz</text>
+
+  <!-- Pfeil GlobalStiffnessMatrix -> CholeskySolver -->
+  <line class="sem-primary-stroke" x1="376" y1="136" x2="345" y2="162" stroke-width="3" marker-end="url(#arr-arch)" />
+
+  <!-- BOTTOM: FemSolution -->
+  <rect class="sem-success" x="-15" y="284" width="510" height="82" rx="8" stroke-width="2" />
+  <text class="sem-success-text" x="240" y="311" font-size="16.5" font-weight="700" text-anchor="middle">FemSolution (Ergebnis-DTO für UI)</text>
+  <text class="sem-success-text" x="240" y="335" font-size="14" font-family="Consolas, monospace" text-anchor="middle">Displacements · ReactionForces · ElementForces</text>
+  <text class="sem-success-text" x="240" y="356" font-size="14" font-family="Consolas, monospace" text-anchor="middle">IsEquilibriumSatisfied (|SumFx|, |SumFy| &lt; 1e-8)</text>
+
+  <!-- Pfeil CholeskySolver -> FemSolution -->
+  <line class="sem-success-stroke" x1="250" y1="252" x2="250" y2="276" stroke-width="3" marker-end="url(#arr-arch-ok)" />
+</svg>

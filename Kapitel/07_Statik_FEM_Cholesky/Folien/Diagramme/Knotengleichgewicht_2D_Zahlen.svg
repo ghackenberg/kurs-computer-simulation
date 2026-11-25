@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+    <linearGradient id="grad-sem-danger" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef2f2" />
+      <stop offset="100%" stop-color="#fee2e2" />
+    </linearGradient>
+    <linearGradient id="grad-sem-danger-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+    <linearGradient id="grad-sem-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+    <marker id="arr-load" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-danger-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-dir" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-primary-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-comp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-info-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+  </defs>
+  <style>
+    
+/* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-info { fill: url(#grad-sem-info); stroke: #0369a1; }
+      .sem-info-bg { fill: url(#grad-sem-info); stroke: none; }
+      .sem-info-stroke { stroke: #0369a1; }
+      .sem-info-fill { fill: url(#grad-sem-info-fill); }
+      .sem-info-text { fill: #075985; }
+      .sem-danger { fill: url(#grad-sem-danger); stroke: #dc2626; }
+      .sem-danger-bg { fill: url(#grad-sem-danger); stroke: none; }
+      .sem-danger-stroke { stroke: #dc2626; }
+      .sem-danger-fill { fill: url(#grad-sem-danger-fill); }
+      .sem-danger-text { fill: #991b1b; }
+      .sem-card { fill: url(#grad-sem-card); stroke: #cbd5e1; }
+      .sem-card-bg { fill: url(#grad-sem-card); stroke: none; }
+      .sem-card-stroke { stroke: #cbd5e1; }
+      .sem-card-fill { fill: #cbd5e1; }
+      .sem-card-text { fill: #1e293b; }
+      .sem-muted { fill: url(#grad-sem-muted); stroke: #94a3b8; }
+      .sem-muted-bg { fill: url(#grad-sem-muted); stroke: none; }
+      .sem-muted-stroke { stroke: #94a3b8; }
+      .sem-muted-fill { fill: url(#grad-sem-muted-fill); }
+      .sem-muted-text { fill: #334155; }
+      .sem-neutral { fill: url(#grad-sem-neutral); stroke: #334155; }
+      .sem-neutral-bg { fill: url(#grad-sem-neutral); stroke: none; }
+      .sem-neutral-stroke { stroke: #334155; }
+      .sem-neutral-fill { fill: url(#grad-sem-neutral-fill); }
+      .sem-neutral-text { fill: #0f172a; }
+      /* @svg-palette:end */
+text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- Horizontale Hilfslinie durch K_3 -->
+  <line class="sem-muted-stroke" x1="55" y1="125" x2="425" y2="125" stroke-width="1.8" stroke-dasharray="5,5" />
+
+  <!-- Abgeschnittene Stäbe (Stufe-1-Dreieck K_3 -> K_1, K_3 -> K_2) -->
+  <line class="sem-muted-stroke" x1="240" y1="125" x2="80" y2="285" stroke-width="6" stroke-linecap="round" />
+  <line class="sem-muted-stroke" x1="240" y1="125" x2="400" y2="285" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Winkelbögen 45 Grad -->
+  <path class="sem-neutral-stroke" d="M 192 125 A 48 48 0 0 0 206 159" fill="none" stroke-width="2" />
+  <text class="sem-neutral-text" x="172" y="147" font-size="15" font-weight="600">45°</text>
+
+  <path class="sem-neutral-stroke" d="M 288 125 A 48 48 0 0 1 274 159" fill="none" stroke-width="2" />
+  <text class="sem-neutral-text" x="292" y="147" font-size="15" font-weight="600">45°</text>
+
+  <!-- Einheitsvektoren -n_1, -n_2 entlang der geschnittenen Stäbe (Endknoten K_3) -->
+  <line class="sem-primary-stroke" x1="226" y1="139" x2="156" y2="209" stroke-width="3.5" marker-end="url(#arr-dir)" />
+  <text class="sem-primary-text" x="145" y="186" font-size="15" font-weight="700" text-anchor="end">-n_1 = (-0,71; -0,71)</text>
+
+  <line class="sem-primary-stroke" x1="254" y1="139" x2="324" y2="209" stroke-width="3.5" marker-end="url(#arr-dir)" />
+  <text class="sem-primary-text" x="335" y="186" font-size="15" font-weight="700" text-anchor="start">-n_2 = (+0,71; -0,71)</text>
+
+  <!-- Stabkräfte als Druck (S_1, S_2 < 0 stützen den Knoten nach oben) - sauber außerhalb der Stäbe! -->
+  <line class="sem-info-stroke" x1="88" y1="277" x2="130" y2="235" stroke-width="3.5" marker-end="url(#arr-comp)" />
+  <text class="sem-info-text" x="98" y="246" font-size="15.5" font-weight="700" text-anchor="end">S_1 = -7,07 kN</text>
+
+  <line class="sem-info-stroke" x1="392" y1="277" x2="350" y2="235" stroke-width="3.5" marker-end="url(#arr-comp)" />
+  <text class="sem-info-text" x="382" y="246" font-size="15.5" font-weight="700" text-anchor="start">S_2 = -7,07 kN</text>
+
+  <!-- Äußere Last F_y = -10 kN von oben auf K_3 -->
+  <line class="sem-danger-stroke" x1="240" y1="20" x2="240" y2="98" stroke-width="4" marker-end="url(#arr-load)" />
+  <rect class="sem-danger" x="262" y="34" width="142" height="32" rx="6" stroke-width="1.5" />
+  <text class="sem-danger-text" x="333" y="56" font-size="15.5" font-weight="700" text-anchor="middle">F_y = -10 kN</text>
+
+  <!-- Knoten K_3 -->
+  <circle class="sem-primary-stroke" cx="240" cy="125" r="16" fill="#ffffff" stroke-width="3" />
+  <text class="sem-primary-text" x="240" y="131" font-size="15" font-weight="700" text-anchor="middle">K_3</text>
+
+  <!-- Ergebnisbox unten -->
+  <rect class="sem-card" x="-28" y="315" width="536" height="52" rx="8" stroke-width="1.5" />
+  <text class="sem-card-text" x="240" y="338" font-size="14" font-weight="700" text-anchor="middle">
+    An K_3 (2, 2):  ΣF_x = 0, ΣF_y = 0  (S_1·(-n_1) + S_2·(-n_2) + F_ext = 0)
+  </text>
+  <text class="sem-info-text" x="240" y="359" font-size="14.5" font-weight="600" text-anchor="middle">
+    -0,707·S_1 - 0,707·S_2 = +10 kN  ⇒  S_1 = S_2 = -7,07 kN (Druck)
+  </text>
+</svg>

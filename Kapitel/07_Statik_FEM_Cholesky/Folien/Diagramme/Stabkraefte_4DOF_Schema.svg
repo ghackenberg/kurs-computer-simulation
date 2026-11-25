@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    <linearGradient id="grad-sem-danger" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef2f2" />
+      <stop offset="100%" stop-color="#fee2e2" />
+    </linearGradient>
+    <linearGradient id="grad-sem-danger-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+    <linearGradient id="grad-sem-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+    <marker id="arr-dof" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-primary-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-pull" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-danger-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-unit" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-success-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+  </defs>
+  <style>
+    
+/* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-success { fill: url(#grad-sem-success); stroke: #15803d; }
+      .sem-success-bg { fill: url(#grad-sem-success); stroke: none; }
+      .sem-success-stroke { stroke: #15803d; }
+      .sem-success-fill { fill: url(#grad-sem-success-fill); }
+      .sem-success-text { fill: #166534; }
+      .sem-danger { fill: url(#grad-sem-danger); stroke: #dc2626; }
+      .sem-danger-bg { fill: url(#grad-sem-danger); stroke: none; }
+      .sem-danger-stroke { stroke: #dc2626; }
+      .sem-danger-fill { fill: url(#grad-sem-danger-fill); }
+      .sem-danger-text { fill: #991b1b; }
+      .sem-card { fill: url(#grad-sem-card); stroke: #cbd5e1; }
+      .sem-card-bg { fill: url(#grad-sem-card); stroke: none; }
+      .sem-card-stroke { stroke: #cbd5e1; }
+      .sem-card-fill { fill: #cbd5e1; }
+      .sem-card-text { fill: #1e293b; }
+      .sem-muted { fill: url(#grad-sem-muted); stroke: #94a3b8; }
+      .sem-muted-bg { fill: url(#grad-sem-muted); stroke: none; }
+      .sem-muted-stroke { stroke: #94a3b8; }
+      .sem-muted-fill { fill: url(#grad-sem-muted-fill); }
+      .sem-muted-text { fill: #334155; }
+      .sem-neutral { fill: url(#grad-sem-neutral); stroke: #334155; }
+      .sem-neutral-bg { fill: url(#grad-sem-neutral); stroke: none; }
+      .sem-neutral-stroke { stroke: #334155; }
+      .sem-neutral-fill { fill: url(#grad-sem-neutral-fill); }
+      .sem-neutral-text { fill: #0f172a; }
+      /* @svg-palette:end */
+text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- Horizontale Winkel-Hilfslinie an Knoten i -->
+  <line class="sem-muted-stroke" x1="95" y1="225" x2="295" y2="225" stroke-width="1.8" stroke-dasharray="5,5" />
+
+  <!-- Stabachse i -> j -->
+  <line class="sem-neutral-stroke" x1="95" y1="225" x2="365" y2="115" stroke-width="8" stroke-linecap="round" />
+
+  <!-- Winkelbogen alpha -->
+  <path class="sem-neutral-stroke" d="M 160 225 A 65 65 0 0 0 155 200" fill="none" stroke-width="2" />
+  <text class="sem-neutral-text" x="172" y="216" font-size="16" font-weight="700">alpha</text>
+
+  <!-- Einheitsvektor n entlang Stabmitte -->
+  <line class="sem-success-stroke" x1="205" y1="180" x2="275" y2="152" stroke-width="3.5" marker-end="url(#arr-unit)" />
+  <text class="sem-success-text" x="225" y="140" font-size="16" font-weight="700" text-anchor="middle">n = (c, s)^T</text>
+
+  <!-- DOF-Pfeile an Knoten i (u_xi, u_yi) -->
+  <line class="sem-primary-stroke" x1="95" y1="225" x2="155" y2="225" stroke-width="2.5" marker-end="url(#arr-dof)" />
+  <text class="sem-primary-text" x="155" y="248" font-size="15" font-weight="700" text-anchor="middle">u_xi</text>
+
+  <line class="sem-primary-stroke" x1="95" y1="225" x2="95" y2="162" stroke-width="2.5" marker-end="url(#arr-dof)" />
+  <text class="sem-primary-text" x="78" y="166" font-size="15" font-weight="700" text-anchor="end">u_yi</text>
+
+  <!-- DOF-Pfeile an Knoten j (u_xj, u_yj) -->
+  <line class="sem-primary-stroke" x1="365" y1="115" x2="430" y2="115" stroke-width="2.5" marker-end="url(#arr-dof)" />
+  <text class="sem-primary-text" x="435" y="121" font-size="15" font-weight="700">u_xj</text>
+
+  <line class="sem-primary-stroke" x1="365" y1="115" x2="365" y2="52" stroke-width="2.5" marker-end="url(#arr-dof)" />
+  <text class="sem-primary-text" x="352" y="55" font-size="15" font-weight="700" text-anchor="end">u_yj</text>
+
+  <!-- Äußere Knotenkräfte unter Zug (N > 0) -->
+  <!-- Links: f_i = -N * n zieht entlang -n -->
+  <line class="sem-danger-stroke" x1="80" y1="231" x2="10" y2="260" stroke-width="3.5" marker-end="url(#arr-pull)" />
+  <rect class="sem-danger" x="-34" y="268" width="128" height="32" rx="6" stroke-width="1.5" />
+  <text class="sem-danger-text" x="30" y="290" font-size="15.5" font-weight="700" text-anchor="middle">f_i = -N · n</text>
+
+  <!-- Rechts: f_j = +N * n zieht entlang +n -->
+  <line class="sem-danger-stroke" x1="380" y1="109" x2="452" y2="80" stroke-width="3.5" marker-end="url(#arr-pull)" />
+  <rect class="sem-danger" x="385" y="25" width="128" height="32" rx="6" stroke-width="1.5" />
+  <text class="sem-danger-text" x="449" y="47" font-size="15.5" font-weight="700" text-anchor="middle">f_j = +N · n</text>
+
+  <!-- Knotenkreise -->
+  <circle class="sem-neutral-stroke" cx="95" cy="225" r="15" fill="#ffffff" stroke-width="3" />
+  <text class="sem-neutral-text" x="95" y="231" font-size="16" font-weight="700" text-anchor="middle">i</text>
+
+  <circle class="sem-neutral-stroke" cx="365" cy="115" r="15" fill="#ffffff" stroke-width="3" />
+  <text class="sem-neutral-text" x="365" y="121" font-size="16" font-weight="700" text-anchor="middle">j</text>
+
+  <!-- Zusammenfassung unten -->
+  <rect class="sem-card" x="-20" y="316" width="520" height="50" rx="8" stroke-width="1.5" />
+  <text class="sem-card-text" x="240" y="347" font-size="15.5" font-weight="700" text-anchor="middle">
+    Zugtest (Delta_L &gt; 0, N &gt; 0):  b = [ -c  -s   c   s ]  ⇒  f_e = N · b^T
+  </text>
+</svg>

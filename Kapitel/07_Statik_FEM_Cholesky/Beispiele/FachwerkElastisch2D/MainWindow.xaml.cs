@@ -155,9 +155,9 @@ namespace FachwerkElastisch
 
                 if (node.FixX == node.FixY)
                 {
-                    // Ein kombinierter Kraftvektor
+                    // Ein kombinierter Kraftvektor (Grün = Lagerreaktion, Rot = äußere Last)
 
-                    PaintForce(x, y, fx, fy, node.FixX ? Colors.Orange : Colors.Green);
+                    PaintForce(x, y, fx, fy, node.FixX ? Colors.Green : Colors.Red);
 
                     // Knotenkreis
 
@@ -165,10 +165,10 @@ namespace FachwerkElastisch
                 }
                 else
                 {
-                    // Zwei getrennte Kraftvektoren
+                    // Zwei getrennte Kraftvektoren (Grün = Lagerreaktion, Rot = äußere Last)
 
-                    PaintForce(x, y, fx, 0, node.FixX ? Colors.Orange : Colors.Green);
-                    PaintForce(x, y, 0, fy, node.FixY ? Colors.Orange : Colors.Green);
+                    PaintForce(x, y, fx, 0, node.FixX ? Colors.Green : Colors.Red);
+                    PaintForce(x, y, 0, fy, node.FixY ? Colors.Green : Colors.Red);
 
                     // Knotenkreis
 
