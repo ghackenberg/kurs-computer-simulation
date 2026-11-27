@@ -83,6 +83,7 @@ else if (nDto.IsRollerSupport)
 {
     model.[[2]](femNode.DofY);
 }
+// ... in der anschließenden Loads-Schleife (aufgelöster Knoten: node):
 model.SetExternalForce(node.DofX, model.ExternalForces[node.DofX] + lDto.Fx * [[3]]);
 ```
 
