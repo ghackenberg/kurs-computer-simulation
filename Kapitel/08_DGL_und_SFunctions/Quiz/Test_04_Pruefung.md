@@ -180,7 +180,7 @@ Was ist der exakte Grund für die Abweichung der berechneten TCP-Position vom 3D
 Welche **zwei** Aussagen zur parallelen Simulation von Zufallsprozessen und gekoppelten Partikelsystemen mit `Parallel.For` sind technisch korrekt?
 
 **Antwortoptionen (Multiple-Select):**
-* [x] **(50%)** Da System.Random nicht threadsicher ist, nutzt man in Parallel.For pro Thread eine eigene ThreadLocal<Random>-Instanz oder Random.Shared.
+* [x] **(50%)** Da System.Random nicht threadsicher ist, nutzt man in Parallel.For pro Thread eine eigene `ThreadLocal<Random>`-Instanz oder Random.Shared.
   * *Feedback:* Richtig! Gemeinsame Random-Instanzen korrumpieren ihren internen Zustand bei parallelen Zugriffen und liefern bald nur noch Nullen.
 * [x] **(50%)** Bei gegenseitigen Partikel-Interaktionen verhindert Double-Buffering (StateCurrent lesen, StateNext[i] schreiben) Race Conditions ganz ohne Locks.
   * *Feedback:* Richtig! Da jeder Worker exklusiv seinen eigenen Index i in StateNext schreibt und StateCurrent nur liest, entfällt jeder Schreibkonflikt.

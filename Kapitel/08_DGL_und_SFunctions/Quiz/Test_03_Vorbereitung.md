@@ -10,7 +10,7 @@
 
 Ein 4-Achs-SCARA-Roboter besitzt im OpenGL-Szenengraphen die Geometrieabmessungen $H_{\text{Base}} = 0{,}60\,\text{m}$, $L_1 = 1{,}20\,\text{m}$ und $L_2 = 0{,}80\,\text{m}$. In der aktuellen Teach-In-Pose stehen die beiden Schwenkwinkel auf $\theta_1 = +30^\circ$ und $\theta_2 = +60^\circ$, während die vertikale Pinole um $d_3 = 0{,}25\,\text{m}$ nach unten ausgefahren ist.
 
-**a)** Berechnen Sie die globale X-Koordinate $x_{\text{TCP}}$ des Greifers in **Metern** (auf drei Nachkommastellen gerundet): {1:NUMERICAL:=1.039:0.01#Exakt! x = 1.20 * cos(30°) + 0.80 * cos(30° + 60°) = 1.20 * 0.8660 + 0.80 * 0 = 1.039 m.~%50%1.839:0.01#Teilpunkte: Sie haben cos(60°) statt cos(theta_1 + theta_2) = cos(90°) gerechnet (relativer Winkel statt Summenwinkel).~%50%0.6:0.01#Teilpunkte: Sie haben sin(30°) = 0.5 statt cos(30°) für die X-Komponente verwendet.}
+**a)** Berechnen Sie die globale X-Koordinate $x_{\text{TCP}}$ des Greifers in **Metern** (auf drei Nachkommastellen gerundet): {1:NUMERICAL:=1.039:0.01#Exakt! x = 1.20 * cos(30°) + 0.80 * cos(30° + 60°) = 1.20 * 0.8660 + 0.80 * 0 = 1.039 m.~%50%1.439:0.01#Teilpunkte: Sie haben cos(60°) statt cos(theta_1 + theta_2) = cos(90°) gerechnet (relativer Winkel statt Summenwinkel).~%50%0.6:0.01#Teilpunkte: Sie haben sin(30°) = 0.5 statt cos(30°) für die X-Komponente verwendet.}
 
 **b)** Berechnen Sie die globale OpenGL-Höhenkoordinate $y_{\text{TCP}}$ des Greifers in **Metern**: {1:NUMERICAL:=0.35:0.01#Richtig! y = H_Base - d_3 = 0.60 - 0.25 = 0.35 m.~%50%0.85:0.01#Teilpunkte: Vorzeichenfehler! Da die Pinole nach unten (-Y) ausfährt, gilt H_Base - d_3 statt H_Base + d_3.}
 
@@ -181,7 +181,7 @@ Welche **zwei** Regeln müssen bei der Kommunikation zwischen parallelen Hinterg
 **Antwortoptionen (Multiple-Select):**
 * [x] **(50%)** Direkte Schreibzugriffe auf UI-Elemente wie ProgressBar.Value oder WriteableBitmap aus einem Worker-Thread werfen sofort eine InvalidOperationException.
   * *Feedback:* Richtig! WPF erzwingt strenge STA-Thread-Affinität: Nur der erstellende UI-Dispatcher-Thread darf auf Controls zugreifen.
-* [x] **(50%)** Meldungen über IProgress<T> müssen im Worker zeitlich oder per Modulo-Schritt gedrosselt werden, um den UI-Dispatcher nicht durch tausende Events zu überfluten.
+* [x] **(50%)** Meldungen über `IProgress<T>` müssen im Worker zeitlich oder per Modulo-Schritt gedrosselt werden, um den UI-Dispatcher nicht durch tausende Events zu überfluten.
   * *Feedback:* Richtig! Ungedrosseltes progress.Report() in jedem der Millionen Schritte verstopft die Windows-Message-Queue und lässt die UI einfrieren.
 * [ ] (-50%) Die Simulationsmethode im Worker sollte in jeder inneren Schleifeniteration direkt synchron Dispatcher.Invoke() aufrufen, um maximale Skalierung auf 16 Kernen zu erzielen.
   * *Feedback:* Falsch. Synchrones Dispatcher.Invoke() bremst parallele Threads extrem aus (Serialisierung auf den einen UI-Thread) und koppelt die Physik hart an WPF.

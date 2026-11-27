@@ -178,10 +178,10 @@ Welche **zwei** Aussagen zur sicheren und effizienten Nutzung der Task Parallel 
 **Antwortoptionen (Multiple-Select):**
 * [x] **(50%)** Zu feine Arbeitspakete in Parallel.For führen durch ThreadPool-Overhead zu schlechterem Speedup (S(p) < 1) als sequentieller Code.
   * *Feedback:* Richtig! Wenn eine Iteration nur wenige Nanosekunden dauert, übersteigt die ThreadPool-Verwaltungszeit den Rechengewinn deutlich.
-* [x] **(50%)** Für unabhängige parallele Ergebnisse nutzt man ConcurrentBag<T>, während CancellationToken einen sicheren kooperativen Abbruch ermöglicht.
-  * *Feedback:* Richtig! ConcurrentBag<T> arbeitet threadsicher im Gegensatz zu List<T>, und CancellationToken vermeidet inkonsistente Abbrüche wie Thread.Abort().
-* [ ] (-50%) Eine reguläre generische List<T> garantiert in C# automatisch threadsichere Add()-Aufrufe innerhalb einer parallelen Parallel.For-Schleife.
-  * *Feedback:* Falsch. Standard-List<T> ist nicht threadsicher; paralleles Aufrufen von Add() führt zu Datenverlust oder internen Ausnahmen.
+* [x] **(50%)** Für unabhängige parallele Ergebnisse nutzt man `ConcurrentBag<T>`, während CancellationToken einen sicheren kooperativen Abbruch ermöglicht.
+  * *Feedback:* Richtig! `ConcurrentBag<T>` arbeitet threadsicher im Gegensatz zu `List<T>`, und CancellationToken vermeidet inkonsistente Abbrüche wie Thread.Abort().
+* [ ] (-50%) Eine reguläre generische `List<T>` garantiert in C# automatisch threadsichere Add()-Aufrufe innerhalb einer parallelen Parallel.For-Schleife.
+  * *Feedback:* Falsch. Standard-`List<T>` ist nicht threadsicher; paralleles Aufrufen von Add() führt zu Datenverlust oder internen Ausnahmen.
 * [ ] (-50%) Streng sequentielle Iterationsketten wie x_{k+1} = f(x_k) lassen sich durch Parallel.For auf 16 Kernen stets unmittelbar um den Faktor 16 beschleunigen.
   * *Feedback:* Falsch. Wegen der direkten Datenabhängigkeit auf den Vorgängerschritt sind solche Schrittketten nicht ohne Weiteres parallelisierbar.
 
