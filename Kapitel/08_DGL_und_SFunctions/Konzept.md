@@ -8,7 +8,7 @@
 ## 1. Artefakte, Vorgreif-Sperre & Kapitel-Schnittstellen
 - **Foliensatz:** [`Folien/Folien.md`](./Folien/Folien.md)
 - **Übungsblatt & Vorlage:** [`Aufgabenblatt.md`](./Uebung/Aufgabenblatt.md) | **Moodle-Text:** [`Text.md`](./Moodle/Text.md) | [`SFunctionSimulation.sln`](./Uebung/Vorlage/SFunctionSimulation.sln)
-- **Assessment zu Terminbeginn:** **Moodle-Test 3** ([`Quiz/Quiz_03.md`](./Quiz/Quiz_03.md), 15 Min., prüft ausschließlich Kap. 05–07).
+- **Assessment zu Terminbeginn:** **Moodle-Test 3** ([`Quiz/README.md`](./Quiz/README.md), 15 Min., prüft ausschließlich Kap. 05–07).
 - **Vorgreif-Sperre (Technologie-Stand T08):** `ISFunction`, Butcher-Tableaus (Euler, Heun, RK4), Steifigkeit, algebraische Schleifen, PID mit Anti-Windup. *Strikte Tabus:* Noch keine DES-Warteschlangen (T09) oder Zero-Crossing-Bisektion (T10).
 - **Kapitel-Brücken & Quiz-Zuordnung:**
   - **Rückwärts ($\leftarrow$):** [`T01`](../01_Kinematik_und_Euler/Konzept.md) (Expliziter Euler & Heun), [`T02`](../02_Pixelgrafik_und_FDM/Konzept.md) (Stabilitätsgrenze expliziter Zeitintegration) und [`T04`](../04_Telemetrie_und_ScottPlot/Konzept.md) (`ScottPlot 5` für Zeit- und Phasenplots).
