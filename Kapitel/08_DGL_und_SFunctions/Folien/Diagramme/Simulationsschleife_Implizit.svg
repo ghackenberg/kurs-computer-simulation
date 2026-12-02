@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 0 556 380" width="556" height="380">
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -88,21 +88,21 @@
 
   <!-- 2. Innere Picard-Iteration -->
   <rect class="sem-warning" x="-30" y="96" width="544" height="196" rx="10" stroke-width="2" />
-  <text class="sem-warning-text" x="242" y="122" font-size="15.5" font-weight="700" text-anchor="middle">2. Innere Fixpunktiteration (t_{k+1} = t + h)</text>
+  <text class="sem-warning-text" x="242" y="122" font-size="16" font-weight="700" text-anchor="middle">2. Innere Fixpunktiteration (t<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5"> = t + h)</tspan></text>
 
   <rect class="sem-card" x="-10" y="136" width="504" height="42" rx="6" stroke-width="1.5" />
-  <text class="sem-card-text" x="242" y="163" font-size="15" font-weight="700" text-anchor="middle">a) x^(m) testen → CalculateOutputs / Derivatives(t + h)</text>
+  <text class="sem-card-text" x="242" y="163" font-size="15.5" font-weight="700" text-anchor="middle">a) x<tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3"> testen → CalculateOutputs / Derivatives(t + h)</tspan></text>
 
   <rect class="sem-card" x="-10" y="188" width="504" height="42" rx="6" stroke-width="1.5" />
   <text class="sem-warning-text" x="242" y="215" font-size="15" font-weight="700" text-anchor="middle">b) Glätten: α = 0,1 (ImplicitLearningRate)</text>
 
   <rect class="sem-card" x="-10" y="240" width="504" height="40" rx="6" stroke-width="1.5" />
-  <text class="sem-success-text" x="242" y="266" font-size="15" font-weight="700" text-anchor="middle">c) Stopp bei ImplicitErrorThreshold (10^-4) &lt; Limit</text>
+  <text class="sem-success-text" x="242" y="266" font-size="15.5" font-weight="700" text-anchor="middle">c) Stopp bei ImplicitErrorThreshold (10<tspan font-size="14.5" dy="-3">−4</tspan><tspan dy="3">) &lt; Limit</tspan></text>
 
   <line class="sem-success-stroke" x1="242" y1="292" x2="242" y2="306" stroke-width="2.4" marker-end="url(#arr-suc)" />
 
   <!-- 3. Ergebnis & Grenze -->
-  <rect class="sem-success" x="-30" y="312" width="544" height="56" rx="8" stroke-width="1.8" />
-  <text class="sem-success-text" x="242" y="336" font-size="15" font-weight="700" text-anchor="middle">3. Akzeptiert (x_{k+1}): A-stabil (t += h)</text>
-  <text class="sem-success-text" x="242" y="357" font-size="15" font-weight="700" text-anchor="middle">Banach braucht L·h &lt; 1 (steif: Newton)</text>
+  <rect class="sem-success" x="-30" y="312" width="544" height="58" rx="8" stroke-width="1.8" />
+  <text class="sem-success-text" x="242" y="334" font-size="15.5" font-weight="700" text-anchor="middle">3. Akzeptiert (x<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5">): A-stabil (t += h)</tspan></text>
+  <text class="sem-success-text" x="242" y="360" font-size="15" font-weight="700" text-anchor="middle">Banach braucht L·h &lt; 1 (steif: Newton)</text>
 </svg>

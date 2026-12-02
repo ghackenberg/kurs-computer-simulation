@@ -215,8 +215,8 @@ Aus $\ddot{y} = -g$ mit $x_1 = y$, $x_2 = \dot{y} = v$ folgt:
 
 $$\dot{\mathbf{x}} = \begin{pmatrix} x_2 \\ -g \end{pmatrix}, \quad y(t) = y_0 + v_0 t - \frac{1}{2}g t^2$$
 
-- **Start ($y_0 = 100\,\mathrm{m}, v_0 = 0, h = 0{,}1\,\mathrm{s}$):** Beide Verfahren treffen $v_1 = -0{,}981\,\mathrm{m/s}$.
-- **Ort:** Explizit $100{,}0\,\mathrm{m}$ vs. Euler-Cromer $99{,}9019\,\mathrm{m}$ um exakt $y(0{,}1) = 99{,}95095\,\mathrm{m}$.
+- **Start $(y_0 = 100\,\mathrm{m}, v_0 = 0, h = 0{,}1\,\mathrm{s})$:** Beide Verfahren treffen $v_1 = -0{,}981\,\mathrm{m/s}$.
+- **Ort:** Explizit $100{,}0\,\mathrm{m}$ vs. Euler-Cromer $99{,}9019\,\mathrm{m}$ (exakt $y(0{,}1) = 99{,}95095\,\mathrm{m}$).
 - Tafelbilder: [Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md).
 
 </div>
@@ -282,7 +282,7 @@ Beim ungedämpften Federpendel ($\ddot{y} + \omega_0^2 y = 0$, $\omega_0 = \sqrt
 
 Federpendel mit $m = 1{,}0\,\mathrm{kg}$, $k = 100\,\mathrm{N/m}$ ($\omega_0 = \sqrt{k/m} = 10\,\mathrm{rad/s}$), Start $(y_0 = 1{,}0\,\mathrm{m}, v_0 = 0\,\mathrm{m/s})$, $h = 0{,}05\,\mathrm{s}$:
 
-| Verfahren | Zustandsupdate Schritt $0 \to 1$ | Energieverhältnis $E_1 / E_0$ | Phasenraum-Bahn ($N \to \infty$) |
+| Verfahren | Zustandsupdate Schritt $0 \to 1$ | Energieverhältnis $E_1 / E_0$ | Phasenraum-Bahn $(N \to \infty)$ |
 | :--- | :---: | :---: | :---: |
 | **Expliziter Euler** | $y_1 = \;?,\quad v_1 = \;?$ | $?$ | $?$ |
 | **Euler-Cromer (semi-implizit)** | $v_1 = \;?,\quad y_1 = \;?$ | — | $?$ |
@@ -333,7 +333,7 @@ Dieser Abschnitt umfasst die folgenden Inhalte:
 
 - **`Model` (`Blocks`, `Connections`):** `ConstantBlock`, `GainBlock`, `AddBlock`, `IntegrateBlock`, `RecordBlock` (`DirectFeedThrough`; [Anhang B](./Folien_Anhang_B_SFunction_Framework_und_Schleifen.md)).
 - **`Block`/`ISFunction`:** `InitializeStates`, `CalculateOutputs` & `CalculateDerivatives` (ohne `x`-Mutation!).
-- **Solver:** `EulerExplicitSolver`, `HeunSolver`, `RungeKutta4Solver` lösen `x_{k+1}`.
+- **Solver:** `EulerExplicitSolver`, `HeunSolver`, `RungeKutta4Solver` lösen $x_{k+1}$.
 - **Vorteil:** Modell bleibt bei Solver-Wechsel unverändert.
 
 </div>
@@ -400,7 +400,7 @@ public abstract class Block
 1. **Start (`t = 0`):** `InitializeStates()` lädt `x_0`.
 2. **Sortierung (`CalculateOutputs`):** Liste `open` via `AreAllInputsReady` und `Forward` abarbeiten.
 3. **Schleife (`while (time <= timeMax)`):** `CalculateDerivatives(time)` liefert $\dot{\mathbf{x}}$, $\mathbf{x}_{k+1} = \mathbf{x}_k + h\dot{\mathbf{x}}_k$, `time += dt`.
-4. **Alarm:** Stockt `open`, blockiert eine **algebraische Schleife** (`tMax`)!
+4. **Alarm:** Stockt `open`, blockiert eine **algebraische Schleife** vor `tMax`!
 
 </div>
 <div class="two">
@@ -534,7 +534,7 @@ Schwinger (`OdeKonvergenzPlotGenerator`):
 
 Für $\dot{x} = \lambda x$ ($z = \lambda h$) gilt $x_{k+1} = R(z)x_k$, stabil für $|R(z)| \le 1$:
 
-- **Euler ($1+z$):** Kreis $[-2; 0]$ — $i$-Achse ($\lambda = \pm i\omega_0$) instabil!
+- **Euler ($1+z$):** Kreis $[-2; 0]$ — $i$-Achse $(\lambda = \pm i\omega_0)$ instabil!
 - **Heun ($1+z+\frac{z^2}{2}$):** Reell $[-2; 0]$ — $i$-Achse ebenso instabil!
 - **RK4:** Reell $[-2{,}79; 0]$ **UND** $i$-Achse bis **$|\beta| = |h\omega_0| \le 2\sqrt{2}$**!
 - **Ankerkreis ($\lambda = -R_A / L_A$):** Begrenzt $h \le |z_{\min}| / |\lambda|$.
@@ -557,10 +557,10 @@ Für $\dot{x} = \lambda x$ ($z = \lambda h$) gilt $x_{k+1} = R(z)x_k$, stabil f�
 
 Ermitteln Sie $h_{\max}$ via Dahlquist ($|1+z|\le 1$ für Euler, $[-2{,}785; 0]$ bzw. $2\sqrt{2}$ für RK4):
 
-| System | Dominanter Eigenwert $\lambda$ | Euler ($h_{\max}$) | RK4 ($h_{\max}$) |
+| System | Dominanter Eigenwert $\lambda$ | Euler $(h_{\max})$ | RK4 $(h_{\max})$ |
 | :--- | :--- | :---: | :---: |
 | **1. Ungedämpftes Federpendel** | $\lambda = \pm i \cdot 10\,\mathrm{s}^{-1}$ ($\omega_0 = 10\,\mathrm{rad/s}$) | $?$ | $?$ |
-| **2. Ankerkreis (Laborvorlage)** | $R_A = 2{,}0\,\Omega,\; L_A = 0{,}05\,\mathrm{H}$ ($\lambda_{\text{el}} = -40\,\mathrm{s}^{-1}$) | $?$ | $?$ |
+| **2. Ankerkreis (Laborvorlage)** | $R_A = 2{,}0\,\Omega,\; L_A = 0{,}05\,\mathrm{H}$ $(\lambda_{\text{el}} = -40\,\mathrm{s}^{-1})$ | $?$ | $?$ |
 | **3. Steifes Diodennetzwerk** | $\lambda = -10\,000\,\mathrm{s}^{-1}$ | $?$ | $?$ |
 
 1. Berechnen Sie $h_{\max}$ für **Euler (RK1)** und **RK4** bei System 1 & 2 (**Übungsaufgabe 1.1**!).
@@ -637,7 +637,7 @@ Ablauf in `RungeKutta4Solver`:
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
-- Elektromechanische Modellbildung des Gleichstrom-Servomotors (DC) und Verzögerungsglied 1. Ordnung (PT) ($\text{PT}_1$)
+- Elektromechanische Modellbildung des Gleichstrom-Servomotors (DC) und Verzögerungsglied 1. Ordnung (PT) als $\text{PT}_1$-Modell
 - Geschlossener PID-Regelkreis, Aktor-Sättigung und Entstehung von Integrator-Windup
 - Anti-Windup Clamping ($e \cdot u_{\text{raw}} > 0$) und C#-Umsetzung
 
@@ -645,7 +645,7 @@ Dieser Abschnitt umfasst die folgenden Inhalte:
 
 ### Physikalisches Modell: Vom DC-Servomotor zur $\text{PT}_1$-Strecke
 
-1. **Ankerkreis:** $u = u_R + u_L + u_{\text{ind}} = R i + L\dot{i} + k_e \omega$ (Gegen-**Elektromotorische Kraft (EMK)**, $T_e = L/R$).
+1. **Ankerkreis:** $u = u_R + u_L + u_{\text{ind}} = R i + L\dot{i} + k_e \omega$ — Gegen-**Elektromotorische Kraft (EMK)**, $T_e = L/R$.
 2. **Drallsatz:** $J\dot{\omega} = M_m - M_{\text{fric}} - M_L$ ($M_m = k_m i$, $M_{\text{fric}} = d\omega$, $k_m \equiv k_e$, $\theta(t) = \int \omega\,\mathrm{d}t$).
 3. **$\text{PT}_1$-Modell ($L \approx 0$):** Für $T_e \ll T_m$ gilt ($T_m, K_m$); Labor nutzt $L = 0{,}05\,\mathrm{H}$ (4 Zustände).
 
@@ -660,7 +660,7 @@ Dieser Abschnitt umfasst die folgenden Inhalte:
 
 Wie entsteht **Integrator-Windup** am Motor?
 
-1. **Fehler $e = w - \theta$:** Speist den PID ($u_{\text{raw}}$).
+1. **Fehler $e = w - \theta$:** Speist den PID $(u_{\text{raw}})$.
 2. **Anschlag ($\pm u_{\max}$):** Aktor begrenzt hart auf $u = \operatorname{clamp}(u_{\text{raw}}, -u_{\max}, +u_{\max})$.
 3. **Windup:** Solange der Motor nachläuft ($e > 0$), lädt sich $x_I$ wie ein Stausee auf.
 4. **Folge (Motor + $1/s$):** $\implies$ **+60 % Überschwinger** am Ziel!

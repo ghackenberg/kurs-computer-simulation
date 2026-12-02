@@ -166,14 +166,20 @@ Dieser Abschnitt umfasst die folgenden Inhalte:
 
 ### Architektur-Vergleich: Vorlesung (`Block`) vs. Übung (`ISFunction`)
 
+<style scoped>
+table { font-size: 0.78em; line-height: 1.28; }
+table th, table td { padding: 5px 10px; }
+blockquote { margin-top: 12px; }
+</style>
+
 | Kriterium | Vorlesung (`SFunctionContinuous`) | Laborvorlage (`SFunctionSimulation`) |
 | :--- | :--- | :--- |
-| **System-Abstraktion** | Graph (`Model`, `Block`, `Connection`) | Interface `ISFunction` (`ComputeDerivatives` / `ComputeOutputs`) |
+| **System-Abstraktion** | Graph (`Model`, `Block`, `Connection`) | `ISFunction` (`ComputeDerivatives`,<br>`ComputeOutputs`) |
 | **Motorklasse** | `ClosedLoopMotorBlock` ($L \approx 0$) | `DCMotorWithAntiWindup` ($L_A = 0{,}05\,\mathrm{H}$) |
-| **Zustandsvektor** | **3 Zustände:** $\theta, \omega, x_I$ | **4 Zustände:** $i_A, \omega, \theta, x_i$ (Stufe 2 Track A: $+T_{\text{Cu}}$) |
-| **Streckenparameter** | $T_m = 0{,}05\,\mathrm{s}, K_m = 2{,}5\,\mathrm{rad/(s\cdot V)}, u_{\max} = 10\,\mathrm{V}$ | $R_A = 2{,}0\,\Omega, L_A = 0{,}05\,\mathrm{H}, K_m = K_e = 0{,}1, U_{\max} = 24\,\mathrm{V}$ |
-| **I-Anteil-Skalierung** | $\dot{x}_I = K_i \cdot e$, $u_{\text{raw}} = K_p e + x_I - K_d \omega$ | $\dot{x}_i = e$, $u_{\text{raw}} = K_p e + K_i x_i + K_d \dot{e}$ |
-| **Solver-Aufruf** | `new RungeKutta4Solver(model).Solve(dt, tMax)` | `RungeKutta4Solver.Step(system, t, x, u, h)` |
+| **Zustandsvektor** | **3 Zustände:** $\theta, \omega, x_I$ | **4 Zustände:** $i_A, \omega, \theta, x_i$<br>(Stufe 2 Track A: $+T_{\text{Cu}}$) |
+| **Streckenparameter** | $T_m = 0{,}05\,\mathrm{s}$, $K_m = 2{,}5\,\mathrm{rad/(s\cdot V)}$,<br>$u_{\max} = 10\,\mathrm{V}$ | $R_A = 2{,}0\,\Omega$, $L_A = 0{,}05\,\mathrm{H}$,<br>$K_m = K_e = 0{,}1$, $U_{\max} = 24\,\mathrm{V}$ |
+| **I-Anteil-Skalierung** | $\dot{x}_I = K_i \cdot e$,<br>$u_{\text{raw}} = K_p e + x_I - K_d \omega$ | $\dot{x}_i = e$,<br>$u_{\text{raw}} = K_p e + K_i x_i + K_d \dot{e}$ |
+| **Solver-Aufruf** | `new RungeKutta4Solver(model)`<br>`.Solve(dt, tMax)` | `RungeKutta4Solver.Step(`<br>`system, t, x, u, h)` |
 
 > **Didaktischer Zusammenhang:** `ISFunction` bündelt alle Gleichungen ohne Graph-Overhead für den Fokus auf Solver und Regler.
 

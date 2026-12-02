@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 0 556 380" width="556" height="380">
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -96,7 +96,7 @@
 
   <!-- Äußere Schleife -->
   <rect class="sem-info" x="-16" y="192" width="516" height="122" rx="8" stroke-width="1.8" />
-  <text class="sem-info-text" x="242" y="218" font-size="15" font-weight="700" text-anchor="middle">Äußere Schleife: Implizit (x_{k+1})</text>
+  <text class="sem-info-text" x="242" y="218" font-size="16" font-weight="700" text-anchor="middle">Äußere Schleife: Implizit (x<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5">)</tspan></text>
 
   <!-- Innere Schleife -->
   <rect class="sem-warning" x="6" y="232" width="472" height="70" rx="7" stroke-width="1.8" />

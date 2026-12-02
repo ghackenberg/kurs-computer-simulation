@@ -30,6 +30,12 @@
       <stop offset="100%" stop-color="#334155" />
     </linearGradient>
     <!-- @svg-palette-defs:end -->
+    <marker id="arr-mut" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="sem-muted-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-dan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="sem-danger-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
   </defs>
   <style>
     /* @svg-palette:start */
@@ -62,34 +68,42 @@
   <g transform="translate(10, 10)">
     <rect class="sem-card" width="276" height="198" rx="8" stroke-width="1.5" />
 
+    <!-- Header Grau (Stack) -->
+    <text class="sem-muted-text" x="104" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle">Grau (Stack)</text>
+
     <!-- Node 1 (Gray, Active) -->
-    <text class="sem-muted-text" x="56" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle">Grau (Stack)</text>
-    <circle class="sem-muted-fill sem-muted-stroke" cx="56" cy="54" r="17" stroke-width="2" />
-    <text x="56" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v_1</text>
+    <circle class="sem-muted-fill sem-muted-stroke" cx="42" cy="56" r="17" stroke-width="2" />
+    <text x="42" y="61" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v₁</text>
 
     <!-- Node 2 (Gray, Active) -->
-    <circle class="sem-muted-fill sem-muted-stroke" cx="220" cy="54" r="17" stroke-width="2" />
-    <text x="220" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v_2</text>
+    <circle class="sem-muted-fill sem-muted-stroke" cx="166" cy="56" r="17" stroke-width="2" />
+    <text x="166" y="61" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v₂</text>
 
     <!-- Node 3 (Gray, Active) -->
-    <circle class="sem-muted-fill sem-muted-stroke" cx="220" cy="148" r="17" stroke-width="2" />
-    <text x="220" y="153" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v_3</text>
+    <circle class="sem-muted-fill sem-muted-stroke" cx="166" cy="148" r="17" stroke-width="2" />
+    <text x="166" y="153" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v₃</text>
 
-    <!-- Node 4 (White, Unvisited) -->
-    <circle class="sem-card sem-muted-stroke" cx="56" cy="148" r="17" stroke-width="2" />
-    <text class="sem-muted-text" x="56" y="153" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle">v_4</text>
-    <text class="sem-muted-text" x="56" y="185" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5px" text-anchor="middle">Weiß (Neu)</text>
+    <!-- Node 4 (Gray, Active) -->
+    <circle class="sem-muted-fill sem-muted-stroke" cx="42" cy="148" r="17" stroke-width="2" />
+    <text x="42" y="153" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v₄</text>
 
-    <!-- Forward Edges -->
-    <line class="sem-muted-stroke" x1="73" y1="54" x2="203" y2="54" stroke-width="2.2" />
-    <line class="sem-muted-stroke" x1="220" y1="71" x2="220" y2="131" stroke-width="2.2" />
+    <!-- Unvisited White Node -->
+    <circle class="sem-card sem-muted-stroke" cx="233" cy="102" r="17" stroke-width="2" />
+    <text class="sem-muted-text" x="233" y="106" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5px" font-weight="bold" text-anchor="middle">Neu</text>
+    <text class="sem-muted-text" x="233" y="137" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5px" text-anchor="middle">Weiß (Neu)</text>
 
-    <!-- Red Back-Edge from v_3 to v_1 -->
-    <path class="sem-danger-stroke" d="M 206 138 L 70 64" fill="none" stroke-width="2.5" stroke-dasharray="4,3" />
+    <!-- Forward Edges (v1 -> v2 -> v3 -> v4, plus v2 -> Neu) -->
+    <line class="sem-muted-stroke" x1="59" y1="56" x2="144" y2="56" stroke-width="2.2" marker-end="url(#arr-mut)" />
+    <line class="sem-muted-stroke" x1="166" y1="73" x2="166" y2="126" stroke-width="2.2" marker-end="url(#arr-mut)" />
+    <line class="sem-muted-stroke" x1="149" y1="148" x2="64" y2="148" stroke-width="2.2" marker-end="url(#arr-mut)" />
+    <line class="sem-muted-stroke" x1="180" y1="66" x2="215" y2="90" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arr-mut)" />
+
+    <!-- Red Back-Edge from v_4 to v_1 -->
+    <line class="sem-danger-stroke" x1="42" y1="131" x2="42" y2="78" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arr-dan)" />
 
     <!-- Shielded badge for text -->
-    <rect class="sem-danger" x="76" y="88" width="124" height="24" rx="4" stroke-width="1.2" />
-    <text class="sem-danger-text" x="138" y="105" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle">Rückwärtskante!</text>
+    <rect class="sem-danger" x="51" y="90" width="106" height="24" rx="4" stroke-width="1.2" />
+    <text class="sem-danger-text" x="104" y="106" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5px" font-weight="bold" text-anchor="middle">Rückwärtskante!</text>
   </g>
 
   <!-- Algorithm Legend -->
