@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+    <linearGradient id="grad-sem-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f3ff" />
+      <stop offset="100%" stop-color="#ede9fe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-accent-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+  </defs>
+  <style>
+    /* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-info { fill: url(#grad-sem-info); stroke: #0369a1; }
+      .sem-info-bg { fill: url(#grad-sem-info); stroke: none; }
+      .sem-info-stroke { stroke: #0369a1; }
+      .sem-info-fill { fill: url(#grad-sem-info-fill); }
+      .sem-info-text { fill: #075985; }
+      .sem-accent { fill: url(#grad-sem-accent); stroke: #7c3aed; }
+      .sem-accent-bg { fill: url(#grad-sem-accent); stroke: none; }
+      .sem-accent-stroke { stroke: #7c3aed; }
+      .sem-accent-fill { fill: url(#grad-sem-accent-fill); }
+      .sem-accent-text { fill: #6d28d9; }
+      /* @svg-palette:end */
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- Karte Anhang A -->
+  <rect class="sem-primary" x="-25" y="16" width="530" height="102" rx="10" stroke-width="2" />
+  <text class="sem-primary-text" x="-4" y="45" font-size="17" font-weight="700">Anhang A: Euler-Analyse, Symplektizität &amp; Oszillator</text>
+  <text class="sem-primary-text" x="-4" y="72" font-size="14.5">• Herleitung &amp; Tafelbilder zum vertikalen Wurf (Fehlerordnung)</text>
+  <text class="sem-primary-text" x="-4" y="96" font-size="14.5">• Euler-Cromer-Volumenerhaltung &amp; implizites Federpendel</text>
+
+  <!-- Karte Anhang B -->
+  <rect class="sem-info" x="-25" y="138" width="530" height="102" rx="10" stroke-width="2" />
+  <text class="sem-info-text" x="-4" y="167" font-size="17" font-weight="700">Anhang B: S-Function-Framework &amp; Schleifen</text>
+  <text class="sem-info-text" x="-4" y="194" font-size="14.5">• Block-Referenz: Constant-, Gain-, Add- &amp; IntegrateBlock</text>
+  <text class="sem-info-text" x="-4" y="218" font-size="14.5">• Diode, Added Mass, DFS-Zyklussuche &amp; Loop-Solver</text>
+
+  <!-- Karte Anhang C -->
+  <rect class="sem-accent" x="-25" y="260" width="530" height="102" rx="10" stroke-width="2" />
+  <text class="sem-accent-text" x="-4" y="289" font-size="17" font-weight="700">Anhang C: RK4-Stabilität &amp; Regler-Architektur</text>
+  <text class="sem-accent-text" x="-4" y="316" font-size="14.5">• Butcher-Tableaus, Simpson-Quadratur &amp; Imaginär-Stabilität</text>
+  <text class="sem-accent-text" x="-4" y="340" font-size="14.5">• Brücke Block-Graph vs. ISFunction &amp; 4-Zustands-Servomotor</text>
+</svg>
