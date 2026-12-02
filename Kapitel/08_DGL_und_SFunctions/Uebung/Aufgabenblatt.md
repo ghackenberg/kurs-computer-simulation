@@ -109,7 +109,7 @@ $$\frac{\mathrm{d}x_{\text{i}}}{\mathrm{d}t} = \begin{cases} 0 & \text{wenn ges�
 - Drehmoment-/Induktionskonstante $k_{\text{m}} = k_{\text{e}} = 0{,}1\,\text{N}\cdot\text{m/A}$, Trägheitsmoment $J = 0{,}005\,\text{kg}\cdot\text{m}^2$, Dämpfung $d = 0{,}001\,\text{N}\cdot\text{m}\cdot\text{s/rad}$ $\implies$ elektromechanische Zeitkonstante **$T_{\text{m}} = \frac{R_{\text{A}} J}{R_{\text{A}} d + k_{\text{m}} k_{\text{e}}} \approx 0{,}833\,\text{s}$**.
 - **Stationäre Leerlaufdrehzahl** bei konstantem Spannungssprung $u_{\text{A}} = 24{,}0\,\text{V}$ ($M_{\text{Last}} = 0$):
   $$\omega_{\infty} = \frac{k_{\text{m}} \cdot u_{\text{A}}}{R_{\text{A}} \cdot d + k_{\text{m}} \cdot k_{\text{e}}} = \frac{2{,}4}{0{,}012} = 200{,}0\,\text{rad/s}$$
-  *(Hinweis: Aufgrund von $T_{\text{m}} \approx 0{,}833\,\text{s}$ beträgt die Drehzahl bei $t = 0{,}5\,\text{s}$ erst $\approx 88{,}3\,\text{rad/s}$; der stationäre Endwert $\omega \approx 199{,}99\,\text{rad/s}$ wird nach ca. $10\,T_{\text{m}}$, also bei **$t = 8{,}0\,\text{s}$**, erreicht – siehe Unit-Test `TestIdleSpeedSteadyStateConvergence` in `SFunctionTests.cs`!)*
+  *(Hinweis: Aufgrund von $T_{\text{m}} \approx 0{,}833\,\text{s}$ beträgt die Drehzahl bei $t = 0{,}5\,\text{s}$ erst $\approx 88{,}3\,\text{rad/s}$; der stationäre Endwert $\omega \approx 199{,}99\,\text{rad/s}$ wird nach ca. $10\,T_{\text{m}}$, also bei **$t = 8{,}0\,\text{s}$**, erreicht – siehe Unit-Test `TestDCMotorIdleSpeedStage1Verification` in `SFunctionSimulation.Tests/SFunctionTests.cs`!)*
 
 ### Aufgabenstellung (auf Basis von `Vorlage/SFunctionSimulation.sln`):
 **Vorbereitung – Starter-Kit untersuchen (`Vorlage/SFunctionSimulation.sln`):**
@@ -124,6 +124,12 @@ $$\frac{\mathrm{d}x_{\text{i}}}{\mathrm{d}t} = \begin{cases} 0 & \text{wenn ges�
    - Erstellen Sie im Ordner `Models/` eine sauber gekapselte Klasse `PidController` (`Kp, Ki, Kd, UMin, UMax, AntiWindupEnabled`) mit den Methoden `ComputeControl(double e, double eDot, double xi, out double uSat, out double uRaw)` und `ComputeIntegratorDerivative(double e, double uRaw)`, und rufen Sie diese in `DCMotorWithAntiWindup` auf.
 3. **Aufgabe 1.3 – Direktvergleich MIT vs. OHNE Anti-Windup im selben Diagramm:**
    - Erweitern Sie `RunSimulation()` in `MainWindow.xaml.cs` so, dass bei jedem Klick auf „Simulation starten“ **beide** Konfigurationen (`AntiWindupEnabled = true` und `AntiWindupEnabled = false`) berechnet und im oberen Plot (`PlotPosition`) direkt übereinander gezeichnet werden (Blau durchgezogen = mit Clamping, Rot gestrichelt = ohne Anti-Windup).
+4. **Aufgabe 1.4 – Unit-Test-Verifikation & Energieerhaltung (`SFunctionSimulation.Tests/SFunctionTests.cs` & `dotnet test`):**
+   - Führen Sie im Solution-Verzeichnis `dotnet test` aus und verifizieren Sie alle drei vorbereiteten Basis-Tests in `SFunctionSimulation.Tests/SFunctionTests.cs`:
+     - `TestHarmonicOscillatorEnergyConservationRK4`: Relativer Energiefehler des ungedämpften Federpendels bleibt mit RK4 über $1000$ Schritte ($10\,\text{s}$, $h = 10\,\text{ms}$) unter $10^{-4}$ ($< 0{,}01\,\%$).
+     - `TestDCMotorIdleSpeedStage1Verification`: Analytischer Selbsttest / Golden Reference der Leerlaufdrehzahl $\omega_\infty = 200{,}0\,\text{rad/s}$ bei $t = 8{,}0\,\text{s}$ ($< 0{,}02\,\%$ Abweichung).
+     - `TestAntiWindupClampingHaltsIntegrator`: Mit aktivem Clamping liegt $|x_{\text{i}}|$ um mindestens Faktor $5$ unter dem Fall ohne Anti-Windup.
+   - Ergänzen Sie in `SFunctionSimulation.Tests/SFunctionTests.cs` einen eigenen `[TestMethod]`-Test (`TestEulerExplicitInstabilityAndStabilityLimit`), der nachweist, dass `EulerExplicitSolver.Step` beim ungedämpften Oszillator Energie aufschaukelt und am steifen Servomotor oberhalb von $h_{\max,\text{Euler}} = 50\,\text{ms}$ (z. B. $h = 55\,\text{ms}$) divergiert, während `RungeKutta4Solver.Step` konvergiert.
 
 
 ## 4. Stufe 2: Vertiefungsaufgabe / Track-Ausbau (Wahlmodell: Track A ODER Track B)
@@ -170,6 +176,10 @@ Da der 4-Zustands-Basisregelkreis bereits im Starter-Kit enthalten ist, erweiter
 3. **Arbeitspaket A.3 – Thermisches Derating & Mehrstufen-Lastprofil:**
    - Überschreitet die Wicklungstemperatur den Schwellenwert $T_{\text{warn}} = 80\,^\circ\text{C}$, reduziert das Steuergerät automatisch die maximal zulässige Stellspannung linear ($u_{\max}(T_{\text{Cu}})$ sinkt von $24\,\text{V}$ auf $12\,\text{V}$ bei $T_{\text{crit}} = 120\,^\circ\text{C}$), wobei das Anti-Windup Clamping sofort auf die reduzierte Sättigungsgrenze reagiert!
    - Visualisieren Sie im ScottPlot-Dashboard Drehwinkel $\theta(t)$, Stellspannung $u_{\text{A}}(t)$, Ankerstrom $i_{\text{A}}(t)$ und Wicklungstemperatur $T_{\text{Cu}}(t)$ und diskutieren Sie die Ergebnisse im `README.md`-Bericht.
+4. **Arbeitspaket A.4 – Thermische Validierung, Unit-Tests & Bericht:**
+   - Werten Sie den maximalen globalen Winkelfehler $\|\theta_h - \theta_{\text{ref}}\|_{\infty}$ für `EulerExplicitSolver`, `HeunSolver` und `RungeKutta4Solver` bei mehreren Schrittweiten ($h \in \{0{,}5;\; 2{,}0;\; 10{,}0\}\,\text{ms}$) quantitativ aus und prüfen Sie die experimentelle Konvergenzordnung ($p \in \{1, 2, 4\}$).
+   - Ergänzen Sie in `SFunctionSimulation.Tests` einen automatisierten Unit-Test (`dotnet test`), der den Temperaturanstieg $T_{\text{Cu}}(t) > 80\,^\circ\text{C}$ unter Dauerlast sowie das aktive Derating ($|u_{\text{A}}(t)| \le u_{\max}(T_{\text{Cu}})$) und die Integratorbegrenzung nachweist.
+   - Dokumentieren Sie die Solver-Benchmark-Tabelle, die Derating-Kurven sowie die Stabilitätsdiskussion sauber in Ihrem `README.md`-Bericht.
 
 
 ### Track B (Simulation Game): SpaceX Falcon Hop & Booster Landing

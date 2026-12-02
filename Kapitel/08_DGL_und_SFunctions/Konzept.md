@@ -5,8 +5,13 @@
 
 ---
 
-## 1. Artefakte, Vorgreif-Sperre & Kapitel-Schnittstellen
-- **Foliensatz:** [`Folien/Folien.md`](./Folien/Folien.md)
+## 1. Artefakte, Abgrenzung, Vorgreif-Sperre & Kapitel-Schnittstellen
+- **Foliensätze & Abgrenzung Hauptdeck vs. Anhänge:**
+  - **Hauptfoliensatz (Pflichtstoff für Vorlesung, Übung & Quiz 04):** [`Folien/Folien.md`](./Folien/Folien.md) — in sich geschlossene 5-teilige Einführung in Zustandsraumdarstellung ($\dot{\mathbf{x}}=\mathbf{f}$), Euler-Verfahren (explizit, semi-implizit, implizit), S-Function-Blockarchitektur & algebraische Schleifen, Heun (RK2) / klassisches RK4 sowie das DC-Servomotor-Leitbeispiel mit Anti-Windup Clamping.
+  - **Optionale Vertiefungs-Anhänge (freiwillig fürs Selbststudium, nicht prüfungsrelevant für Stufe 1 / Quiz 04):**
+    - [`Folien/Folien_Anhang_A_Euler_Analyse_und_Oszillator.md`](./Folien/Folien_Anhang_A_Euler_Analyse_und_Oszillator.md) (Analytische Wurf-Herleitung, Vorlesungs-Tafelbilder, Euler-Cromer-Symplektizität $\det(\mathbf{J})\equiv 1$ & Federpendel-Energiebilanz)
+    - [`Folien/Folien_Anhang_B_SFunction_Framework_und_Schleifen.md`](./Folien/Folien_Anhang_B_SFunction_Framework_und_Schleifen.md) (Konkrete Blockklassen `ConstantBlock`–`IntegrateBlock`, Shockley-Diode, hydrodynamische Zusatzmasse, Tiefensuche (DFS) & `EulerExplicitLoopSolver`/`EulerImplicitLoopSolver`)
+    - [`Folien/Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md`](./Folien/Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md) (Butcher-Tableaus, Simpson-Quadratur, Dahlquist-Stabilitätsfunktion $R(z)$ & Architektur-Brücke `ClosedLoopMotorBlock` $\leftrightarrow$ `ISFunction`/`DCMotorWithAntiWindup`)
 - **Übungsblatt & Vorlage:** [`Aufgabenblatt.md`](./Uebung/Aufgabenblatt.md) | **Moodle-Text:** [`Text.md`](./Moodle/Text.md) | [`SFunctionSimulation.sln`](./Uebung/Vorlage/SFunctionSimulation.sln)
 - **Assessment zu Terminbeginn:** **Moodle-Test 3** ([`Quiz/README.md`](./Quiz/README.md), 15 Min., prüft ausschließlich Kap. 05–07).
 - **Vorgreif-Sperre (Technologie-Stand T08):** `ISFunction`, Butcher-Tableaus (Euler, Heun, RK4), Steifigkeit, algebraische Schleifen, PID mit Anti-Windup. *Strikte Tabus:* Noch keine DES-Warteschlangen (T09) oder Zero-Crossing-Bisektion (T10).
@@ -17,16 +22,16 @@
 
 ## 2. Lernziele der Vorlesung (Bloom-Kaskade)
 1. **Verstehen:** Zustandsraumdarstellung $\dot{\mathbf{x}} = \mathbf{f}(t, \mathbf{x}, \mathbf{u})$, Konsistenz-/Konvergenzordnung $\mathcal{O}(\Delta t^4)$ von RK4, Stabilitätsgebiete bei steifen Systemen und Ursache von Integrator-Windup bei Aktor-Sättigung.
-2. **Anwenden:** Allokationsfreien `Rk4Solver`, modulare S-Function-Blöcke und bedingte Integration (*Anti-Windup Clamping*) implementieren.
+2. **Anwenden:** Allokationsarmen `RungeKutta4Solver`, modulare S-Function-Blöcke und bedingte Integration (*Anti-Windup Clamping*) implementieren.
 3. **Erschaffen & Evaluieren:** Einen geregelten DC-Servomotor unter Lastsprung bzw. eine landende Raketenstufe (Falcon Hop) simulieren und RK4 vs. Euler sowie Mit vs. Ohne Anti-Windup quantitativ vergleichen.
 
 ## 3. Zweistufige Hausübung (`Einheit 08`) & Showcase-Fokus
-- **Stufe 1 – Basisaufgabe (`1.1`–`1.4`):**
-  - `1.1`: Expliziten Euler-Solver (`EulerExplicitSolver.Step`) implementieren und mit dem vorallokierten 4-stufigen `Rk4Solver` vergleichen.
-  - `1.2`: Klasse `PidController` mit Stellgrößenbegrenzung $\operatorname{clamp}(u, u_{\min}, u_{\max})$ extrahieren.
-  - `1.3`: Bedingte Integration (*Anti-Windup Clamping*: $\dot{x}_I = 0$ bei Sättigung in Fehlerrichtung) in `DcServoControlBlock` umsetzen.
-  - `1.4`: Energieerhaltung am ungedämpften Oszillator (RK4 $< 0{,}01\,\%$ Fehler über 100 Perioden vs. Euler-Aufschaukeln) und Überschwingreduktion via `dotnet test` prüfen.
+- **Stufe 1 – Basisaufgabe (`1.1`–`1.4` auf `SFunctionSimulation.sln`):**
+  - `1.1`: Expliziten Euler-Solver (`EulerExplicitSolver.Step`) implementieren und Stabilitätsgrenze ($h_{\max,\text{Euler}} \approx 50\,\text{ms}$) gegen den vorbereiteten `RungeKutta4Solver` testen.
+  - `1.2`: Eigenständige Klasse `PidController` mit Stellgrößenbegrenzung $\operatorname{clamp}(u, u_{\min}, u_{\max})$ aus `DCMotorWithAntiWindup` extrahieren.
+  - `1.3`: Direktvergleich MIT vs. OHNE Anti-Windup Clamping ($\dot{x}_i = 0$ bei Sättigung und $e \cdot u_{\text{raw}} > 0$) im `ScottPlot`-Diagramm (`MainWindow.xaml.cs`).
+  - `1.4`: Unit-Test-Verifikation in `SFunctionSimulation.Tests/SFunctionTests.cs` (`TestHarmonicOscillatorEnergyConservationRK4` $< 10^{-4}$, `TestDCMotorIdleSpeedStage1Verification` $\omega_\infty = 200{,}0\,\text{rad/s}$, `TestAntiWindupClampingHaltsIntegrator`) plus eigener Euler-Stabilitätstest via `dotnet test`.
 - **Stufe 2 – Wahlmodell (10 Pkt.):**
-  - **Track A (`A.1`–`A.4` – DC-Servomotor-Regelung mit Thermomodell):** Elektro-mechanisch-thermisches 5-Zustands-Modell ($i_A, \omega, \theta, x_I, T_{\text{Wicklung}}$) unter $\pm 24\,\text{V}$-Sättigung, Lastmomentsprung und thermischem Derating; Vergleich Mit vs. Ohne Anti-Windup.
+  - **Track A (`A.1`–`A.4` – DC-Servomotor-Regelung mit Thermomodell):** Verfahrensvergleich (Euler RK1, Heun RK2, RK4), elektro-mechanisch-thermisches 5-Zustands-Modell ($i_A, \omega, \theta, x_i, T_{\text{Cu}}$) unter $\pm 24\,\text{V}$-Sättigung, Lastmomentsprung, linearem Derating ab $T_{\text{Cu}} > 80\,^\circ\text{C}$ sowie thermischer Validierung und Unit-Tests in `SFunctionSimulation.Tests`.
   - **Track B (`B.1`–`B.4` – SpaceX Falcon Hop / Booster Landing):** Vertikallandung einer Raketenstufe mit variabler Treibstoffmasse $\dot{m} = -\alpha_{\text{fuel}}F_{\text{thrust}}$, Schubbegrenzung $[0, F_{\max}]$ und Anti-Windup Clamping für sanften Touchdown ($|v_{\text{touchdown}}| < 1{,}0\,\text{m/s}$).
 - **Showcase- & Code-Defense-Fokus (zu Beginn von T09):** Live-Deaktivierung von Anti-Windup unter Lastsprung; warum muss der Integrator sofort wieder freigegeben werden, sobald der Fehler $e$ sein Vorzeichen wechselt?

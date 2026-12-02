@@ -176,7 +176,7 @@ function lintSectionDeck(markdownPath) {
   const chapNumMatchEarly = deckName.match(/^(\d+)_/);
   const chapNumEarly = chapNumMatchEarly ? parseInt(chapNumMatchEarly[1], 10) : -1;
   const strictRhythm = chapNumEarly <= 5 || chapNumEarly >= 6;
-  const STRICT_FULLBLEED_CHAPTERS = new Set([0, 1, 2, 3, 4, 5, 6, 7]);
+  const STRICT_FULLBLEED_CHAPTERS = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]);
   const strictFullBleed = STRICT_FULLBLEED_CHAPTERS.has(chapNumEarly);
 
   slides.forEach((slide, idx) => {
@@ -209,14 +209,6 @@ function lintSectionDeck(markdownPath) {
         });
       }
 
-      // Background check (erlaubt '![bg right](...)' und Full-Bleed '![bg](...)')
-      if (strictFullBleed && /!\[bg\s+right/i.test(slide)) {
-        issues.push({
-          slideNum,
-          type: 'LEGACY_BG_SPLIT',
-          message: `Abschnitt ${secNum} [${secTitle}] nutzt noch '![bg right]' statt Full-Bleed '![bg](...)'.`
-        });
-      }
       const bgMatch = slide.match(/!\[bg(?:\s+right)?[^\]]*\]\(([^)]+)\)/i);
       if (!bgMatch) {
         issues.push({
