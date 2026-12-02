@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <desc>Dahlquist Stabilitaetsgebiete mit Eigenkreisfrequenz omega_0</desc>
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <linearGradient id="grad-sem-danger" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef2f2" />
+      <stop offset="100%" stop-color="#fee2e2" />
+    </linearGradient>
+    <linearGradient id="grad-sem-danger-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+    <linearGradient id="grad-sem-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+    <marker id="arr-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-neutral-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+  </defs>
+  <style>
+    /* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-info { fill: url(#grad-sem-info); stroke: #0369a1; }
+      .sem-info-bg { fill: url(#grad-sem-info); stroke: none; }
+      .sem-info-stroke { stroke: #0369a1; }
+      .sem-info-fill { fill: url(#grad-sem-info-fill); }
+      .sem-info-text { fill: #075985; }
+      .sem-success { fill: url(#grad-sem-success); stroke: #15803d; }
+      .sem-success-bg { fill: url(#grad-sem-success); stroke: none; }
+      .sem-success-stroke { stroke: #15803d; }
+      .sem-success-fill { fill: url(#grad-sem-success-fill); }
+      .sem-success-text { fill: #166534; }
+      .sem-warning { fill: url(#grad-sem-warning); stroke: #b45309; }
+      .sem-warning-bg { fill: url(#grad-sem-warning); stroke: none; }
+      .sem-warning-stroke { stroke: #b45309; }
+      .sem-warning-fill { fill: url(#grad-sem-warning-fill); }
+      .sem-warning-text { fill: #92400e; }
+      .sem-danger { fill: url(#grad-sem-danger); stroke: #dc2626; }
+      .sem-danger-bg { fill: url(#grad-sem-danger); stroke: none; }
+      .sem-danger-stroke { stroke: #dc2626; }
+      .sem-danger-fill { fill: url(#grad-sem-danger-fill); }
+      .sem-danger-text { fill: #991b1b; }
+      .sem-card { fill: url(#grad-sem-card); stroke: #cbd5e1; }
+      .sem-card-bg { fill: url(#grad-sem-card); stroke: none; }
+      .sem-card-stroke { stroke: #cbd5e1; }
+      .sem-card-fill { fill: #cbd5e1; }
+      .sem-card-text { fill: #1e293b; }
+      .sem-muted { fill: url(#grad-sem-muted); stroke: #94a3b8; }
+      .sem-muted-bg { fill: url(#grad-sem-muted); stroke: none; }
+      .sem-muted-stroke { stroke: #94a3b8; }
+      .sem-muted-fill { fill: url(#grad-sem-muted-fill); }
+      .sem-muted-text { fill: #334155; }
+      .sem-neutral { fill: url(#grad-sem-neutral); stroke: #334155; }
+      .sem-neutral-bg { fill: url(#grad-sem-neutral); stroke: none; }
+      .sem-neutral-stroke { stroke: #334155; }
+      .sem-neutral-fill { fill: url(#grad-sem-neutral-fill); }
+      .sem-neutral-text { fill: #0f172a; }
+      /* @svg-palette:end */
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <g transform="translate(18, 0)">
+  <!-- Stabilitätsgebiete |R(z)| <= 1 (Ursprung bei (340, 184), Maßstab 52 px / Einheit) -->
+  <path class="sem-success" stroke-width="2.4" d="M 340.0 184.0 L 340.0 181.7 L 340.0 179.5 L 340.0 177.2 L 340.0 174.8 L 340.0 172.5 L 340.0 170.1 L 340.0 167.6 L 340.0 165.1 L 340.0 162.5 L 340.0 159.8 L 340.0 156.9 L 340.0 154.0 L 340.0 150.9 L 340.0 147.6 L 340.1 144.0 L 340.1 140.3 L 340.2 136.2 L 340.3 131.7 L 340.6 126.6 L 341.0 120.8 L 341.8 113.9 L 343.4 104.9 L 346.9 91.5 L 351.4 74.2 L 352.2 60.7 L 350.1 50.8 L 346.2 43.4 L 341.2 37.9 L 335.3 34.1 L 328.8 31.9 L 321.9 31.3 L 314.7 32.3 L 307.6 35.1 L 300.7 39.4 L 294.1 44.9 L 288.0 51.0 L 282.4 56.7 L 277.3 61.5 L 272.4 65.5 L 267.7 68.8 L 263.1 71.7 L 258.6 74.3 L 254.2 76.8 L 249.8 79.2 L 245.6 81.6 L 241.4 84.1 L 237.3 86.6 L 233.3 89.3 L 229.5 92.2 L 225.8 95.2 L 222.3 98.4 L 219.0 101.7 L 215.9 105.3 L 213.0 109.0 L 210.3 112.8 L 207.9 116.8 L 205.7 120.9 L 203.8 125.1 L 202.1 129.3 L 200.7 133.6 L 199.5 137.9 L 198.5 142.3 L 197.6 146.6 L 197.0 150.9 L 196.4 155.1 L 196.0 159.4 L 195.7 163.5 L 195.5 167.7 L 195.3 171.8 L 195.2 175.9 L 195.2 179.9 L 195.2 184.0 L 195.2 188.1 L 195.2 192.1 L 195.3 196.2 L 195.5 200.3 L 195.7 204.5 L 196.0 208.6 L 196.4 212.9 L 197.0 217.1 L 197.6 221.4 L 198.5 225.7 L 199.5 230.1 L 200.7 234.4 L 202.1 238.7 L 203.8 242.9 L 205.7 247.1 L 207.9 251.2 L 210.3 255.2 L 213.0 259.0 L 215.9 262.7 L 219.0 266.3 L 222.3 269.6 L 225.8 272.8 L 229.5 275.8 L 233.3 278.7 L 237.3 281.4 L 241.4 283.9 L 245.6 286.4 L 249.8 288.8 L 254.2 291.2 L 258.6 293.7 L 263.1 296.3 L 267.7 299.2 L 272.4 302.5 L 277.3 306.5 L 282.4 311.3 L 288.0 317.0 L 294.1 323.1 L 300.7 328.6 L 307.6 332.9 L 314.7 335.7 L 321.9 336.7 L 328.8 336.1 L 335.3 333.9 L 341.2 330.1 L 346.2 324.6 L 350.1 317.2 L 352.2 307.3 L 351.4 293.8 L 346.9 276.5 L 343.4 263.1 L 341.8 254.1 L 341.0 247.2 L 340.6 241.4 L 340.3 236.3 L 340.2 231.8 L 340.1 227.7 L 340.1 224.0 L 340.0 220.4 L 340.0 217.1 L 340.0 214.0 L 340.0 211.1 L 340.0 208.2 L 340.0 205.5 L 340.0 202.9 L 340.0 200.4 L 340.0 197.9 L 340.0 195.5 L 340.0 193.2 L 340.0 190.8 L 340.0 188.5 L 340.0 186.3 Z" />
+
+  <path class="sem-warning" stroke-width="2" d="M 340.0 184.0 L 340.0 181.7 L 340.0 179.5 L 340.0 177.2 L 340.0 174.8 L 340.0 172.5 L 340.0 170.1 L 339.9 167.6 L 339.9 165.1 L 339.8 162.5 L 339.7 159.9 L 339.6 157.1 L 339.4 154.3 L 339.1 151.4 L 338.8 148.4 L 338.4 145.3 L 337.9 142.2 L 337.2 138.9 L 336.4 135.6 L 335.4 132.3 L 334.2 128.9 L 332.9 125.5 L 331.3 122.2 L 329.5 118.9 L 327.5 115.7 L 325.2 112.6 L 322.7 109.6 L 320.0 106.9 L 317.0 104.3 L 313.9 102.0 L 310.5 99.9 L 307.0 98.1 L 303.4 96.6 L 299.7 95.5 L 295.8 94.6 L 291.9 94.1 L 288.0 93.9 L 284.1 94.1 L 280.2 94.6 L 276.3 95.5 L 272.6 96.6 L 269.0 98.1 L 265.5 99.9 L 262.1 102.0 L 259.0 104.3 L 256.0 106.9 L 253.3 109.6 L 250.8 112.6 L 248.5 115.7 L 246.5 118.9 L 244.7 122.2 L 243.1 125.5 L 241.8 128.9 L 240.6 132.3 L 239.6 135.6 L 238.8 138.9 L 238.1 142.2 L 237.6 145.3 L 237.2 148.4 L 236.9 151.4 L 236.6 154.3 L 236.4 157.1 L 236.3 159.9 L 236.2 162.5 L 236.1 165.1 L 236.1 167.6 L 236.0 170.1 L 236.0 172.5 L 236.0 174.8 L 236.0 177.2 L 236.0 179.5 L 236.0 181.7 L 236.0 184.0 L 236.0 186.3 L 236.0 188.5 L 236.0 190.8 L 236.0 193.2 L 236.0 195.5 L 236.0 197.9 L 236.1 200.4 L 236.1 202.9 L 236.2 205.5 L 236.3 208.1 L 236.4 210.9 L 236.6 213.7 L 236.9 216.6 L 237.2 219.6 L 237.6 222.7 L 238.1 225.8 L 238.8 229.1 L 239.6 232.4 L 240.6 235.7 L 241.8 239.1 L 243.1 242.5 L 244.7 245.8 L 246.5 249.1 L 248.5 252.3 L 250.8 255.4 L 253.3 258.4 L 256.0 261.1 L 259.0 263.7 L 262.1 266.0 L 265.5 268.1 L 269.0 269.9 L 272.6 271.4 L 276.3 272.5 L 280.2 273.4 L 284.1 273.9 L 288.0 274.1 L 291.9 273.9 L 295.8 273.4 L 299.7 272.5 L 303.4 271.4 L 307.0 269.9 L 310.5 268.1 L 313.9 266.0 L 317.0 263.7 L 320.0 261.1 L 322.7 258.4 L 325.2 255.4 L 327.5 252.3 L 329.5 249.1 L 331.3 245.8 L 332.9 242.5 L 334.2 239.1 L 335.4 235.7 L 336.4 232.4 L 337.2 229.1 L 337.9 225.8 L 338.4 222.7 L 338.8 219.6 L 339.1 216.6 L 339.4 213.7 L 339.6 210.9 L 339.7 208.1 L 339.8 205.5 L 339.9 202.9 L 339.9 200.4 L 340.0 197.9 L 340.0 195.5 L 340.0 193.2 L 340.0 190.8 L 340.0 188.5 L 340.0 186.3 Z" />
+
+  <circle class="sem-danger" cx="288" cy="184" r="52" stroke-width="2" />
+
+  <!-- Koordinatenachsen Re(z) und Im(z) -->
+  <line class="sem-neutral-stroke" x1="168" y1="184" x2="438" y2="184" stroke-width="2" marker-end="url(#arr-axis)" />
+  <line class="sem-neutral-stroke" x1="340" y1="364" x2="340" y2="16" stroke-width="2" marker-end="url(#arr-axis)" />
+  <text class="sem-neutral-text" x="444" y="189" font-size="15" font-weight="700" text-anchor="start">Re(z)</text>
+  <text class="sem-neutral-text" x="354" y="24" font-size="15" font-weight="700" text-anchor="start">Im(z)</text>
+
+  <!-- Achsen-Markierungen Re = -2,785 / -2 / -1 -->
+  <line class="sem-muted-stroke" x1="195.2" y1="184" x2="195.2" y2="344" stroke-width="1.2" stroke-dasharray="3,4" />
+  <line class="sem-muted-stroke" x1="236" y1="184" x2="236" y2="344" stroke-width="1.2" stroke-dasharray="3,4" />
+  <line class="sem-muted-stroke" x1="288" y1="184" x2="288" y2="344" stroke-width="1.2" stroke-dasharray="3,4" />
+  <circle class="sem-success-fill" cx="195.2" cy="184" r="4" />
+  <text class="sem-neutral-text" x="195.2" y="364" font-size="15" font-weight="700" text-anchor="middle">-2,79</text>
+  <text class="sem-neutral-text" x="236" y="364" font-size="15" font-weight="700" text-anchor="middle">-2</text>
+  <text class="sem-neutral-text" x="288" y="364" font-size="15" font-weight="700" text-anchor="middle">-1</text>
+
+  <!-- Oszillator-Eigenwert auf imaginärer Achse -->
+  <circle class="sem-success-fill sem-success-stroke" cx="340" cy="37" r="4.5" stroke-width="1.5" />
+  <circle class="sem-success-fill sem-success-stroke" cx="340" cy="331" r="4.5" stroke-width="1.5" />
+  <circle class="sem-primary-fill sem-primary-stroke" cx="340" cy="108" r="5.5" stroke-width="1.5" />
+
+  <line class="sem-success-stroke" x1="348" y1="37" x2="378" y2="37" stroke-width="1.8" />
+  <text class="sem-success-text" x="384" y="42" font-size="15" font-weight="700" text-anchor="start">+2√2·i</text>
+
+  <line class="sem-success-stroke" x1="348" y1="108" x2="378" y2="108" stroke-width="1.8" />
+  <text class="sem-primary-text" x="384" y="106" font-size="15" font-weight="700" text-anchor="start">z = i·ω_0·h</text>
+  <text class="sem-success-text" x="384" y="126" font-size="15" font-weight="700" text-anchor="start">(nur RK4!)</text>
+
+  <line class="sem-success-stroke" x1="348" y1="331" x2="378" y2="331" stroke-width="1.8" />
+  <text class="sem-success-text" x="384" y="336" font-size="15" font-weight="700" text-anchor="start">-2√2·i</text>
+  </g>
+
+  <!-- Kompakte Legende links -->
+  <rect class="sem-card" x="-36" y="14" width="196" height="182" rx="9" stroke-width="1.6" />
+  <text class="sem-neutral-text" x="62" y="38" font-size="15.5" font-weight="700" text-anchor="middle">|R(z)| ≤ 1</text>
+
+  <rect class="sem-danger" x="-22" y="52" width="16" height="16" rx="3" stroke-width="1.5" />
+  <text class="sem-danger-text" x="2" y="66" font-size="15" font-weight="700">Euler: [-2; 0]</text>
+  <text class="sem-card-text" x="2" y="86" font-size="15">i-Achse instabil</text>
+
+  <rect class="sem-warning" x="-22" y="98" width="16" height="16" rx="3" stroke-width="1.5" />
+  <text class="sem-warning-text" x="2" y="112" font-size="15" font-weight="700">Heun: [-2; 0]</text>
+  <text class="sem-card-text" x="2" y="132" font-size="15">i-Achse instabil</text>
+
+  <rect class="sem-success" x="-22" y="144" width="16" height="16" rx="3" stroke-width="1.5" />
+  <text class="sem-success-text" x="2" y="158" font-size="15" font-weight="700">RK4: [-2,79; 0]</text>
+  <text class="sem-success-text" x="2" y="182" font-size="15" font-weight="700">+ i-Achse ±2√2</text>
+
+  <!-- Unten links Merksatz -->
+  <rect class="sem-info" x="-36" y="214" width="196" height="142" rx="9" stroke-width="1.6" />
+  <text class="sem-info-text" x="62" y="242" font-size="15" font-weight="700" text-anchor="middle">x_{k+1} = R(z)·x_k</text>
+  <text class="sem-info-text" x="62" y="268" font-size="15" text-anchor="middle">z = λ · h</text>
+  <text class="sem-info-text" x="62" y="294" font-size="15" text-anchor="middle">h ≤ |z_min| / |λ|</text>
+  <text class="sem-info-text" x="62" y="322" font-size="15" font-weight="700" text-anchor="middle">λ = ±i·ω_0</text>
+  <text class="sem-info-text" x="62" y="344" font-size="15" font-weight="700" text-anchor="middle">λ = -R_A / L_A</text>
+</svg>

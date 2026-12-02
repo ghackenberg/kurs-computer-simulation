@@ -1,1 +1,150 @@
-<svg id="my-svg" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 840.578px; background-color: transparent;" viewBox="0 0 840.578125 156" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#my-svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:20px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:20px;}#my-svg p{margin:0;}#my-svg .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePath .path{stroke:#333333;stroke-width:2.0px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape rect,#my-svg .image-shape rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="my-svg_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M136.859,93L141.026,93C145.193,93,153.526,93,161.193,93C168.859,93,175.859,93,179.359,93L182.859,93" id="L_Vin_Subtract_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Vin_Subtract_0" data-points="W3sieCI6MTM2Ljg1OTM3NSwieSI6OTN9LHsieCI6MTYxLjg1OTM3NSwieSI6OTN9LHsieCI6MTg2Ljg1OTM3NSwieSI6OTN9XQ==" marker-end="url(#my-svg_flowchart-v2-pointEnd)"/><path d="M236.599,76.258L241.705,72.382C246.811,68.505,257.023,60.753,265.629,56.876C274.234,53,281.234,53,284.734,53L288.234,53" id="L_Subtract_Vout_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Subtract_Vout_0" data-points="W3sieCI6MjM2LjU5OTE4MjI5ODYyOTQsInkiOjc2LjI1ODAzNDc5MTA3NjE0fSx7IngiOjI2Ny4yMzQzNzUsInkiOjUzfSx7IngiOjI5Mi4yMzQzNzUsInkiOjUzfV0=" marker-end="url(#my-svg_flowchart-v2-pointEnd)"/><path d="M414.563,53L419.341,53C424.12,53,433.677,53,442.568,53C451.458,53,459.682,53,463.794,53L467.906,53" id="L_Vout_NLE_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Vout_NLE_0" data-points="W3sieCI6NDE0LjU2MjUsInkiOjUzfSx7IngiOjQ0My4yMzQzNzUsInkiOjUzfSx7IngiOjQ3MS45MDYyNSwieSI6NTN9XQ==" marker-end="url(#my-svg_flowchart-v2-pointEnd)"/><path d="M635.609,53L640.241,53C644.872,53,654.135,53,662.781,54.63C671.426,56.26,679.454,59.521,683.468,61.151L687.482,62.781" id="L_NLE_Gain_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_NLE_Gain_0" data-points="W3sieCI6NjM1LjYwOTM3NSwieSI6NTN9LHsieCI6NjYzLjM5ODQzNzUsInkiOjUzfSx7IngiOjY5MS4xODc1LCJ5Ijo2NC4yODY2ODg4NzgzMTE5fV0=" marker-end="url(#my-svg_flowchart-v2-pointEnd)"/><path d="M691.188,121.713L686.556,123.594C681.924,125.476,672.661,129.238,649.757,131.119C626.852,133,590.305,133,553.611,133C516.917,133,480.076,133,446.682,133C413.289,133,383.344,133,354.01,133C324.677,133,295.956,133,277.02,129.527C258.085,126.054,248.935,119.107,244.36,115.634L239.785,112.161" id="L_Gain_Subtract_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Gain_Subtract_0" data-points="W3sieCI6NjkxLjE4NzUsInkiOjEyMS43MTMzMTExMjE2ODgxfSx7IngiOjY2My4zOTg0Mzc1LCJ5IjoxMzN9LHsieCI6NTUzLjc1NzgxMjUsInkiOjEzM30seyJ4Ijo0NDMuMjM0Mzc1LCJ5IjoxMzN9LHsieCI6MzUzLjM5ODQzNzUsInkiOjEzM30seyJ4IjoyNjcuMjM0Mzc1LCJ5IjoxMzN9LHsieCI6MjM2LjU5OTE4MjI5ODYyOTQsInkiOjEwOS43NDE5NjUyMDg5MjM4Nn1d" marker-end="url(#my-svg_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_Vin_Subtract_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_Subtract_Vout_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_Vout_NLE_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(663.3984375, 53)"><g class="label" data-id="L_NLE_Gain_0" transform="translate(-2.7890625, -15)"><foreignObject width="5.578125" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>I</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(443.234375, 133)"><g class="label" data-id="L_Gain_Subtract_0" transform="translate(-3.671875, -15)"><foreignObject width="7.34375" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel">-</span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="flowchart-Vin-0" transform="translate(72.4296875, 93)"><rect class="basic label-container" style="" x="-64.4296875" y="-45" width="128.859375" height="90"/><g class="label" style="" transform="translate(-34.4296875, -30)"><rect/><foreignObject width="68.859375" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p><b>V_in</b><br />Eingang</p></span></div></foreignObject></g></g><g class="node default" id="flowchart-Subtract-1" transform="translate(214.546875, 93)"><circle class="basic label-container" style="fill:#f8f9fa !important;stroke:#333 !important;stroke-width:1.5px !important" r="27.6875" cx="0" cy="0"/><g class="label" style="" transform="translate(-20.1875, -15)"><rect/><foreignObject width="40.375" height="30"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel">+ / -</span></div></foreignObject></g></g><g class="node default" id="flowchart-Vout-3" transform="translate(353.3984375, 53)"><rect class="basic label-container" style="fill:#d1e7dd !important;stroke:#0f5132 !important;stroke-width:2px !important" x="-61.1640625" y="-45" width="122.328125" height="90"/><g class="label" style="" transform="translate(-31.1640625, -30)"><rect/><foreignObject width="62.328125" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p><b>V_out</b><br />Knoten</p></span></div></foreignObject></g></g><g class="node default" id="flowchart-NLE-5" transform="translate(553.7578125, 53)"><rect class="basic label-container" style="fill:#fff3cd !important;stroke:#ff9800 !important;stroke-width:2px !important" x="-81.8515625" y="-45" width="163.703125" height="90"/><g class="label" style="" transform="translate(-51.8515625, -30)"><rect/><foreignObject width="103.703125" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p><b>Nichtlinear</b><br />I = f(V_out)</p></span></div></foreignObject></g></g><g class="node default" id="flowchart-Gain-7" transform="translate(761.8828125, 93)"><rect class="basic label-container" style="fill:#e8f4fd !important;stroke:#004B96 !important;stroke-width:2px !important" x="-70.6953125" y="-45" width="141.390625" height="90"/><g class="label" style="" transform="translate(-40.6953125, -30)"><rect/><foreignObject width="81.390625" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p><b>Gain R1</b><br />V = I · R1</p></span></div></foreignObject></g></g></g></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <linearGradient id="grad-sem-danger" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef2f2" />
+      <stop offset="100%" stop-color="#fee2e2" />
+    </linearGradient>
+    <linearGradient id="grad-sem-danger-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+    <linearGradient id="grad-sem-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+    <marker id="arr-pri" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-primary-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-dan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-danger-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+  </defs>
+  <style>
+    /* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-warning { fill: url(#grad-sem-warning); stroke: #b45309; }
+      .sem-warning-bg { fill: url(#grad-sem-warning); stroke: none; }
+      .sem-warning-stroke { stroke: #b45309; }
+      .sem-warning-fill { fill: url(#grad-sem-warning-fill); }
+      .sem-warning-text { fill: #92400e; }
+      .sem-danger { fill: url(#grad-sem-danger); stroke: #dc2626; }
+      .sem-danger-bg { fill: url(#grad-sem-danger); stroke: none; }
+      .sem-danger-stroke { stroke: #dc2626; }
+      .sem-danger-fill { fill: url(#grad-sem-danger-fill); }
+      .sem-danger-text { fill: #991b1b; }
+      .sem-card { fill: url(#grad-sem-card); stroke: #cbd5e1; }
+      .sem-card-bg { fill: url(#grad-sem-card); stroke: none; }
+      .sem-card-stroke { stroke: #cbd5e1; }
+      .sem-card-fill { fill: #cbd5e1; }
+      .sem-card-text { fill: #1e293b; }
+      .sem-muted { fill: url(#grad-sem-muted); stroke: #94a3b8; }
+      .sem-muted-bg { fill: url(#grad-sem-muted); stroke: none; }
+      .sem-muted-stroke { stroke: #94a3b8; }
+      .sem-muted-fill { fill: url(#grad-sem-muted-fill); }
+      .sem-muted-text { fill: #334155; }
+      .sem-neutral { fill: url(#grad-sem-neutral); stroke: #334155; }
+      .sem-neutral-bg { fill: url(#grad-sem-neutral); stroke: none; }
+      .sem-neutral-stroke { stroke: #334155; }
+      .sem-neutral-fill { fill: url(#grad-sem-neutral-fill); }
+      .sem-neutral-text { fill: #0f172a; }
+      /* @svg-palette:end */
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- OBEN: Schaltplan Spannungsteiler mit Shockley-Diode -->
+  <rect class="sem-card" x="-34" y="14" width="552" height="142" rx="10" stroke-width="1.6" />
+  <text class="sem-neutral-text" x="242" y="40" font-size="15" font-weight="700" text-anchor="middle">Schaltkreis: Spannungsteiler mit nichtlinearer Diode</text>
+
+  <!-- Quelle V_in -->
+  <rect class="sem-primary" x="-16" y="60" width="94" height="58" rx="7" stroke-width="1.8" />
+  <text class="sem-primary-text" x="31" y="85" font-size="14.5" font-weight="700" text-anchor="middle">V_in</text>
+  <text class="sem-primary-text" x="31" y="106" font-size="13" text-anchor="middle">5,0 V</text>
+
+  <line class="sem-primary-stroke" x1="78" y1="89" x2="112" y2="89" stroke-width="2.4" />
+  <!-- Widerstand R_1 -->
+  <rect class="sem-neutral" x="112" y="75" width="76" height="28" rx="4" stroke-width="2" />
+  <text class="sem-neutral-text" x="150" y="94" font-size="14" font-weight="700" text-anchor="middle">R1 (100Ω)</text>
+
+  <line class="sem-primary-stroke" x1="188" y1="89" x2="262" y2="89" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <text class="sem-primary-text" x="224" y="112" font-size="13.5" font-weight="700" text-anchor="middle">Strom I</text>
+
+  <!-- Knoten V_out -->
+  <circle class="sem-warning-fill sem-warning-stroke" cx="270" cy="89" r="6" stroke-width="1.6" />
+  <text class="sem-warning-text" x="270" y="68" font-size="14.5" font-weight="700" text-anchor="middle">V_out</text>
+
+  <line class="sem-primary-stroke" x1="276" y1="89" x2="322" y2="89" stroke-width="2.4" />
+  <!-- Diode Symbol -->
+  <polygon class="sem-danger" points="322,71 322,107 354,89" stroke-width="2" />
+  <line class="sem-danger-stroke" x1="354" y1="71" x2="354" y2="107" stroke-width="2.6" />
+  <text class="sem-danger-text" x="338" y="128" font-size="13" font-weight="700" text-anchor="middle">Diode (26 mV)</text>
+
+  <!-- Masse rechts -->
+  <line class="sem-primary-stroke" x1="354" y1="89" x2="404" y2="89" stroke-width="2.4" />
+  <line class="sem-neutral-stroke" x1="404" y1="71" x2="404" y2="107" stroke-width="2.6" />
+  <line class="sem-neutral-stroke" x1="414" y1="77" x2="414" y2="101" stroke-width="2.2" />
+  <line class="sem-neutral-stroke" x1="424" y1="83" x2="424" y2="95" stroke-width="1.8" />
+  <text class="sem-muted-text" x="466" y="94" font-size="13.5" font-weight="700" text-anchor="middle">GND (0 V)</text>
+
+  <!-- UNTEN: Geschlossener algebraischer Signalzyklus -->
+  <rect class="sem-danger" x="-34" y="176" width="552" height="190" rx="10" stroke-width="2" />
+  <text class="sem-danger-text" x="242" y="204" font-size="15.5" font-weight="700" text-anchor="middle">Algebraische Schleife ohne Integrator (DirectFeedThrough = true)</text>
+
+  <rect class="sem-card" x="-14" y="222" width="160" height="72" rx="7" stroke-width="1.6" />
+  <text class="sem-card-text" x="66" y="249" font-size="14" font-weight="700" text-anchor="middle">Maschenregel</text>
+  <text class="sem-primary-text" x="66" y="275" font-size="13.5" font-weight="700" text-anchor="middle">V_out = V_in - R1·I</text>
+
+  <line class="sem-danger-stroke" x1="146" y1="258" x2="188" y2="258" stroke-width="2.6" marker-end="url(#arr-dan)" />
+  <text class="sem-danger-text" x="167" y="244" font-size="13" font-weight="700" text-anchor="middle">V_out</text>
+
+  <rect class="sem-card" x="194" y="222" width="164" height="72" rx="7" stroke-width="1.6" />
+  <text class="sem-card-text" x="276" y="249" font-size="14" font-weight="700" text-anchor="middle">Shockley-Diode</text>
+  <text class="sem-danger-text" x="276" y="275" font-size="13.5" font-weight="700" text-anchor="middle">I = f(V_out)</text>
+
+  <line class="sem-danger-stroke" x1="358" y1="258" x2="394" y2="258" stroke-width="2.6" marker-end="url(#arr-dan)" />
+
+  <rect class="sem-card" x="400" y="222" width="102" height="72" rx="7" stroke-width="1.6" />
+  <text class="sem-card-text" x="451" y="249" font-size="14" font-weight="700" text-anchor="middle">Spannung</text>
+  <text class="sem-danger-text" x="451" y="275" font-size="13.5" font-weight="700" text-anchor="middle">I · R1</text>
+
+  <!-- Rückführung unten -->
+  <path class="sem-danger-stroke" d="M 451 294 L 451 334 L 66 334 L 66 300" fill="none" stroke-width="2.6" marker-end="url(#arr-dan)" />
+  <text class="sem-danger-text" x="258" y="355" font-size="13.5" font-weight="700" text-anchor="middle">Rückkopplung im selben Zeitschritt ⇒ iterative Lösung nötig!</text>
+</svg>

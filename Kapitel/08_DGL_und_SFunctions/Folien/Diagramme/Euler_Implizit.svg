@@ -92,21 +92,21 @@
   <!-- Koordinatenachsen -->
   <line class="sem-neutral-stroke" x1="26" y1="322" x2="502" y2="322" stroke-width="2.2" marker-end="url(#arr-axis)" />
   <line class="sem-neutral-stroke" x1="36" y1="332" x2="36" y2="28" stroke-width="2.2" marker-end="url(#arr-axis)" />
-  <text class="sem-neutral-text" x="498" y="352" font-size="14.5" font-weight="700" text-anchor="end">Zeit t</text>
-  <text class="sem-neutral-text" x="-14" y="182" font-size="14.5" font-weight="700" text-anchor="middle" transform="rotate(-90 -14 182)">Zustand x</text>
+  <text class="sem-neutral-text" x="498" y="352" font-size="15.5" font-weight="700" text-anchor="end">Zeit t</text>
+  <text class="sem-neutral-text" x="-14" y="182" font-size="15.5" font-weight="700" text-anchor="middle" transform="rotate(-90 -14 182)">Zustand x</text>
 
   <!-- Ticks & vertikale Hilfslinien -->
   <line class="sem-neutral-stroke" x1="140" y1="316" x2="140" y2="328" stroke-width="2" />
   <line class="sem-neutral-stroke" x1="376" y1="316" x2="376" y2="328" stroke-width="2" />
-  <text class="sem-neutral-text" x="140" y="352" font-size="15" font-weight="700" text-anchor="middle">t_k</text>
-  <text class="sem-neutral-text" x="376" y="352" font-size="15" font-weight="700" text-anchor="middle">t_{k+1}</text>
+  <text class="sem-neutral-text" x="140" y="352" font-size="15.5" font-weight="700" text-anchor="middle">t_k</text>
+  <text class="sem-neutral-text" x="376" y="352" font-size="15.5" font-weight="700" text-anchor="middle">t_{k+1}</text>
 
   <line class="sem-muted-stroke" x1="140" y1="204" x2="140" y2="316" stroke-width="1.5" stroke-dasharray="4,4" />
   <line class="sem-muted-stroke" x1="376" y1="158" x2="376" y2="316" stroke-width="1.5" stroke-dasharray="4,4" />
 
   <!-- Schrittweite h -->
   <line class="sem-muted-stroke" x1="150" y1="296" x2="366" y2="296" stroke-width="1.6" marker-start="url(#arr-axis)" marker-end="url(#arr-axis)" />
-  <text class="sem-neutral-text" x="258" y="286" font-size="14" font-weight="700" text-anchor="middle">Schrittweite h</text>
+  <text class="sem-neutral-text" x="258" y="284" font-size="15" font-weight="700" text-anchor="middle">Schrittweite h</text>
 
   <!-- Exakte Lösungskurve x(t) -->
   <path class="sem-primary-stroke" d="M 88 228 Q 114 210 140 194" fill="none" stroke-width="2.5" stroke-dasharray="5,4" />
@@ -124,19 +124,19 @@
   <circle class="sem-success-fill sem-success-stroke" cx="376" cy="265" r="6.5" stroke-width="1.5" />
 
   <!-- Punkt- & Kurvenbeschriftungen -->
-  <text class="sem-primary-text" x="122" y="182" font-size="14.5" font-weight="700" text-anchor="end">x(t_k)</text>
-  <text class="sem-primary-text" x="394" y="144" font-size="14.5" font-weight="700" text-anchor="start">x(t_{k+1})</text>
-  <text class="sem-success-text" x="394" y="270" font-size="15" font-weight="700" text-anchor="start">x_{k+1}</text>
+  <text class="sem-primary-text" x="122" y="182" font-size="15" font-weight="700" text-anchor="end">x(t_k)</text>
+  <text class="sem-primary-text" x="394" y="144" font-size="15" font-weight="700" text-anchor="start">x(t_{k+1})</text>
+  <text class="sem-success-text" x="394" y="270" font-size="15.5" font-weight="700" text-anchor="start">x_{k+1}</text>
 
-  <text class="sem-danger-text" x="330" y="116" font-size="13.5" font-weight="700" text-anchor="middle">Steigung bei t_{k+1}</text>
-  <text class="sem-primary-text" x="242" y="138" font-size="13.5" font-weight="700" text-anchor="middle">Exakt x(t)</text>
+  <text class="sem-danger-text" x="330" y="114" font-size="15" font-weight="700" text-anchor="middle">Steigung bei t_{k+1}</text>
+  <text class="sem-primary-text" x="242" y="136" font-size="15" font-weight="700" text-anchor="middle">Exakt x(t)</text>
 
   <!-- Kompakte Legende oben links -->
-  <rect class="sem-card" x="56" y="14" width="268" height="82" rx="7" stroke-width="1.4" />
+  <rect class="sem-card" x="56" y="14" width="286" height="84" rx="7" stroke-width="1.4" />
   <line class="sem-primary-stroke" x1="68" y1="34" x2="98" y2="34" stroke-width="3" />
-  <text class="sem-primary-text" x="108" y="39" font-size="13.5" font-weight="700">Exakte Lösung x(t)</text>
+  <text class="sem-primary-text" x="108" y="39" font-size="15" font-weight="700">Exakte Lösung x(t)</text>
   <line class="sem-success-stroke" x1="68" y1="56" x2="98" y2="56" stroke-width="2.8" />
-  <text class="sem-success-text" x="108" y="61" font-size="13.5" font-weight="700">Impliziter Schritt (x_{k+1})</text>
+  <text class="sem-success-text" x="108" y="61" font-size="15" font-weight="700">Impliziter Schritt (x_{k+1})</text>
   <line class="sem-danger-stroke" x1="68" y1="78" x2="98" y2="78" stroke-width="2.5" />
-  <text class="sem-danger-text" x="108" y="83" font-size="13.5" font-weight="700">Tangente am Ziel (t_{k+1})</text>
+  <text class="sem-danger-text" x="108" y="83" font-size="15" font-weight="700">Tangente am Ziel (t_{k+1})</text>
 </svg>

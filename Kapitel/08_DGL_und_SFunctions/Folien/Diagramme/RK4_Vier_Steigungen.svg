@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <defs>
+    <!-- @svg-palette-defs:start -->
+    <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="grad-sem-info-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-warning-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <linearGradient id="grad-sem-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f3ff" />
+      <stop offset="100%" stop-color="#ede9fe" />
+    </linearGradient>
+    <linearGradient id="grad-sem-accent-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="grad-sem-muted-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <!-- @svg-palette-defs:end -->
+    <marker id="arr-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-neutral-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-inf" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-info-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-war" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-warning-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-acc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-accent-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-pri" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-primary-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+  </defs>
+  <style>
+    /* @svg-palette:start */
+      .sem-primary { fill: url(#grad-sem-primary); stroke: #2563eb; }
+      .sem-primary-bg { fill: url(#grad-sem-primary); stroke: none; }
+      .sem-primary-stroke { stroke: #2563eb; }
+      .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
+      .sem-primary-text { fill: #1e40af; }
+      .sem-info { fill: url(#grad-sem-info); stroke: #0369a1; }
+      .sem-info-bg { fill: url(#grad-sem-info); stroke: none; }
+      .sem-info-stroke { stroke: #0369a1; }
+      .sem-info-fill { fill: url(#grad-sem-info-fill); }
+      .sem-info-text { fill: #075985; }
+      .sem-success { fill: url(#grad-sem-success); stroke: #15803d; }
+      .sem-success-bg { fill: url(#grad-sem-success); stroke: none; }
+      .sem-success-stroke { stroke: #15803d; }
+      .sem-success-fill { fill: url(#grad-sem-success-fill); }
+      .sem-success-text { fill: #166534; }
+      .sem-warning { fill: url(#grad-sem-warning); stroke: #b45309; }
+      .sem-warning-bg { fill: url(#grad-sem-warning); stroke: none; }
+      .sem-warning-stroke { stroke: #b45309; }
+      .sem-warning-fill { fill: url(#grad-sem-warning-fill); }
+      .sem-warning-text { fill: #92400e; }
+      .sem-accent { fill: url(#grad-sem-accent); stroke: #7c3aed; }
+      .sem-accent-bg { fill: url(#grad-sem-accent); stroke: none; }
+      .sem-accent-stroke { stroke: #7c3aed; }
+      .sem-accent-fill { fill: url(#grad-sem-accent-fill); }
+      .sem-accent-text { fill: #6d28d9; }
+      .sem-card { fill: url(#grad-sem-card); stroke: #cbd5e1; }
+      .sem-card-bg { fill: url(#grad-sem-card); stroke: none; }
+      .sem-card-stroke { stroke: #cbd5e1; }
+      .sem-card-fill { fill: #cbd5e1; }
+      .sem-card-text { fill: #1e293b; }
+      .sem-muted { fill: url(#grad-sem-muted); stroke: #94a3b8; }
+      .sem-muted-bg { fill: url(#grad-sem-muted); stroke: none; }
+      .sem-muted-stroke { stroke: #94a3b8; }
+      .sem-muted-fill { fill: url(#grad-sem-muted-fill); }
+      .sem-muted-text { fill: #334155; }
+      .sem-neutral { fill: url(#grad-sem-neutral); stroke: #334155; }
+      .sem-neutral-bg { fill: url(#grad-sem-neutral); stroke: none; }
+      .sem-neutral-stroke { stroke: #334155; }
+      .sem-neutral-fill { fill: url(#grad-sem-neutral-fill); }
+      .sem-neutral-text { fill: #0f172a; }
+      /* @svg-palette:end */
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- Achsen -->
+  <line class="sem-neutral-stroke" x1="20" y1="262" x2="496" y2="262" stroke-width="2.2" marker-end="url(#arr-axis)" />
+  <line class="sem-neutral-stroke" x1="34" y1="272" x2="34" y2="20" stroke-width="2.2" marker-end="url(#arr-axis)" />
+  <text class="sem-neutral-text" x="498" y="286" font-size="15" font-weight="700" text-anchor="end">t</text>
+  <text class="sem-neutral-text" x="-8" y="144" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(-90 -8 144)">Zustand x</text>
+
+  <!-- Zeitraster: t_k, t_k + h/2, t_k + h -->
+  <line class="sem-muted-stroke" x1="88" y1="210" x2="88" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
+  <line class="sem-muted-stroke" x1="262" y1="232" x2="262" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
+  <line class="sem-muted-stroke" x1="436" y1="196" x2="436" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
+
+  <text class="sem-neutral-text" x="88" y="286" font-size="15" font-weight="700" text-anchor="middle">t_k</text>
+  <text class="sem-neutral-text" x="262" y="286" font-size="15" font-weight="700" text-anchor="middle">t_k + h/2</text>
+  <text class="sem-neutral-text" x="436" y="286" font-size="15" font-weight="700" text-anchor="middle">t_k + h</text>
+
+  <!-- Exakte Kurve -->
+  <path class="sem-neutral-stroke" d="M 88 210 C 180 120 310 92 436 122" fill="none" stroke-width="2.5" stroke-dasharray="5,4" />
+
+  <!-- k_1 am Start (t_k, x_k) -->
+  <line class="sem-info-stroke" x1="88" y1="210" x2="255" y2="86" stroke-width="2.2" stroke-dasharray="5,3" />
+  <line class="sem-info-stroke" x1="88" y1="210" x2="152" y2="162" stroke-width="3" marker-end="url(#arr-inf)" />
+  <circle class="sem-info-fill sem-info-stroke" cx="88" cy="210" r="6" stroke-width="1.5" />
+  <text class="sem-info-text" x="128" y="146" font-size="15" font-weight="700" text-anchor="middle">k_1 (Start)</text>
+
+  <!-- k_2 am 1. Mittelpunkt -->
+  <circle class="sem-warning-fill sem-warning-stroke" cx="262" cy="81" r="6" stroke-width="1.5" />
+  <line class="sem-warning-stroke" x1="224" y1="74" x2="306" y2="90" stroke-width="3" marker-end="url(#arr-war)" />
+  <text class="sem-warning-text" x="262" y="54" font-size="15" font-weight="700" text-anchor="middle">k_2 (Mitte 1)</text>
+
+  <!-- k_3 am korrigierten Mittelpunkt -->
+  <line class="sem-warning-stroke" x1="88" y1="210" x2="254" y2="146" stroke-width="1.8" stroke-dasharray="3,3" />
+  <circle class="sem-accent-fill sem-accent-stroke" cx="262" cy="143" r="6" stroke-width="1.5" />
+  <line class="sem-accent-stroke" x1="222" y1="150" x2="304" y2="136" stroke-width="3" marker-end="url(#arr-acc)" />
+  <text class="sem-accent-text" x="262" y="218" font-size="15" font-weight="700" text-anchor="middle">k_3 (Mitte 2)</text>
+
+  <!-- k_4 am Intervallende -->
+  <line class="sem-accent-stroke" x1="88" y1="210" x2="428" y2="146" stroke-width="1.8" stroke-dasharray="3,3" />
+  <circle class="sem-primary-fill sem-primary-stroke" cx="436" cy="144" r="6" stroke-width="1.5" />
+  <line class="sem-primary-stroke" x1="396" y1="138" x2="476" y2="152" stroke-width="3" marker-end="url(#arr-pri)" />
+  <text class="sem-primary-text" x="436" y="184" font-size="15" font-weight="700" text-anchor="middle">k_4 (Ende)</text>
+
+  <!-- RK4 Gesamtpunkt -->
+  <circle class="sem-success-fill sem-success-stroke" cx="436" cy="122" r="7" stroke-width="2" />
+  <text class="sem-success-text" x="436" y="102" font-size="15" font-weight="700" text-anchor="middle">x_{k+1}</text>
+
+  <!-- Simpson-Gewichtungsbalken unten (1 : 2 : 2 : 1) -->
+  <rect class="sem-card" x="-30" y="300" width="546" height="68" rx="8" stroke-width="1.5" />
+  <text class="sem-neutral-text" x="243" y="324" font-size="15" font-weight="700" text-anchor="middle">x_{k+1} = x_k + (h/6)·(k_1 + 2·k_2 + 2·k_3 + k_4)</text>
+
+  <rect class="sem-info" x="-16" y="335" width="90" height="25" rx="5" stroke-width="1.4" />
+  <text class="sem-info-text" x="29" y="353" font-size="15" font-weight="700" text-anchor="middle">1/6 k_1</text>
+
+  <rect class="sem-warning" x="80" y="335" width="158" height="25" rx="5" stroke-width="1.4" />
+  <text class="sem-warning-text" x="159" y="353" font-size="15" font-weight="700" text-anchor="middle">2/6 k_2 (2×)</text>
+
+  <rect class="sem-accent" x="244" y="335" width="158" height="25" rx="5" stroke-width="1.4" />
+  <text class="sem-accent-text" x="323" y="353" font-size="15" font-weight="700" text-anchor="middle">2/6 k_3 (2×)</text>
+
+  <rect class="sem-primary" x="408" y="335" width="94" height="25" rx="5" stroke-width="1.4" />
+  <text class="sem-primary-text" x="455" y="353" font-size="15" font-weight="700" text-anchor="middle">1/6 k_4</text>
+</svg>

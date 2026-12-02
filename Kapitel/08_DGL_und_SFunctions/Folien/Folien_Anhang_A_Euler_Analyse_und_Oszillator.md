@@ -19,8 +19,8 @@ math: mathjax
 Vertiefende Herleitungen, Vorlesungs-Tafelbilder und Phasenraum-Analysen zu Euler-Verfahren und Federpendel zum Selbststudium:
 
 - Analytische Integration und Schritt-für-Schritt-Tafelbilder am vertikalen und schiefen Wurf
-- Symplektizität von Euler-Cromer ($\det(\mathbf{J}) \equiv 1$, Satz von Liouville) und Fehlerordnungen
-- Analytische Energiebilanz ($1 + \omega_0^2 h^2$) und implizites Gleichungssystem beim Federpendel
+- Allgemeine LTI-Zustandsraumform ($\mathbf{A}, \mathbf{B}, \mathbf{C}, \mathbf{D}$) und Symplektizität von Euler-Cromer ($\det(\mathbf{J}) \equiv 1$)
+- Analytische Energiebilanz ($1 + \omega_0^2 h^2$), implizites Federpendel und Solver-Vergleich
 
 ---
 
@@ -150,13 +150,28 @@ Ausgehend von Newtons Gesetz $m \ddot{y}(t) = -m g \iff \ddot{y}(t) = -g$ mit An
 
 ![bg](./Illustrationen/Abschnitt_2.jpg)
 
-## A.2: Symplektische Integration & ungedämpftes Federpendel
+## A.2: LTI-Matrizen, Symplektizität & ungedämpftes Federpendel
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
+- Allgemeine LTI-Zustandsraumform ($\mathbf{A}, \mathbf{B}, \mathbf{C}, \mathbf{D}$) für lineare zeitinvariante Systeme
 - Phasenraumvolumenerhaltung nach dem Satz von Liouville ($\det(\mathbf{J}) \equiv 1$) bei Euler-Cromer
-- Analytische Energiebilanz des ungedämpften Federpendels ($E_{k+1} = E_k (1 + \omega_0^2 h^2)$)
-- Geschlossene Auflösung des gekoppelten $2\times 2$-Gleichungssystems beim impliziten Euler
+- Analytische Energiebilanz ($E_{k+1} = E_k (1 + \omega_0^2 h^2)$), implizite Auflösung & Vorlesungs-Demo am Federpendel
+
+---
+
+### Allgemeine LTI-Zustandsraumform ($\mathbf{A}, \mathbf{B}, \mathbf{C}, \mathbf{D}$)
+
+Für lineare, zeitinvariante Systeme (LTI) mit $n$ Zuständen, $m$ Eingängen und $p$ Ausgängen vereinfacht sich $\dot{\mathbf{x}} = \mathbf{f}(t, \mathbf{x}, \mathbf{u})$ zur Matrizenform:
+
+$$\dot{\mathbf{x}}(t) = \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t), \qquad \mathbf{y}(t) = \mathbf{C}\mathbf{x}(t) + \mathbf{D}\mathbf{u}(t)$$
+
+- **$\mathbf{A} \in \mathbb{R}^{n \times n}$ (Systemmatrix):** Beschreibt die autonome Eigendynamik und Stabilität (Eigenwerte $\lambda_i$).
+- **$\mathbf{B} \in \mathbb{R}^{n \times m}$ (Eingangsmatrix):** Koppelt die Aktorsignale $\mathbf{u}(t)$ an die Zustandsableitungen $\dot{\mathbf{x}}(t)$.
+- **$\mathbf{C} \in \mathbb{R}^{p \times n}$ (Ausgangsmatrix):** Projiziert die internen Zustände $\mathbf{x}(t)$ auf die Messgrößen $\mathbf{y}(t)$.
+- **$\mathbf{D} \in \mathbb{R}^{p \times m}$ (Durchgriffsmatrix):** Direkte algebraische Durchkopplung von $\mathbf{u}(t)$ auf $\mathbf{y}(t)$ ($\mathbf{D} \neq \mathbf{0}$ bei algebraischen Schleifen).
+
+> **Bezug zum Hauptdeck:** Beim Feder-Masse-Dämpfer ($n = 2, m = p = 1$) selektiert $\mathbf{C} = (1 \;\; 0)$ den Ort $y = x_1$ ohne Durchgriff ($\mathbf{D} = \mathbf{0}$).
 
 ---
 
@@ -239,6 +254,27 @@ $$y_{k+1} - h \cdot v_{k+1} = y_k, \qquad \frac{k h}{m}\,y_{k+1} + v_{k+1} = v_k
 - Existiert kein lineares System, muss pro Zeitschritt iteriert werden:
   - **Banach-Fixpunktiteration** (einfach, konvergiert aber nur bei $h \cdot L < 1$).
   - **Newton-Raphson** mit Jacobi-Matrix $(\mathbf{I} - h\mathbf{J})$ (Standard für steife Systeme; Details in Anhang B).
+
+</div>
+</div>
+
+---
+
+### Vorlesungs-Demo: Federpendel im Solver-Vergleich
+
+<div class="columns top">
+<div class="two">
+
+Verlauf von Federkraft, Beschleunigung, Geschwindigkeit und Ort über $60\,\mathrm{s}$:
+
+- **Analytisch (blau):** Konstante Amplitude bei exakt erhaltenem $E_0$.
+- **Expliziter Euler (orange):** Aufschaukeln durch $(1 + \omega_0^2 h^2)$ auf über $\pm 4\,\mathrm{m}$.
+- **Implizit & Newton (`Implizit + N`):** Künstliche Dämpfung durch $E_k / (1 + \omega_0^2 h^2)$.
+
+</div>
+<div class="three">
+
+![h:380](./Screenshots/DynamischFederpendel1D_Screenshot.png)
 
 </div>
 </div>

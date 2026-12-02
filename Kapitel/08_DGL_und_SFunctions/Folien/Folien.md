@@ -68,7 +68,7 @@ Präsentation der Hausübung aus Termin 07 (**Stufe 1: Basisaufgabe** + **Stufe 
 
 In **Termin 07** lösten wir statisches Gleichgewicht ($\sum \vec{F} = \mathbf{0} \implies \mathbf{K}\mathbf{u} = \mathbf{f}$) — nun folgt Bewegung:
 
-- **Von Statik zu Dynamik:** Bei $\sum \vec{F} = m\ddot{\mathbf{x}} \neq \mathbf{0}$ entsteht eine **Differentialgleichung (DGL)** / gewöhnliche ODE im Zustandsraum: $\dot{\mathbf{x}}(t) = \mathbf{f}(t, \mathbf{x}(t), \mathbf{u}(t))$.
+- **Von Statik zu Dynamik:** Bei $\sum \vec{F} = m\ddot{\mathbf{x}} \neq \mathbf{0}$ entsteht eine **Differentialgleichung (DGL)** bzw. gewöhnliche ODE im Zustandsraum: $\dot{\mathbf{x}}(t) = \mathbf{f}(t, \mathbf{x}(t), \mathbf{u}(t))$.
 - **Brücke zu T01 & T04:** Nach Eulers Instabilität (T01) bauen wir eine **S-Function-Architektur** mit **RK4** & **PID** (Anti-Windup) samt `ScottPlot 5`-Trajektorien.
 
 </div>
@@ -79,7 +79,7 @@ In **Termin 07** lösten wir statisches Gleichgewicht ($\sum \vec{F} = \mathbf{0
 </div>
 </div>
 
-> **Ziel heute:** Kontinuierliche Dynamik mit Zustandsraum, \`RK4\` und Anti-Windup in C# meistern (\`SFunctionContinuous\` & \`SFunctionSimulation\`).
+> **Ziel heute:** Kontinuierliche Dynamik Schritt für Schritt verstehen – vom Zustandsvektor über `RK4` bis zum geregelten Servomotor (`SFunctionSimulation`).
 
 ---
 
@@ -89,80 +89,75 @@ In **Termin 07** lösten wir statisches Gleichgewicht ($\sum \vec{F} = \mathbf{0
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
-- Kontinuierliche dynamische Systeme in nichtlinearer und linearer Zustandsraumform
-- Überführung von Differentialgleichungen höherer Ordnung in Systeme 1. Ordnung
-- Numerische Integration über Taylor-Reihenentwicklung
-- Expliziter Euler (Euler-Vorwärts) vs. impliziter Euler (Euler-Rückwärts)
+- Dynamische Systeme als Zustandsentwicklung ($\dot{\mathbf{x}} = \mathbf{f}(t, \mathbf{x}, \mathbf{u})$)
+- Schrittweise Zerlegung einer DGL 2. Ordnung in 2 gekoppelte DGLs 1. Ordnung
+- Numerische Integration mit dem expliziten Runge-Kutta-Verfahren 1. Ordnung (RK1) (Euler-Vorwärts)
+- Impliziter Euler (Euler-Rückwärts) als A-stabile Alternative
 
 ---
 
-### Zustandsraumdarstellung: Nichtlinear & LTI-Systeme
+### Ergebnis zuerst: Dynamik als Zustandsentwicklung
 
 <div class="columns top">
-<div class="three">
+<div class="two">
 
-Kontinuierliche Systeme entwickeln ihre Zustände über die Zeit $t$ gemäß einer ODE 1. Ordnung:
+Bei bewegten Systemen genügt der aktuelle Ort $y(t)$ nicht — Energie steckt im **Zustandsvektor** $\mathbf{x}(t)$:
 
-- **Allgemeine nichtlineare Zustands- und Ausgangsgleichung:**
-  $$\dot{\mathbf{x}}(t) = \mathbf{f}\big(t, \mathbf{x}(t), \mathbf{u}(t)\big), \qquad \mathbf{y}(t) = \mathbf{g}\big(t, \mathbf{x}(t), \mathbf{u}(t)\big)$$
-  - $\mathbf{x}(t) \in \mathbb{R}^n$: Zustand ($n$ Speicher), $\mathbf{u}(t) \in \mathbb{R}^m$: Eingang, $\mathbf{y}(t) \in \mathbb{R}^p$: Ausgang
-- **Lineare zeitinvariante Systeme (LTI) in Matrizenform:**
-  $$\dot{\mathbf{x}}(t) = \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t), \qquad \mathbf{y}(t) = \mathbf{C}\mathbf{x}(t) + \mathbf{D}\mathbf{u}(t)$$
-  mit Systemmatrix $\mathbf{A}$, Eingangs-, Ausgangs- und Durchgriffsmatrix $\mathbf{B}, \mathbf{C}, \mathbf{D}$.
+- **Eingang $\mathbf{u}(t)$:** Äußere Anregung (Kraft, Spannung).
+- **Dynamik $\mathbf{f}$:** Änderungsrate $\dot{\mathbf{x}}(t) = \mathbf{f}(t, \mathbf{x}, \mathbf{u})$ wird per Zeitintegral ($\int \dots dt$, $1/s$) gespeichert.
+- **Ausgang $\mathbf{y}(t)$:** Messgröße $\mathbf{y}(t) = \mathbf{g}(t, \mathbf{x}, \mathbf{u})$ samt Rückkopplung.
+- **Mechanik-Beispiel:** Ort $y$ und Tempo $v$ bilden $\mathbf{x} = (y, v)^\top$.
 
 </div>
-<div>
+<div class="two">
 
 ![](./Diagramme/Zustandsraum.svg)
 
 </div>
 </div>
 
-> *Standardformat für Regelungstechnik, Simulink & Functional Mock-up Interface (FMI).*
+> **Standardformat:** Jede kontinuierliche Simulation – ob C#, Simulink oder Functional Mock-up Interface (FMI) – folgt diesem Rückkopplungskreis.
 
 ---
 
-### DGLs höherer Ordnung im Zustandsraum (Matrixform)
+### Schritt für Schritt: DGL 2. Ordnung in 2 DGLs 1. Ordnung
+
+Feder-Masse-Dämpfer ($m = 1\,\text{kg}, d, k = 100\,\text{N/m}$): $m \ddot{y} + d \dot{y} + k y = F(t)$.
 
 <div class="columns top">
 <div class="three">
 
-Jede DGL $n$-ter Ordnung zerfällt mit Hilfszuständen in $n$ DGLs 1. Ordnung.
-
-**Feder-Masse-System:** $m \ddot{y}(t) + d \dot{y}(t) + k y(t) = F(t)$
-
-1. **Zustände:** $x_1(t) = y(t)$, $x_2(t) = \dot{y}(t)$.
-2. **Ableitungen:** $\dot{x}_1 = x_2$, $\dot{x}_2 = \frac{1}{m}(F(t) - d x_2 - k x_1)$.
-3. **LTI-Matrixform ($\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}$):**
-   $$\begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -\frac{k}{m} & -\frac{d}{m} \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} + \begin{pmatrix} 0 \\ \frac{1}{m} \end{pmatrix} F(t)$$
-4. **Anfangszustand:** Startposition und -geschwindigkeit legen $\mathbf{x}(0)$ eindeutig fest.
+1. **Zwei Zustände:** Auslenkung $x_1(t) = y(t)$ (Federposition) und Geschwindigkeit $x_2(t) = \dot{y}(t) = v(t)$ (Bewegungstempo).
+2. **System 1. Ordnung:** $\dot{x}_1 = x_2$, $\quad \dot{x}_2 = \frac{1}{m}\big(F(t) - d x_2 - k x_1\big)$.
+3. **Matrixform für Lineare zeitinvariante Systeme (LTI):**
+   $$\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}F(t), \quad \mathbf{A} = \begin{pmatrix} 0 & 1 \\ -k/m & -d/m \end{pmatrix}, \quad \mathbf{B} = \begin{pmatrix} 0 \\ 1/m \end{pmatrix}$$
 
 </div>
 <div class="two">
 
-![](./Illustrationen/Bewegungsgleichung.jpg)
+![](./Diagramme/Feder_Masse_Zustandsraum.svg)
 
 </div>
 </div>
 
-> **Merksatz:** Jeder physikalische Energiespeicher ($y, \dot{y}, i$) liefert eine Zustandsvariable in $\mathbf{x}$.
+> **Merksatz:** Jede höhere Ableitung wird zu einem eigenen Hilfszustand im Zustandsvektor — verallgemeinerte $\mathbf{A},\mathbf{B},\mathbf{C},\mathbf{D}$-Matrizen im Überblick in [Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md).
 
 ---
 
 ### Numerische Lösung: Expliziter Euler (Euler-Vorwärts)
 
 <div class="columns top">
-<div>
+<div class="two">
 
-Für diskrete Zeitpunkte $t_k, t_{k+1} = t_k + h$ liefert der Taylor-Abbruch ($\mathcal{O}(h^2)$ lokal):
+Wir diskretisieren die Zeit ($t_k, t_{k+1} = t_k + h$) und halten die Startsteigung $f(t_k, x_k)$ über $h$ konstant:
 
 - **Rekursion:** $x_{k+1} = x_k + h \cdot f(t_k, x_k)$
-- Schreibt ausgehend von $x(t_k)$ bei $t_k$ die Startsteigung $f(t_k, x_k)$ direkt bis $t_{k+1}$ fort.
-- Fehler zur exakten Lösung $x(t)$ am Ziel $x(t_{k+1})$ wächst global mit $\mathcal{O}(h)$ (1. Ordnung).
+- **Probe:** $\dot{x} = -2x + 4$, $x(t_k) = 1$, $h = 0{,}5\,\mathrm{s} \implies x_{k+1} = 1 + 0{,}5 \cdot 2 = 2{,}0$ (exakt $x(t_{k+1}) = 1{,}632$).
+- **Fehlerordnung:** Lokal $\mathcal{O}(h^2)$, global $\mathcal{O}(h)$ — $h/2$ halbiert den Fehler.
 - **Vorteil:** Direkt berechenbar ohne Gleichungslöser.
 
 </div>
-<div>
+<div class="two">
 
 ![](./Diagramme/Euler_Explizit.svg)
 
@@ -173,28 +168,29 @@ Für diskrete Zeitpunkte $t_k, t_{k+1} = t_k + h$ liefert der Taylor-Abbruch ($\
 
 ---
 
-### Impliziter Euler (Euler-Rückwärts) & Gleichungslösen
+### Impliziter Euler (Euler-Rückwärts): Zukunfts-Steigung
+
+Bei großen Schrittweiten $h$ nutzt der implizite Euler die Steigung am **Zielpunkt** $t_{k+1}$:
 
 <div class="columns top">
-<div>
+<div class="two">
 
 ![](./Diagramme/Euler_Implizit.svg)
 
 </div>
-<div>
-
-Nutzt statt der Startsteigung die unbekannte Tangente am Intervallende $t_{k+1}$:
+<div class="three">
 
 $$x_{k+1} = x(t_k) + h \cdot f(t_{k+1}, x_{k+1})$$
 
-- Ausgehend von $x(t_k)$ bei $t_k$ zielt die Sekante auf $(t_{k+1}, x_{k+1})$ neben dem exakten Wert $x(t_{k+1})$ von $x(t)$.
-- Da $x_{k+1}$ auf **beiden Seiten** steht, ist pro Schritt ein (nichtlineares) Gleichungssystem zu lösen.
-- **Vorteil:** Unbedingte **A-Stabilität** für steife Systeme.
+- **Wirkung:** Die Sekante ab $x(t_k)$ richtet sich parallel zur Tangente bei $t_{k+1}$ auf $x_{k+1}$ neben $x(t_{k+1})$ aus.
+- **Preis:** $x_{k+1}$ steht **beidseitig** $\implies$ Gleichungssystem je Schritt ([Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md), [Anhang B](./Folien_Anhang_B_SFunction_Framework_und_Schleifen.md)).
+- **Gewinn:** Unbedingte **A-Stabilität** — kippt auch bei großem $h$ nicht.
+- **Anwendung:** Standard bei steifen Systemen.
 
 </div>
 </div>
 
-> **Trade-off:** Explizit ist pro Schritt billig, kippt aber bei großem $h$; implizit iteriert, bleibt aber stabil.
+> **Trade-off:** Explizite Verfahren sind pro Schritt billig, kippen aber bei großem $h$; implizite Verfahren lösen Gleichungssysteme, bleiben dafür dauerhaft stabil.
 
 ---
 
@@ -204,24 +200,24 @@ $$x_{k+1} = x(t_k) + h \cdot f(t_{k+1}, x_{k+1})$$
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
-- Vertikaler Wurf: Zustandsraummodell, analytische Referenz & Tafelbilder
-- Expliziter Euler vs. semi-impliziter Euler (Euler-Cromer) & Symplektizität ($\det(\mathbf{J}) \equiv 1$)
-- Ungedämpftes Federpendel: Analytische Energiebilanz ($1 + \omega_0^2 h^2$) & Instabilität
+- Fallstudie 1: Vertikaler Wurf als Zustandsraummodell mit konkreter Schrittrechnung
+- Kleiner Code-Tausch mit großer Wirkung: Expliziter Euler vs. Euler-Cromer (semi-implizit)
+- Fallstudie 2: Kontrast im Phasenraum am ungedämpften Federpendel
 
 ---
 
-### Vertikaler Wurf: Zustandsraum & analytische Referenz
+### Fallstudie 1: Vertikaler Wurf — Analytisch vs. Numerisch
 
 <div class="columns top">
 <div class="two">
 
-Aus $\ddot{y}(t) = -g$ folgt mit $x_1 = y(t)$ und $x_2 = \dot{y}(t) = v(t)$:
+Aus $\ddot{y} = -g$ mit $x_1 = y$, $x_2 = \dot{y} = v$ folgt:
 
-$$\dot{\mathbf{x}} = \begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix} = \begin{pmatrix} x_2 \\ -g \end{pmatrix}, \quad y(t) = y_0 + v_0 t - \frac{1}{2}g t^2$$
+$$\dot{\mathbf{x}} = \begin{pmatrix} x_2 \\ -g \end{pmatrix}, \quad y(t) = y_0 + v_0 t - \frac{1}{2}g t^2$$
 
-- Bei $h = 0{,}1\,\mathrm{s}$ ($y_0 = 100\,\mathrm{m}, v_0 = 0$) treffen beide $v_1 = -0{,}981\,\mathrm{m/s}$.
-- Expliziter Euler ($100{,}0\,\mathrm{m}$) und Euler-Cromer ($99{,}9019\,\mathrm{m}$) klammern $y(0{,}1) = 99{,}95095\,\mathrm{m}$ ein.
-- Details & 5 Tafelbilder: [Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md).
+- **Start ($y_0 = 100\,\mathrm{m}, v_0 = 0, h = 0{,}1\,\mathrm{s}$):** Beide Verfahren treffen $v_1 = -0{,}981\,\mathrm{m/s}$.
+- **Ort:** Explizit $100{,}0\,\mathrm{m}$ vs. Euler-Cromer $99{,}9019\,\mathrm{m}$ um exakt $y(0{,}1) = 99{,}95095\,\mathrm{m}$.
+- Tafelbilder: [Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md).
 
 </div>
 <div class="three">
@@ -231,11 +227,11 @@ $$\dot{\mathbf{x}} = \begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix} = \beg
 </div>
 </div>
 
-> **Unterschied:** Beim freien Fall entkoppeln $y$ und $v$; bei gekoppelten Systemen entscheidet die Update-Reihenfolge!
+> **Warum noch harmlos?** Beim freien Fall hängt $\dot{v} = -g$ nicht von $y$ ab — bei gekoppelten Federn kippt das Bild sofort!
 
 ---
 
-### Expliziter Euler vs. Euler-Cromer (Semi-Implizit) in C#
+### Reihenfolge-Effekt in C#: Expliziter Euler vs. Euler-Cromer
 
 <div class="columns top">
 <div class="two">
@@ -246,9 +242,9 @@ $$\dot{\mathbf{x}} = \begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix} = \beg
 var y_kp1 = y_k + h * v_k;
 var v_kp1 = v_k - h * g;
 ```
-- Nutzt alte Geschwindigkeit `v_k` für `y_kp1`.
-- Jacobi-Determinante $\det(\mathbf{J}) > 1$ (für Schwingungen): künstliche Energiezufuhr.
-- **Folge in Langzeitsimulationen:** Oszillatoren driften künstlich und instabil auf.
+- Nutzt noch die **alte** Geschwindigkeit `v_k` für `y_kp1`.
+- Bei gekoppelten Schwingern schießt der Tangentenvektor nach außen aus der Energiebahn heraus.
+- **Folge:** Künstliche Energiezufuhr — Schwingungen schaukeln unaufhaltsam auf.
 
 </div>
 <div class="two">
@@ -259,39 +255,24 @@ var v_kp1 = v_k - h * g;
 var v_kp1 = v_k - h * g;
 var y_kp1 = y_k + h * v_kp1;
 ```
-- Nutzt aktualisiertes `v_kp1` mit `h`, `g` für `y_kp1`.
-- Jacobi-Determinante $\det(\mathbf{J}) \equiv 1$: Phasenraum-erhaltend (symplektisch!).
-- **Folge in Langzeitsimulationen:** Ideal für mechanische Systeme & Game-Physik.
+- Nutzt bereits das **neue** `v_kp1` (mit `h`, `g`) für den Ortsschritt `y_kp1`.
+- Eine einzige getauschte Zeile macht das Verfahren **symplektisch** (flächenerhaltend).
+- **Folge:** Mechanische Bahnen bleiben dauerhaft stabil — Standard in der Game-Physik!
 
 </div>
 </div>
 
-> **Satz von Liouville:** Während expliziter Euler den Phasenraum aufbläht ($\det > 1$) und echter impliziter Euler künstlich dämpft ($\det < 1$), erhält Euler-Cromer die Phasenraumfläche exakt (Details in [Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md)).
+> **Mentales Modell:** Beim freien Fall bleibt der Unterschied klein; bei Federschwingungen entscheidet diese Update-Reihenfolge über Stabil vs. Explosion ([Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md)).
 
 ---
 
-### Ungedämpftes Federpendel: Analytische Energie-Drift
+### Fallstudie 2: Kontrast am ungedämpften Federpendel
 
-<div class="columns top">
-<div class="two">
+Beim ungedämpften Federpendel ($\ddot{y} + \omega_0^2 y = 0$, $\omega_0 = \sqrt{k/m}$) treibt die Rückstellkraft $-\omega_0^2 y$ direkt den Phasenraum $(y, v/\omega_0)$:
 
-Ungedämpftes Federpendel ($\omega_0 = \sqrt{k/m}$):
+![](./Diagramme/Euler_Phasenraum_Kontrast.svg)
 
-$$\ddot{y} + \omega_0^2 y = 0$$
-
-- **Explizit:** $y_{k+1}=y_k+h v_k$, $v_{k+1}=v_k-h\omega_0^2 y_k$
-- **Energie ($\forall h > 0$):** $E_{k+1} = E_k(1 + \omega_0^2 h^2) \implies E_N = E_0(1+\omega_0^2 h^2)^N \to \infty$
-- **Implizit:** $(1+\omega_0^2 h^2)y_{k+1}=y_k+h v_k$ dämpft künstlich ab.
-
-</div>
-<div class="three">
-
-![](./Illustrationen/Pendelsimulation.png)
-
-</div>
-</div>
-
-> **Fazit:** Kleinere Schrittweiten $h$ verlangsamen beim expliziten Euler das Aufschaukeln, verhindern es aber nie ([Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md))!
+> **Wichtig:** Kleinere Schrittweiten $h$ verlangsamen das Aufschaukeln beim expliziten Euler ($E_k$), verhindern es für $h > 0$ aber **nie** ([Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md))!
 
 ---
 
@@ -301,14 +282,14 @@ $$\ddot{y} + \omega_0^2 y = 0$$
 
 Federpendel mit $m = 1{,}0\,\mathrm{kg}$, $k = 100\,\mathrm{N/m}$ ($\omega_0 = \sqrt{k/m} = 10\,\mathrm{rad/s}$), Start $(y_0 = 1{,}0\,\mathrm{m}, v_0 = 0\,\mathrm{m/s})$, $h = 0{,}05\,\mathrm{s}$:
 
-| Verfahren | Zustandsupdate Schritt $0 \to 1$ | Energieverhältnis $E_1 / E_0$ | Langzeitverhalten ($N \to \infty$) |
+| Verfahren | Zustandsupdate Schritt $0 \to 1$ | Energieverhältnis $E_1 / E_0$ | Phasenraum-Bahn ($N \to \infty$) |
 | :--- | :---: | :---: | :---: |
 | **Expliziter Euler** | $y_1 = \;?,\quad v_1 = \;?$ | $?$ | $?$ |
 | **Euler-Cromer (semi-implizit)** | $v_1 = \;?,\quad y_1 = \;?$ | — | $?$ |
 
 1. Berechnen Sie für den **expliziten Euler** $(y_1, v_1)$ und den Energiezuwachs $E_1 / E_0 = 1 + \omega_0^2 h^2$.
-2. Warum divergiert der explizite Euler selbst bei $h = 0{,}001\,\mathrm{s}$?
-3. Berechnen Sie $(v_1, y_1)$ für **Euler-Cromer** und begründen Sie die Stabilität via $\det(\mathbf{J})$.
+2. Warum divergiert der explizite Euler selbst bei einer sehr kleinen Schrittweite $h = 0{,}001\,\mathrm{s}$?
+3. Berechnen Sie $(v_1, y_1)$ für **Euler-Cromer** und beschreiben Sie seine Bahn im Phasenraum.
 
 > **Aufgabe:** Rechnen und diskutieren Sie die drei Punkte **3 Minuten** lang zu zweit (ohne Laptop)!
 
@@ -316,18 +297,18 @@ Federpendel mit $m = 1{,}0\,\mathrm{kg}$, $k = 100\,\mathrm{N/m}$ ($\omega_0 = \
 
 <!-- _class: solution -->
 
-### Auflösung: Energiezuwachs, Instabilität & Euler-Cromer
+### Auflösung: Energiezuwachs & Euler-Cromer
 
 1. **Expliziter Euler ($h = 0{,}05\,\mathrm{s}, \omega_0 = 10\,\mathrm{rad/s}$):**
    - $y_1 = 1{,}0 + 0{,}05 \cdot 0 = 1{,}0\,\mathrm{m}$, $\quad v_1 = 0 - 0{,}05 \cdot 100 \cdot 1{,}0 = -5{,}0\,\mathrm{m/s}$.
    - Energieverhältnis: $E_1 / E_0 = 1 + (10 \cdot 0{,}05)^2 = 1 + 0{,}25 = \mathbf{1{,}25}$ (**+25 % unphysikalische Energie** in einem einzigen Zeitschritt!).
 2. **Warum selbst $h = 0{,}001\,\mathrm{s}$ versagt:**
-   - Da $(1 + \omega_0^2 h^2) > 1$ für **jedes** $h > 0$ gilt, wächst $E_N = E_0 (1 + \omega_0^2 h^2)^N$ exponentiell über alle Grenzen – feinere $h$ verschieben die Divergenz nur zeitlich nach hinten.
+   - Da $(1 + \omega_0^2 h^2) > 1$ für **jedes** $h > 0$ gilt, wächst $E_N = E_0 (1 + \omega_0^2 h^2)^N$ exponentiell — feinere $h$ verschieben die Spirale nur nach hinten.
 3. **Semi-impliziter Euler (Euler-Cromer):**
    - Erst $v_1 = 0 - 0{,}05 \cdot 100 \cdot 1{,}0 = -5{,}0\,\mathrm{m/s}$, dann $y_1 = 1{,}0 + 0{,}05 \cdot (-5{,}0) = \mathbf{0{,}75\,\mathrm{m}}$.
-   - Wegen $\det(\mathbf{J}) = 1 - 0 + \omega_0^2 h^2 - \omega_0^2 h^2 \equiv 1$ bleibt das Phasenraumvolumen exakt erhalten; die Lösung kreist dauerhaft stabil ohne Energie-Drift.
+   - Die diskrete Bahn schließt sich auf einer flächenerhaltenden Ellipse (Details zu $\det(\mathbf{J}) \equiv 1$ in [Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md)).
 
-> **Übergang:** Für komplexe mechatronische Systeme brauchen wir eine modulare Block-Architektur und höhere Integrationsordnungen (`RK4`).
+> **Übergang:** Für reale mechatronische Systeme brauchen wir eine modulare Block-Architektur und höhere Integrationsordnungen (`RK4`).
 
 ---
 
@@ -337,34 +318,33 @@ Federpendel mit $m = 1{,}0\,\mathrm{kg}$, $k = 100\,\mathrm{N/m}$ ($\omega_0 = \
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
-- Blockbasierte Modellarchitektur (`Model`, `Block`, `Connection`) nach Simulink S-Functions
-- Schnittstellen-Lebenszyklus (`InitializeStates`, `CalculateOutputs`, `CalculateDerivatives`) & `DirectFeedThrough`
-- Topologische Sortierung im `EulerExplicitSolver` vs. algebraische Schleifen ($D \neq 0$)
-- Zykluserkennung via Tiefensuche (DFS) & Auflösung per Banach-Fixpunktiteration
+- Das S-Function-Prinzip nach Simulink: Modell strikt vom Solver trennen
+- Die `Block`-Schnittstelle in C# (`InitializeStates`, `CalculateOutputs`, `CalculateDerivatives`)
+- Topologische Auswertungsreihenfolge vs. algebraische Schleifen ($D \neq 0$)
 
 ---
 
-### Die Kernklassen der S-Function-Architektur
+### Das S-Function-Prinzip: Modell strikt vom Solver trennen
+
+`SFunctionContinuous` trennt Struktur, Blocklogik und Integration nach **Matrix Laboratory (MATLAB)** / Simulink:
 
 <div class="columns top">
 <div class="three">
 
-Nach dem Vorbild von **Matrix Laboratory (MATLAB)** und Simulink trennt `SFunctionContinuous` Struktur, Logik und Solver:
-
-- **`Block`:** Basisklasse mit `StateDeclaration`, `InputDeclaration` und `OutputDeclaration`.
-- **`Connection`:** Gerichtete Verbindung vom Ausgangs- zum Eingangsport zweier Blöcke.
-- **`Model`:** Verwaltet `Blocks` und `Connections` (`AddBlock`, `AddConnection`).
-- **`DirectFeedThrough`:** Markiert algebraische Blöcke (z. B. `GainBlock`), deren Ausgang sofort vom Eingang abhängt (`ConstantBlock`–`IntegrateBlock` in [Anhang B](./Folien_Anhang_B_SFunction_Framework_und_Schleifen.md)).
+- **`Model` (`Blocks`, `Connections`):** `ConstantBlock`, `GainBlock`, `AddBlock`, `IntegrateBlock`, `RecordBlock` (`DirectFeedThrough`; [Anhang B](./Folien_Anhang_B_SFunction_Framework_und_Schleifen.md)).
+- **`Block`/`ISFunction`:** `InitializeStates`, `CalculateOutputs` & `CalculateDerivatives` (ohne `x`-Mutation!).
+- **Solver:** `EulerExplicitSolver`, `HeunSolver`, `RungeKutta4Solver` lösen `x_{k+1}`.
+- **Vorteil:** Modell bleibt bei Solver-Wechsel unverändert.
 
 </div>
-<div>
+<div class="two">
 
 ![](./Diagramme/SFunction_Model.svg)
 
 </div>
 </div>
 
-> **Architekturprinzip:** Dieselbe `Model`-Topologie läuft mit Euler, Heun oder RK4, ohne Blöcke zu ändern.
+> **Goldene Regel:** `CalculateOutputs` und `CalculateDerivatives` sind reine Lese-/Rechenfunktionen — nur der Solver schreibt Zustände fort!
 
 ---
 
@@ -381,16 +361,13 @@ public abstract class Block
     public List<InputDeclaration> Inputs { get; } = new();
     public List<OutputDeclaration> Outputs { get; } = new();
 
-    // 1. Anfangszustände setzen (t = 0)
     public virtual void InitializeStates(
         double[] continuousStates) { }
 
-    // 2. Ausgangssignale aus Zustand & Eingang
     public virtual void CalculateOutputs(
         double time, double[] continuousStates,
         double[] inputs, double[] outputs) { }
 
-    // 3. Zustandsableitungen x' berechnen
     public virtual void CalculateDerivatives(
         double time, double[] continuousStates,
         double[] inputs, double[] derivatives) { }
@@ -400,44 +377,44 @@ public abstract class Block
 </div>
 <div class="two">
 
-- **`Name` & Ports:** Meldet `ContinuousStates`, `Inputs` (inkl. `DirectFeedThrough`) und `Outputs` an.
-- **`InitializeStates`:** Initialisiert `continuousStates` bei $t = 0$.
-- **`CalculateOutputs`:** Berechnet zur Zeit `time` aus `continuousStates` und `inputs` die `outputs`.
-- **`CalculateDerivatives`:** Liefert `derivatives` ($\dot{\mathbf{x}}$) für den Integrationsschritt.
-- *(Laborvorlage `SFunctionSimulation`: Bündelt diesen Vertrag in `ISFunction`.)*
+- **Deklaration:** `Name`, `ContinuousStates`, `Inputs` (`DirectFeedThrough`), `Outputs`.
+- **`InitializeStates`:** Belegt `continuousStates` bei $t = 0$.
+- **`CalculateOutputs`:** Setzt zur Zeit `time` nur `outputs` (ohne `continuousStates`-Mutation!).
+- **`CalculateDerivatives`:** Setzt `derivatives` ($\dot{\mathbf{x}}$) für den Solver.
+- **Übung (`ISFunction`):** `SFunctionSimulation` nutzt `ComputeOutputs` & `ComputeDerivatives`.
 
 </div>
 </div>
 
-> **Trennungsregel:** Blöcke kennen einander nicht — jeder Austausch läuft über `inputs` und `outputs`.
+> **Trennungsregel:** Blöcke kennen einander nicht — jeder Austausch läuft sauber über `inputs` und `outputs`.
 
 ---
 
-### Simulationsschleife & Topologie (`EulerExplicitSolver`)
+### Simulationsschleife & topologische Auswertung
 
 <div class="columns top">
-<div class="three">
+<div class="two">
 
-Der `EulerExplicitSolver` wertet das Blocknetzwerk pro Schritt kausal aus:
+`EulerExplicitSolver` arbeitet Blöcke streng kausal ab:
 
-1. **Start:** `InitializeStates()` pro Block, dann erstes `CalculateOutputs(time)` und `CalculateDerivatives(time)`.
-2. **Topologische Sortierung (`CalculateOutputs`):** Blöcke in Liste `open`; sobald `AreAllInputsReady(f)` gilt, Ausgänge via `ForwardOutputs` weiterleiten und Block abhaken.
-3. **Zeitschleife (`while (time <= timeMax)`):** Zustände integrieren ($\mathbf{x}_{k+1} = \mathbf{x}_k + h\dot{\mathbf{x}}_k$), bei `time + timeStep` neu auswerten und `time += timeStep`.
-4. **Schleifen-Alarm:** Bleibt `open` konstant, blockiert eine **algebraische Schleife**!
+1. **Start (`t = 0`):** `InitializeStates()` lädt `x_0`.
+2. **Sortierung (`CalculateOutputs`):** Liste `open` via `AreAllInputsReady` und `Forward` abarbeiten.
+3. **Schleife (`while (time <= timeMax)`):** `CalculateDerivatives(time)` liefert $\dot{\mathbf{x}}$, $\mathbf{x}_{k+1} = \mathbf{x}_k + h\dot{\mathbf{x}}_k$, `time += dt`.
+4. **Alarm:** Stockt `open`, blockiert eine **algebraische Schleife** (`tMax`)!
 
 </div>
-<div>
+<div class="two">
 
 ![](./Diagramme/Simulationsschleife_Explizit.svg)
 
 </div>
 </div>
 
-> **Merke:** Ein `IntegrateBlock` unterbricht Abhängigkeiten (`DirectFeedThrough = false`), da er nur von $\mathbf{x}$ abhängt.
+> **Merke:** Jeder Block muss zuerst seine Eingänge kennen, bevor sein Ausgang berechnet werden kann — außer er speichert einen Zustand!
 
 ---
 
-### Algebraische Schleifen: Ursache ($D \neq 0$) & Praxis
+### Algebraische Schleifen ($D \neq 0$) vs. Integrator ($1/s$)
 
 <div class="columns top">
 <div>
@@ -447,39 +424,14 @@ Der `EulerExplicitSolver` wertet das Blocknetzwerk pro Schritt kausal aus:
 </div>
 <div class="three">
 
-- **1. Kausale Rückkopplung (Integrator $1/s$):** Ein Speicherbaustein wie $1/s$ mit Verstärkung $k$ trennt Ein- und Ausgang zeitlich ($\mathrm{d}x/\mathrm{d}t = f(x, u)$) — explizit lösbar (`BasicLoopExample`: $\dot{x}=x \implies x(t)=e^t$).
-- **2. Algebraische Schleife ($D \neq 0$):** Koppeln rein algebraische Blöcke (z. B. $k_1$ und $k_2$ mit `DirectFeedThrough = true`) zyklisch aufeinander, entsteht eine implizite Gleichung $y = g(y, u)$ (z. B. $y = 1 - y \implies y = 0{,}5$).
-- **MSAGL-Diagnose:** Zyklische Schleifenkanten werden im Blockgraphen rot hervorgehoben, bevor der Solver startet.
-- **Praxisbeispiele:** Nichtlineare Diodennetzwerke und hydrodynamische Zusatzmasse (*Added Mass*) in [Anhang B](./Folien_Anhang_B_SFunction_Framework_und_Schleifen.md).
+- **1. Zulässig (Mit Integrator $1/s$):** Ein `IntegrateBlock` hängt am Ausgang nur vom gespeicherten Zustand $x$ ab (`DirectFeedThrough = false`), nicht vom aktuellen Eingang (`k` mit $\mathrm{d}x/\mathrm{d}t = f(x, u)$) — explizit lösbar!
+- **2. Algebraische Schleife ($D \neq 0$):** Koppeln rein direkte Blöcke ($k_1, k_2$, `DirectFeedThrough = true`) ohne Speicher im Kreis, entsteht im selben Zeitschritt eine implizite Gleichung $y = g(y, u)$ (z. B. $y = 1 - y \implies y = 0{,}5$).
+- **Diagnose & Lösung ([Anhang B](./Folien_Anhang_B_SFunction_Framework_und_Schleifen.md)):** **Microsoft Automatic Graph Layout (MSAGL)** färbt Schleifenkanten rot; eine 3-Farben-**Tiefensuche (DFS)** erkennt Zyklen in $\mathcal{O}(V+E)$, und ein Loop-Solver löst sie iterativ (inkl. Dioden- & *Added-Mass*-Beispielen).
 
 </div>
 </div>
 
 > **Faustregel:** Jede geschlossene Signal-Schleife **ohne** mindestens einen Integrator ($1/s$) im Kreis bildet eine algebraische Schleife!
-
----
-
-### Erkennung (DFS) & Auflösung per Fixpunktiteration
-
-<div class="columns top">
-<div class="three">
-
-- **Zykluserkennung via DFS:** 3-Farben-Markierung (`Weiß` = unbesucht, `Grau` = aktiv, `Schwarz` = fertig) in $\mathcal{O}(V + E)$:
-  - Läuft $v_1 \to v_2 \to v_3 \to v_1$ (Abzweig $v_4$) auf einen **grauen** Knoten zurück, liegt ein Zyklus vor.
-- **Banach-Fixpunkt (`EulerExplicitLoopSolver`):**
-  - Schätzt `InputGuessMaster` (`guess`) und dämpft mit $\alpha = 0{,}1$: `guess += alpha * (newValue - guess)`.
-  - Konvergiert unter Kontraktion $L \cdot h < 1$ ([Anhang B](./Folien_Anhang_B_SFunction_Framework_und_Schleifen.md)).
-  - Bricht bei Erreichen der Toleranzschwelle oder nach maximaler Iterationszahl ab.
-
-</div>
-<div>
-
-![](./Diagramme/Mini_DFS_Zyklussuche.svg)
-
-</div>
-</div>
-
-> **Abgrenzung:** Banach-Iteration braucht keine Jacobi-Matrix; steife Kennlinien erfordern Newton-Raphson.
 
 ---
 
@@ -489,62 +441,79 @@ Der `EulerExplicitSolver` wertet das Blocknetzwerk pro Schritt kausal aus:
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
-- Prädiktor-Korrektor-Verfahren von Heun (RK2, Fehlerordnung $\mathcal{O}(h^2)$)
-- Butcher-Tableaus & klassisches Runge-Kutta-Verfahren 4. Ordnung (RK4, $\mathcal{O}(h^4)$)
-- Dahlquist-Stabilitätsanalyse auf Real- und Imaginärachse (ungedämpfte Oszillatoren)
-- Konvergenzordnung im Log-Log-Plot & C#-Implementierung `RungeKutta4Solver`
+- Schritt 1: Prädiktor-Korrektor-Idee von Heun (RK2, Fehlerordnung $\mathcal{O}(h^2)$)
+- Schritt 2: Klassisches Runge-Kutta 4. Ordnung (RK4) mit vier Steigungen ($\mathcal{O}(h^4)$)
+- Experimentelle Konvergenzordnung & Dahlquist-Stabilitätsgebiete
+- Seiteneffektfreie C#-Umsetzung (`RungeKutta4Solver`)
 
 ---
 
-### Vom Euler-Verfahren zu Heun (RK2) und RK4
+### Schritt 1: Heun (RK2) — Zwei Steigungen mitteln
 
 <div class="columns top">
 <div class="two">
 
-**Heun (RK2) – Prädiktor-Korrektor ($\mathcal{O}(h^2)$)**
+Euler nutzt nur $\mathbf{k}_1$ und driftet bei Kurven ab — **Heun (RK2)** misst zweimal:
 
-Statt nur am Start $t_k$ abzutasten, mittelt Heun Start- und Zielsteigung (Trapezregel):
+1. **Prädiktor:** $\tilde{\mathbf{x}}_1 = \mathbf{x}_k + h\mathbf{k}_1$ ($\mathbf{k}_1 = \mathbf{f}(t_k, \mathbf{x}_k)$)
+2. **Endsteigung:** $\mathbf{k}_2 = \mathbf{f}(t_{k+1}, \tilde{\mathbf{x}}_1)$
+3. **Korrektor:** $\mathbf{x}_{k+1} = \mathbf{x}_k + \frac{h}{2}(\mathbf{k}_1 + \mathbf{k}_2)$
 
-$$\mathbf{k}_1 = \mathbf{f}(t_k, \mathbf{x}_k), \quad \mathbf{k}_2 = \mathbf{f}(t_k + h, \mathbf{x}_k + h\mathbf{k}_1)$$
-$$\mathbf{x}_{k+1} = \mathbf{x}_k + \frac{h}{2}(\mathbf{k}_1 + \mathbf{k}_2)$$
-
-**Butcher-Tableau (Heun):**
-$$\begin{array}{c|cc} 0 & 0 & 0 \\ 1 & 1 & 0 \\ \hline & 1/2 & 1/2 \end{array}$$
+- **Probe ($\dot{x}=-2x+4, x_k=1, h=0{,}5$):** $k_1=2 \to \tilde{x}_1=2{,}0 \to k_2=0 \implies x_{k+1}=\mathbf{1{,}5}$ (exakt $1{,}632$).
+- **Vorteil:** Zwei rein explizite Steigungen ohne Gleichungslöser.
 
 </div>
 <div class="two">
 
-**Klassisches RK4 – 4 Stufen ($\mathcal{O}(h^4)$)**
-
-Simpson-Quadratur über vier Steigungen innerhalb von $[t_k, t_k + h]$:
-
-$$\mathbf{k}_1 = \mathbf{f}(t_k, \mathbf{x}_k), \quad \mathbf{k}_{2,3} = \mathbf{f}\!\left(t_k + \tfrac{h}{2}, \mathbf{x}_k + \tfrac{h}{2}\mathbf{k}_{1,2}\right)$$
-$$\mathbf{k}_4 = \mathbf{f}(t_k + h, \mathbf{x}_k + h\mathbf{k}_3)$$
-$$\mathbf{x}_{k+1} = \mathbf{x}_k + \frac{h}{6}\left(\mathbf{k}_1 + 2\mathbf{k}_2 + 2\mathbf{k}_3 + \mathbf{k}_4\right)$$
-
-- Halbierung $h \to h/2$ senkt RK4-Fehler um Faktor **$2^4 = 16$** (Butcher-Tableau & Simpson-Herleitung in [Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md)).
+![](./Diagramme/Heun_Verfahren_Geometrie.svg)
 
 </div>
 </div>
 
-> **Arbeitspferd der Simulation:** RK4 liefert bei moderatem Mehraufwand (4 Auswertungen/Schritt) um Größenordnungen höhere Genauigkeit als Euler (RK1) oder Heun (RK2).
+> **Fehlerordnung $\mathcal{O}(h^2)$:** Eine Halbierung der Schrittweite ($h \to h/2$) senkt den globalen Fehler beim Heun-Verfahren um Faktor **$4$**.
 
 ---
 
-### Dahlquist-Stabilitätsfunktion & Konvergenz im Vergleich
+### Schritt 2: Klassisches RK4 — Vier Steigungen & Simpson
+
+Für hohe Genauigkeit tastet das **Runge-Kutta-Verfahren 4. Ordnung (RK4)** den Zeitschritt an vier Stellen ab:
 
 <div class="columns top">
 <div class="two">
 
-$\dot{x} = \lambda x$ ($z = \lambda h$): $x_{k+1} = R(z) x_k$, $|R(z)| \le 1$:
+![](./Diagramme/RK4_Vier_Steigungen.svg)
 
-| Typ | $R(z)$ | Reell | Imag. $i\beta$ |
-| :--- | :--- | :---: | :---: |
-| **Euler** | $1 + z$ | $[-2; 0]$ | instabil |
-| **Heun** | $1 + z + \tfrac{z^2}{2}$ | $[-2; 0]$ | instabil |
-| **RK4** | $1+z+\dots+\tfrac{z^4}{24}$ | $[-2{,}79; 0]$ | $|\beta|\le 2\sqrt{2}$ |
+</div>
+<div class="three">
 
-- Ordnung $p \in \{1,2,4\}$; $h=0{,}01\,\mathrm{s}$: **RK4 > 7 Dek.** unter Euler!
+**RK4** nutzt vier Steigungen auf $[t_k, t_k + h]$:
+
+- $\mathbf{k}_1 = \mathbf{f}(t_k, \mathbf{x}_k)$, $\;\mathbf{k}_{2,3} = \mathbf{f}\!\left(t_k + \tfrac{h}{2}, \mathbf{x}_k + \tfrac{h}{2}\mathbf{k}_{1,2}\right)$, $\;\mathbf{k}_4 = \mathbf{f}(t_k + h, \mathbf{x}_k + h\mathbf{k}_3)$
+- **Simpson-Mittel ($1 : 2 : 2 : 1$):**
+  $$\mathbf{x}_{k+1} = \mathbf{x}_k + \frac{h}{6}\left(\mathbf{k}_1 + 2\mathbf{k}_2 + 2\mathbf{k}_3 + \mathbf{k}_4\right)$$
+- **Ordnung $\mathcal{O}(h^4)$:** $h \to h/2$ senkt Fehler um Faktor **$16$** ([Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md)).
+
+</div>
+</div>
+
+> **Arbeitspferd der Simulation:** Vier Steigungsauswertungen je Schritt liefern um Größenordnungen höhere Genauigkeit als Euler oder Heun und gelten als industrieller Standard.
+
+---
+
+### Konvergenzordnung im Experiment: Faktor 2 vs. 4 vs. 16
+
+<div class="columns top">
+<div class="two">
+
+Schwinger (`OdeKonvergenzPlotGenerator`):
+
+| Verfahren | Stufen | Ordnung | $h \to h/2$ |
+| :--- | :---: | :---: | :---: |
+| **Euler (RK1)** | $1$ | $\mathcal{O}(h^1)$ | **$\div\,2$** |
+| **Heun (RK2)** | $2$ | $\mathcal{O}(h^2)$ | **$\div\,4$** |
+| **RK4** | $4$ | $\mathcal{O}(h^4)$ | **$\div\,16$** |
+
+- $h = 0{,}01\,\mathrm{s}$: **RK4 > 7 Dekaden** besser!
 
 </div>
 <div class="three">
@@ -554,49 +523,31 @@ $\dot{x} = \lambda x$ ($z = \lambda h$): $x_{k+1} = R(z) x_k$, $|R(z)| \le 1$:
 </div>
 </div>
 
-> **Durchbruch:** Erst **RK4** deckt die Imaginärachse ($|h\omega_0| \le 2\sqrt{2}$) für Oszillatoren ab!
+> **Doppelt-logarithmischer Check:** Die Steigung im Log-Log-Fehlerplot zeigt unmittelbar die Ordnung $p \in \{1, 2, 4\}$.
 
 ---
 
-### C#-Umsetzung: `RungeKutta4Solver` (Block-Graph & `ISFunction`)
+### Blick unter die Haube: Dahlquist-Stabilitätsgebiete
 
 <div class="columns top">
 <div class="two">
 
-```csharp
-// Aus Beispiele/SFunctionContinuous/.../RungeKutta4Solver.cs
-BackupStates(); // x_k in _statesBackup sichern
-CalculateOutputs(time); CalculateDerivatives(time); CopyDerivativesTo(_k1);
+Für $\dot{x} = \lambda x$ ($z = \lambda h$) gilt $x_{k+1} = R(z)x_k$, stabil für $|R(z)| \le 1$:
 
-ApplyIntermediateStates(0.5 * timeStep, _k1);
-CalculateOutputs(time + 0.5 * timeStep);
-CalculateDerivatives(time + 0.5 * timeStep); CopyDerivativesTo(_k2);
-
-ApplyIntermediateStates(0.5 * timeStep, _k2);
-CalculateOutputs(time + 0.5 * timeStep);
-CalculateDerivatives(time + 0.5 * timeStep); CopyDerivativesTo(_k3);
-
-ApplyIntermediateStates(timeStep, _k3);
-CalculateOutputs(time + timeStep);
-CalculateDerivatives(time + timeStep);
-CopyDerivativesTo(_k4);
-
-// Abschließender Simpson-Mittelwert aus _k1.._k4
-FinalizeStates(timeStep); // _statesBackup + (dt/6)*(_k1+2*_k2+2*_k3+_k4)
-```
+- **Euler ($1+z$):** Kreis $[-2; 0]$ — $i$-Achse ($\lambda = \pm i\omega_0$) instabil!
+- **Heun ($1+z+\frac{z^2}{2}$):** Reell $[-2; 0]$ — $i$-Achse ebenso instabil!
+- **RK4:** Reell $[-2{,}79; 0]$ **UND** $i$-Achse bis **$|\beta| = |h\omega_0| \le 2\sqrt{2}$**!
+- **Ankerkreis ($\lambda = -R_A / L_A$):** Begrenzt $h \le |z_{\min}| / |\lambda|$.
 
 </div>
 <div class="two">
 
-- **`BackupStates()` (`_statesBackup`):** Sichert den Ausgangszustand vor Zwischenstufen.
-- **Vier Stufen (`_k1`..`_k4`):** `ApplyIntermediateStates` schaltet ab `time` mit `0.5 * timeStep` bzw. `timeStep` fort; `CopyDerivativesTo` speichert die Steigung.
-- **`FinalizeStates(timeStep)`:** Mittelt `_k1`..`_k4` per Simpson ($\frac{1}{6}$).
-- **Labor (`ISFunction`):** `RungeKutta4Solver.Step` rechnet identisch ([Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md)).
+![](./Diagramme/Dahlquist_Stabilitaetsgebiete.svg)
 
 </div>
 </div>
 
-> **Seiteneffektfreiheit:** Zwischenstufen dürfen Original-Zustandsarrays vor Abschluss von $\mathbf{k}_1\dots\mathbf{k}_4$ nicht mutieren!
+> **Durchbruch:** Erst **RK4** fängt rein imaginäre Schwingungseigenwerte ($\lambda = \pm i\omega_0$) stabil ein ([Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md))!
 
 ---
 
@@ -636,52 +587,121 @@ Ermitteln Sie $h_{\max}$ via Dahlquist ($|1+z|\le 1$ für Euler, $[-2{,}785; 0]$
 
 ---
 
+### C#-Umsetzung: Seiteneffektfreier RK4-Schritt (`RungeKutta4Solver`)
+
+<div class="columns top">
+<div class="two">
+
+```csharp
+// Aus Beispiele/SFunctionContinuous/.../RungeKutta4Solver.cs
+BackupStates(); // x_k in _statesBackup sichern
+CalculateOutputs(time);
+CalculateDerivatives(time); CopyDerivativesTo(_k1);
+
+ApplyIntermediateStates(0.5 * timeStep, _k1);
+CalculateOutputs(time + 0.5 * timeStep);
+CalculateDerivatives(time + 0.5 * timeStep); CopyDerivativesTo(_k2);
+
+ApplyIntermediateStates(0.5 * timeStep, _k2);
+CalculateOutputs(time + 0.5 * timeStep);
+CalculateDerivatives(time + 0.5 * timeStep); CopyDerivativesTo(_k3);
+
+ApplyIntermediateStates(timeStep, _k3);
+CalculateOutputs(time + timeStep);
+CalculateDerivatives(time + timeStep); CopyDerivativesTo(_k4);
+
+// Simpson-Mittel über alle 4 Steigungen
+FinalizeStates(timeStep); // _statesBackup + (dt/6)*(_k1+2*_k2+2*_k3+_k4)
+```
+
+</div>
+<div class="two">
+
+Ablauf in `RungeKutta4Solver`:
+
+- **`BackupStates()`:** Sichert $\mathbf{x}_k$ vorab in `_statesBackup`.
+- **Stufen `_k1`..`_k4`:** `ApplyIntermediateStates` rückt ab `time` um `0.5 * timeStep` / `timeStep` vor; `CopyDerivativesTo` merkt jede Steigung.
+- **`FinalizeStates(timeStep)`:** Mittelt die vier Steigungen per Simpson ($\frac{1}{6}$).
+- **Labor (`ISFunction`):** `RungeKutta4Solver.Step` arbeitet identisch mit `xTemp` ([Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md)).
+
+</div>
+</div>
+
+> **Seiteneffektfreiheit:** Zwischenstufen dürfen den Original-Zustand $\mathbf{x}_k$ vor Abschluss von $\mathbf{k}_1\dots\mathbf{k}_4$ niemals überschreiben!
+
+---
+
 ![bg](./Illustrationen/Abschnitt_5.jpg)
 
 ## 8.5: Mechatronisches Leitbeispiel: Gleichstrom-Servomotor (DC) & Anti-Windup
 
 Dieser Abschnitt umfasst die folgenden Inhalte:
 
-- Elektromechanische Modellbildung und Verzögerungsglied 1. Ordnung (PT) als $\text{PT}_1$-Näherung des DC-Servomotors
-- Geschlossener PID-Regelkreis, Aktorsättigung und Integrator-Windup
-- Dynamisches Anti-Windup Clamping ($e \cdot u_{\text{raw}} > 0$) und C#-Umsetzung (`ClosedLoopMotorBlock` vs. `ISFunction`)
+- Elektromechanische Modellbildung des Gleichstrom-Servomotors (DC) und Verzögerungsglied 1. Ordnung (PT) ($\text{PT}_1$)
+- Geschlossener PID-Regelkreis, Aktor-Sättigung und Entstehung von Integrator-Windup
+- Anti-Windup Clamping ($e \cdot u_{\text{raw}} > 0$) und C#-Umsetzung
 
 ---
 
-### DC-Servomotor: Elektromechanische Modellbildung
+### Physikalisches Modell: Vom DC-Servomotor zur $\text{PT}_1$-Strecke
 
-- **Ankerkreis:** $u = u_R + u_L + u_{\text{ind}}$ ($u_R = R i$, $u_L = L\dot{i}$, Gegen-Elektromotorische Kraft (EMK) $u_{\text{ind}} = k_e \omega$, $T_e = L/R$).
-- **Drallsatz:** $J\dot{\omega} = M_m - M_{\text{fric}} - M_L$ mit $M_m = k_m i$ ($k_m \equiv k_e$), $M_{\text{fric}} = d\omega$, $\theta(t) = \int \omega\,\mathrm{d}t$.
-- **$\text{PT}_1$-Strecke ($L \approx 0$):** $\dot{\omega} = -\frac{\omega}{T_m} + \frac{K_m}{T_m} u - \frac{M_L}{J}$ mit $T_m = \frac{J R}{k_m k_e + d R}$, $K_m = \frac{k_m}{k_m k_e + d R}$.
+1. **Ankerkreis:** $u = u_R + u_L + u_{\text{ind}} = R i + L\dot{i} + k_e \omega$ (Gegen-**Elektromotorische Kraft (EMK)**, $T_e = L/R$).
+2. **Drallsatz:** $J\dot{\omega} = M_m - M_{\text{fric}} - M_L$ ($M_m = k_m i$, $M_{\text{fric}} = d\omega$, $k_m \equiv k_e$, $\theta(t) = \int \omega\,\mathrm{d}t$).
+3. **$\text{PT}_1$-Modell ($L \approx 0$):** Für $T_e \ll T_m$ gilt ($T_m, K_m$); Labor nutzt $L = 0{,}05\,\mathrm{H}$ (4 Zustände).
 
 ![](./Diagramme/DC_Motor_Ersatzschaltbild.svg)
 
 ---
 
-### DC-Servomotor: Streckenmodell & Anti-Windup Clamping
+### Geschlossener Regelkreis & das Windup-Problem
 
 <div class="columns top">
 <div class="two">
 
-- **3-Zustands-Strecke:** $\dot{\theta} = \omega$, $\dot{\omega} = -\frac{1}{T_m}\omega + \frac{K_m}{T_m} u$ ($T_m = 0{,}05\,\mathrm{s}$, $K_m = 2{,}5\,\frac{\mathrm{rad}}{\mathrm{s\cdot V}}$, $u \in \pm 10\,\mathrm{V}$).
-- **PID-Stellgröße:** $u_{\text{raw}} = K_p e + x_I - K_d \omega$, $u = \operatorname{clamp}(u_{\text{raw}}, -u_{\max}, +u_{\max})$.
-- **Clamping:**
-  $$\dot{x}_I = \begin{cases} 0, & |u_{\text{raw}}| \ge u_{\max} \land e \cdot u_{\text{raw}} > 0 \\ K_i \cdot e, & \text{sonst} \end{cases}$$
-- **Vergleich:** Clamping (grün) vermeidet 60 % Überschwinger ([Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md)).
+Wie entsteht **Integrator-Windup** am Motor?
+
+1. **Fehler $e = w - \theta$:** Speist den PID ($u_{\text{raw}}$).
+2. **Anschlag ($\pm u_{\max}$):** Aktor begrenzt hart auf $u = \operatorname{clamp}(u_{\text{raw}}, -u_{\max}, +u_{\max})$.
+3. **Windup:** Solange der Motor nachläuft ($e > 0$), lädt sich $x_I$ wie ein Stausee auf.
+4. **Folge (Motor + $1/s$):** $\implies$ **+60 % Überschwinger** am Ziel!
 
 </div>
 <div class="three">
 
-![](./Illustrationen/AntiWindup_Vergleich.png)
+![](./Diagramme/Blockschaltbild_DCServo.svg)
 
 </div>
 </div>
 
-> **Prinzip:** Solange der Aktor am Anschlag hängt und $e$ weiter in die Sättigung treibt, bleibt der Integrator eingefroren.
+> **Kernursache:** Der Regler integriert $e(t)$ weiter, obwohl der reale Aktor bereits an $\pm u_{\max}$ klebt.
 
 ---
 
-### C#-Umsetzung: `ClosedLoopMotorBlock` & `RungeKutta4Solver`
+### Die Lösung: Anti-Windup Clamping (Conditional Integration)
+
+<div class="columns top">
+<div class="two">
+
+![](./Illustrationen/AntiWindup_Vergleich.png)
+
+</div>
+<div class="two">
+
+Friere $\dot{x}_I = 0$ **nur** ein, wenn beide Bedingungen zutreffen:
+
+$$\dot{x}_I = \begin{cases} 0, & |u_{\text{raw}}| \ge u_{\max} \land e \cdot u_{\text{raw}} > 0 \\ K_i \cdot e, & \text{sonst} \end{cases}$$
+
+- **1. Aktor-Sättigung:** $|u_{\text{raw}}| \ge u_{\max}$ (Stellgröße klebt am Anschlag).
+- **2. Gleichsinn ($e \cdot u_{\text{raw}} > 0$):** Weiteres Integrieren verschärft Windup; bei $e \cdot u_{\text{raw}} < 0$ sofort wieder freigeben ([Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md))!
+
+</div>
+</div>
+
+> **Wirkung:** Clamping (grün) eliminiert den +60 %-Überschwinger vollständig ohne jede Verlangsamung des Anlaufs.
+
+---
+
+### C#-Umsetzung: `ClosedLoopMotorBlock` & Brücke zu `ISFunction`
 
 <div class="columns top">
 <div class="two">
@@ -722,7 +742,7 @@ solver.Solve(0.0005, 0.6); // dt = 0,5 ms, tMax = 0,6 s
 </div>
 </div>
 
-> **Code-Hygiene (Aufgabe 1.2):** In der Übung kapselt `PidController` `e`, `eDot`, `uRaw`, `uA` und Clamping.
+> **Code-Hygiene (Aufgabe 1.2):** In der Übung kapselt `PidController` die Berechnung von `e`, `eDot`, `uRaw`, `uA` und Clamping.
 
 ---
 
@@ -770,13 +790,13 @@ Beim Live-Showcase zu Beginn von Termin 09 prüfen wir Ihr Verständnis von Sät
 
 # Zusammenfassung Kapitel 8
 
-- **Zustandsraum & Euler (RK1):** Kontinuierliche Systeme folgen $\dot{\mathbf{x}} = \mathbf{f}(t, \mathbf{x}, \mathbf{u})$; expliziter Euler ($\mathcal{O}(h)$) rechnet billig vorwärts, impliziter Euler bleibt A-stabil.
-- **Fallstudien & Symplektizität:** Expliziter Euler pumpt ungedämpfte Oszillatoren auf ($E_{k+1} = E_k(1+\omega_0^2 h^2)$); semi-impliziter Euler-Cromer erhält mit $\det(\mathbf{J}) \equiv 1$ das Phasenraumvolumen.
-- **S-Functions & Schleifen:** `Model`, `Block` und `Connection` trennen Modell und `Solver`; Zyklussuche per DFS entlarvt algebraische Schleifen ($D \neq 0$), die wir iterativ per Banach-Fixpunkt auflösen.
-- **Mehrstufenverfahren & Stabilität:** Heun (RK2, $\mathcal{O}(h^2)$) und klassisches RK4 ($\mathcal{O}(h^4)$) verbessern die Genauigkeit massiv; erst RK4 stabilisiert ungedämpfte Oszillatoren ($|h\omega_0| \le 2\sqrt{2}$).
-- **Mechatronik & Anti-Windup:** Bei Stellgrößenbegrenzung verhindert Clamping ($|u_{\text{raw}}| \ge u_{\max} \land e \cdot u_{\text{raw}} > 0$) Integrator-Windup am geregelten Gleichstrom-Servomotor.
+- **Zustandsraum & Euler (RK1):** Kontinuierliche Systeme folgen $\dot{\mathbf{x}} = \mathbf{f}(t, \mathbf{x}, \mathbf{u})$ — höhere DGLs zerfallen in DGLs 1. Ordnung; expliziter Euler ($\mathcal{O}(h)$) rechnet vorwärts, impliziter Euler bleibt A-stabil.
+- **Fallstudien & Symplektizität:** Expliziter Euler pumpt Oszillatoren auf ($E_{k+1} = E_k(1+\omega_0^2 h^2)$); Euler-Cromer erhält die Phasenraumfläche durch Vorziehen des Geschwindigkeitsupdates.
+- **S-Functions & Schleifen:** `Model`, `Block` und `Connection` trennen Modell und `Solver` (`CalculateOutputs` ändert nie `x`); Zyklen ohne Integrator $1/s$ erzeugen algebraische Schleifen ($D \neq 0$).
+- **Mehrstufenverfahren & Stabilität:** Heun (RK2, $\mathcal{O}(h^2)$) und RK4 ($\mathcal{O}(h^4)$) steigern die Genauigkeit massiv; erst RK4 umschließt die imaginäre Achse ($|h\omega_0| \le 2\sqrt{2}$).
+- **Mechatronik & Anti-Windup:** Bei Aktorsättigung verhindert Clamping ($|u_{\text{raw}}| \ge u_{\max} \land e \cdot u_{\text{raw}} > 0$) Integrator-Windup am Gleichstrom-Servomotor.
 
-> **Kernbotschaft:** Wähle Integrator und Schrittweite immer passend zum schnellsten System-Eigenwert $\lambda_{\max}$ — und sichere jeden begrenzten PID-Regelkreis mit Anti-Windup ab!
+> **Kernbotschaft:** Wähle Integrator und Schrittweite stets passend zum schnellsten Eigenwert $\lambda_{\max}$ — und sichere jeden begrenzten PID-Regelkreis mit Anti-Windup ab!
 
 ---
 
@@ -790,7 +810,7 @@ Beim Live-Showcase zu Beginn von Termin 09 prüfen wir Ihr Verständnis von Sät
 Drei optionale Selbststudium-Decks vertiefen Herleitungen, C#-Interna und Muster:
 
 - **[Anhang A: Euler, Symplektizität & Oszillator](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md)**  
-  Doppelintegration, alle 5 Tafelbilder zum Wurf, Liouville-Beweis und implizites Federpendel.
+  LTI-Matrizen ($\mathbf{A}$–$\mathbf{D}$), alle 5 Wurf-Tafelbilder, Liouville & Federpendel.
 - **[Anhang B: S-Function-Framework & Schleifen](./Folien_Anhang_B_SFunction_Framework_und_Schleifen.md)**  
   `ConstantBlock`–`IntegrateBlock`, Shockley-Diode, *Added Mass*, DFS & Loop-Solver.
 - **[Anhang C: RK4-Stabilität & Reglerdetails](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md)**  

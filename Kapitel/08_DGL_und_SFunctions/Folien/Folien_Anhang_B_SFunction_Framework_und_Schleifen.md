@@ -43,7 +43,7 @@ Dieser Abschnitt umfasst die folgenden Inhalte:
 
 - **`ConstantBlock` (Signalquelle):** Besitzt weder Eingänge noch kontinuierliche Zustände (`cStates`, `inputs` bleiben ungenutzt) und deklariert genau einen Ausgang `Value`.
 - Konstruktor-Parameter `name` und `value` legen Blocknamen und den öffentlichen Ausgabewert `Value` fest.
-- `CalculateOutputs` schreibt bei jedem Aufruf zur Simulationszeit `time` den konstanten Wert direkt nach `outputs[0]`.
+- `CalculateOutputs` schreibt bei jedem Aufruf zur Simulationszeit `time` den konstanten Wert direkt nach `outputs[0]` (`out = 5` im Beispiel).
 - **`RecordBlock` (Signalsenke):** Besitzt nur Eingänge ohne Ausgänge und protokolliert die anliegenden Signale über die Zeit zur Darstellung im Diagramm.
 
 </div>
