@@ -148,29 +148,29 @@
   <text class="sem-muted-text" x="242" y="146" font-size="15" font-weight="600" text-anchor="middle">AddBlock / Connection verbinden Ports entkoppelt</text>
 
   <!-- UNTEN LINKS: Modell / Block / ISFunction -->
-  <rect class="sem-info" x="-34" y="182" width="248" height="184" rx="10" stroke-width="2" />
-  <text class="sem-info-text" x="90" y="210" font-size="15.5" font-weight="700" text-anchor="middle">Block / ISFunction</text>
+  <rect class="sem-info" x="-34" y="182" width="238" height="184" rx="10" stroke-width="2" />
+  <text class="sem-info-text" x="85" y="210" font-size="15.5" font-weight="700" text-anchor="middle">Block / ISFunction</text>
   <text class="sem-info-text" x="-22" y="240" font-size="15" font-family="Consolas, monospace" font-weight="700">InitializeStates()</text>
   <text class="sem-info-text" x="-22" y="266" font-size="15" font-family="Consolas, monospace" font-weight="700">CalculateOutputs()</text>
   <text class="sem-info-text" x="-22" y="292" font-size="15" font-family="Consolas, monospace" font-weight="700">CalculateDerivatives()</text>
 
-  <rect class="sem-card" x="-22" y="310" width="224" height="42" rx="6" stroke-width="1.4" />
-  <text class="sem-danger-text" x="90" y="336" font-size="15" font-weight="700" text-anchor="middle">Ändert x nie selbst!</text>
+  <rect class="sem-card" x="-22" y="310" width="214" height="42" rx="6" stroke-width="1.4" />
+  <text class="sem-danger-text" x="85" y="336" font-size="15" font-weight="700" text-anchor="middle">Ändert x nie selbst!</text>
 
   <!-- UNTEN RECHTS: Solver -->
-  <rect class="sem-success" x="270" y="182" width="248" height="184" rx="10" stroke-width="2" />
-  <text class="sem-success-text" x="394" y="210" font-size="15.5" font-weight="700" text-anchor="middle">Solver (Austauschbar)</text>
-  <text class="sem-success-text" x="282" y="240" font-size="15" font-family="Consolas, monospace" font-weight="700">EulerExplicitSolver</text>
-  <text class="sem-success-text" x="282" y="266" font-size="15" font-family="Consolas, monospace" font-weight="700">HeunSolver (RK2)</text>
-  <text class="sem-success-text" x="282" y="292" font-size="15" font-family="Consolas, monospace" font-weight="700">RungeKutta4Solver</text>
+  <rect class="sem-success" x="280" y="182" width="238" height="184" rx="10" stroke-width="2" />
+  <text class="sem-success-text" x="399" y="210" font-size="15.5" font-weight="700" text-anchor="middle">Solver (Austauschbar)</text>
+  <text class="sem-success-text" x="292" y="240" font-size="15" font-family="Consolas, monospace" font-weight="700">EulerExplicitSolver</text>
+  <text class="sem-success-text" x="292" y="266" font-size="15" font-family="Consolas, monospace" font-weight="700">HeunSolver (RK2)</text>
+  <text class="sem-success-text" x="292" y="292" font-size="15" font-family="Consolas, monospace" font-weight="700">RungeKutta4Solver</text>
 
-  <rect class="sem-card" x="282" y="310" width="224" height="42" rx="6" stroke-width="1.4" />
-  <text class="sem-success-text" x="394" y="336" font-size="15" font-weight="700" text-anchor="middle">Schreibt x_{k+1} fort!</text>
+  <rect class="sem-card" x="292" y="310" width="214" height="42" rx="6" stroke-width="1.4" />
+  <text class="sem-success-text" x="399" y="336" font-size="15" font-weight="700" text-anchor="middle">Schreibt x_{k+1} fort!</text>
 
   <!-- Austauschpfeile Mitte -->
-  <line class="sem-info-stroke" x1="214" y1="242" x2="264" y2="242" stroke-width="2.5" marker-end="url(#arr-inf)" />
+  <line class="sem-info-stroke" x1="204" y1="242" x2="274" y2="242" stroke-width="2.5" marker-end="url(#arr-inf)" />
   <text class="sem-info-text" x="242" y="226" font-size="15" font-weight="700" text-anchor="middle">x'</text>
 
-  <line class="sem-success-stroke" x1="270" y1="288" x2="220" y2="288" stroke-width="2.5" marker-end="url(#arr-suc)" />
+  <line class="sem-success-stroke" x1="280" y1="288" x2="210" y2="288" stroke-width="2.5" marker-end="url(#arr-suc)" />
   <text class="sem-success-text" x="242" y="312" font-size="15" font-weight="700" text-anchor="middle">x_{k+1}</text>
 </svg>

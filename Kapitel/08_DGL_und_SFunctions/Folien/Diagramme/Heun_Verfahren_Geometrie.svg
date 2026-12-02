@@ -149,8 +149,8 @@
   <text class="sem-success-text" x="404" y="170" font-size="14.5" font-weight="700" text-anchor="start">x_{k+1} = 1,5</text>
 
   <!-- Kompakte Legende oben links -->
-  <rect class="sem-card" x="64" y="16" width="256" height="84" rx="8" stroke-width="1.5" />
-  <text class="sem-neutral-text" x="78" y="39" font-size="13.5" font-weight="700">Heun-Prinzip (Trapezregel):</text>
-  <text class="sem-danger-text" x="78" y="61" font-size="13" font-weight="600">1. Probe mit k_1 → x~_1 = 2,0</text>
-  <text class="sem-success-text" x="78" y="83" font-size="13" font-weight="700">2. (k_1+k_2)/2 → x_{k+1} = 1,5</text>
+  <rect class="sem-card" x="56" y="12" width="224" height="78" rx="8" stroke-width="1.5" />
+  <text class="sem-neutral-text" x="68" y="34" font-size="13.5" font-weight="700">Heun-Prinzip (Trapezregel):</text>
+  <text class="sem-danger-text" x="68" y="55" font-size="13" font-weight="600">1. Probe mit k_1 → x~_1 = 2,0</text>
+  <text class="sem-success-text" x="68" y="76" font-size="13" font-weight="700">2. (k_1+k_2)/2 → x_{k+1} = 1,5</text>
 </svg>

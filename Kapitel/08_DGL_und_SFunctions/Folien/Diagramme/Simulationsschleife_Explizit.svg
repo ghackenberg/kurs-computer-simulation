@@ -126,11 +126,11 @@
   <text class="sem-primary-text" x="159" y="38" font-size="15" font-weight="700" text-anchor="middle">1. InitializeStates(t = 0)</text>
   <text class="sem-primary-text" x="159" y="60" font-size="15" text-anchor="middle">Startzustand x_0 laden</text>
 
-  <line class="sem-primary-stroke" x1="159" y1="72" x2="159" y2="112" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <line class="sem-primary-stroke" x1="159" y1="72" x2="159" y2="115" stroke-width="2.4" marker-end="url(#arr-pri)" />
 
   <!-- Zeitschleifen-Rahmen -->
   <rect class="sem-card" x="-30" y="92" width="376" height="274" rx="10" stroke-width="1.6" stroke-dasharray="6,4" />
-  <text class="sem-neutral-text" x="-16" y="112" font-size="15" font-weight="700">while (time &lt;= timeMax)</text>
+  <text class="sem-neutral-text" x="336" y="111" font-size="14" font-weight="700" text-anchor="end">while (time &lt;= timeMax)</text>
 
   <!-- Schritt 2: CalculateOutputs -->
   <rect class="sem-info" x="-6" y="120" width="330" height="62" rx="8" stroke-width="2" />
