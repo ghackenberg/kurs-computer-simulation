@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 392" width="296" height="392">
+  <desc>Vergleich Rückkopplung mit Integrator 1/s (D = 0) vs. algebraische Schleife mit k_1, k_2 (D != 0), Eingang u und Ausgang y</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -26,6 +27,12 @@
       <stop offset="100%" stop-color="#b91c1c" />
     </linearGradient>
     <!-- @svg-palette-defs:end -->
+    <marker id="arr-suc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path class="sem-success-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-dan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path class="sem-danger-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
   </defs>
   <style>
     /* @svg-palette:start */
@@ -46,7 +53,7 @@
       .sem-danger-text { fill: #991b1b; }
       /* @svg-palette:end */
     .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: bold; text-anchor: middle; }
-    .desc { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; text-anchor: middle; }
+    .desc { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; text-anchor: middle; }
   </style>
 
   <!-- Box 1: Healthy Loop with Integrator -->
@@ -54,43 +61,57 @@
     <rect class="sem-success" width="276" height="142" rx="8" stroke-width="1.6" />
     <text x="138" y="23" class="lbl sem-success-text">1. Zulässig: Mit Integrator 1/s</text>
 
-    <g transform="translate(30, 32)">
+    <g transform="translate(36, 32)">
+      <text class="sem-success-text" x="-18" y="30" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle">u</text>
+      <line class="sem-success-stroke" x1="-10" y1="26" x2="2" y2="26" stroke-width="1.8" marker-end="url(#arr-suc)" />
+
       <circle class="sem-success" cx="20" cy="26" r="13" stroke-width="1.6" />
       <text class="sem-success-text" x="20" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle">+</text>
 
-      <rect class="sem-success" x="72" y="10" width="50" height="32" rx="4" stroke-width="1.5" />
-      <text class="sem-success-text" x="97" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle">1/s</text>
+      <rect class="sem-success" x="64" y="10" width="46" height="32" rx="4" stroke-width="1.5" />
+      <text class="sem-success-text" x="87" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle">1/s</text>
 
-      <rect class="sem-success" x="150" y="10" width="50" height="32" rx="4" stroke-width="1.5" />
-      <text class="sem-success-text" x="175" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle">k</text>
+      <rect class="sem-success" x="136" y="10" width="46" height="32" rx="4" stroke-width="1.5" />
+      <text class="sem-success-text" x="159" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle">k</text>
 
-      <line class="sem-success-stroke" x1="33" y1="26" x2="72" y2="26" stroke-width="1.8" />
-      <line class="sem-success-stroke" x1="122" y1="26" x2="150" y2="26" stroke-width="1.8" />
-      <path class="sem-success-stroke" d="M 200 26 L 216 26 L 216 58 L 20 58 L 20 39" fill="none" stroke-width="1.8" />
+      <line class="sem-success-stroke" x1="33" y1="26" x2="59" y2="26" stroke-width="1.8" marker-end="url(#arr-suc)" />
+      <line class="sem-success-stroke" x1="110" y1="26" x2="131" y2="26" stroke-width="1.8" marker-end="url(#arr-suc)" />
+      <line class="sem-success-stroke" x1="182" y1="26" x2="214" y2="26" stroke-width="1.8" marker-end="url(#arr-suc)" />
+      <text class="sem-success-text" x="225" y="30" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle">y</text>
+
+      <circle class="sem-success-fill" cx="198" cy="26" r="2.6" />
+      <path class="sem-success-stroke" d="M 198 26 L 198 58 L 20 58 L 20 44" fill="none" stroke-width="1.8" marker-end="url(#arr-suc)" />
     </g>
 
-    <text x="138" y="112" class="desc sem-success-text" font-weight="bold">Kausale Zeitverzögerung</text>
+    <text x="138" y="112" class="desc sem-success-text" font-weight="bold">Kausaler Zustandsspeicher (D = 0)</text>
     <text x="138" y="130" class="desc sem-success-text">Explizit lösbar: dx/dt = f(x, u)</text>
   </g>
 
   <!-- Box 2: Algebraic Loop (Direct Feedthrough) -->
   <g transform="translate(10, 164)">
     <rect class="sem-danger" width="276" height="142" rx="8" stroke-width="1.6" />
-    <text x="138" y="23" class="lbl sem-danger-text">2. Algebraische Schleife (D != 0)</text>
+    <text x="138" y="23" class="lbl sem-danger-text">2. Algebraische Schleife (D ≠ 0)</text>
 
-    <g transform="translate(30, 32)">
+    <g transform="translate(36, 32)">
+      <text class="sem-danger-text" x="-18" y="30" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle">u</text>
+      <line class="sem-danger-stroke" x1="-10" y1="26" x2="2" y2="26" stroke-width="2" marker-end="url(#arr-dan)" />
+
       <circle class="sem-danger" cx="20" cy="26" r="13" stroke-width="1.6" />
       <text class="sem-danger-text" x="20" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle">+</text>
 
-      <rect class="sem-danger" x="72" y="10" width="50" height="32" rx="4" stroke-width="1.5" />
-      <text class="sem-danger-text" x="97" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle">k_1</text>
+      <rect class="sem-danger" x="64" y="10" width="46" height="32" rx="4" stroke-width="1.5" />
+      <text class="sem-danger-text" x="87" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle">k₁</text>
 
-      <rect class="sem-danger" x="150" y="10" width="50" height="32" rx="4" stroke-width="1.5" />
-      <text class="sem-danger-text" x="175" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle">k_2</text>
+      <rect class="sem-danger" x="136" y="10" width="46" height="32" rx="4" stroke-width="1.5" />
+      <text class="sem-danger-text" x="159" y="31" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle">k₂</text>
 
-      <line class="sem-danger-stroke" x1="33" y1="26" x2="72" y2="26" stroke-width="2" />
-      <line class="sem-danger-stroke" x1="122" y1="26" x2="150" y2="26" stroke-width="2" />
-      <path class="sem-danger-stroke" d="M 200 26 L 216 26 L 216 58 L 20 58 L 20 39" fill="none" stroke-width="2" />
+      <line class="sem-danger-stroke" x1="33" y1="26" x2="59" y2="26" stroke-width="2" marker-end="url(#arr-dan)" />
+      <line class="sem-danger-stroke" x1="110" y1="26" x2="131" y2="26" stroke-width="2" marker-end="url(#arr-dan)" />
+      <line class="sem-danger-stroke" x1="182" y1="26" x2="214" y2="26" stroke-width="2" marker-end="url(#arr-dan)" />
+      <text class="sem-danger-text" x="225" y="30" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle">y</text>
+
+      <circle class="sem-danger-fill" cx="198" cy="26" r="2.6" />
+      <path class="sem-danger-stroke" d="M 198 26 L 198 58 L 20 58 L 20 44" fill="none" stroke-width="2" marker-end="url(#arr-dan)" />
     </g>
 
     <text x="138" y="112" class="desc sem-danger-text" font-weight="bold">Kein Speicherbaustein!</text>
@@ -98,8 +119,8 @@
   </g>
 
   <!-- Summary Footer -->
-  <rect class="sem-primary" x="10" y="318" width="276" height="64" rx="8" stroke-width="1.6" />
-  <text x="148" y="340" class="lbl sem-primary-text">MSAGL-Visualisierung</text>
-  <text x="148" y="360" class="desc sem-primary-text" font-weight="bold">Schleifenkanten rot hervorheben</text>
-  <text x="148" y="375" class="desc sem-primary-text">Diagnose vor Solver-Start</text>
+  <rect class="sem-primary" x="10" y="316" width="276" height="68" rx="8" stroke-width="1.6" />
+  <text x="148" y="337" class="lbl sem-primary-text">MSAGL-Visualisierung</text>
+  <text x="148" y="357" class="desc sem-primary-text" font-weight="bold">Schleifenkanten rot hervorheben</text>
+  <text x="148" y="376" class="desc sem-primary-text">Diagnose vor Solver-Start</text>
 </svg>

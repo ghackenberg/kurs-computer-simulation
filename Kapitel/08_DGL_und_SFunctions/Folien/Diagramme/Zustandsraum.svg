@@ -126,7 +126,7 @@
   <!-- Integrator -->
   <rect class="sem-warning" x="306" y="24" width="108" height="92" rx="8" stroke-width="2" />
   <text class="sem-warning-text" x="360" y="54" font-size="15.5" font-weight="700" text-anchor="middle">Integrator</text>
-  <text class="sem-warning-text" x="360" y="82" font-size="15.5" font-weight="700" text-anchor="middle">∫ dt  (1/s)</text>
+  <text class="sem-warning-text" x="360" y="82" font-size="15.5" font-weight="700" text-anchor="middle">∫ · dt</text>
   <text class="sem-warning-text" x="360" y="104" font-size="13" text-anchor="middle">Speicher x</text>
 
   <!-- Pfeil Integrator -> x(t) -->
@@ -139,7 +139,8 @@
 
   <!-- Zustandsrückführung x(t) -> f -->
   <path class="sem-success-stroke" d="M 481 102 L 481 152 L 154 152 L 154 122" fill="none" stroke-width="2.5" marker-end="url(#arr-suc)" />
-  <text class="sem-success-text" x="352" y="172" font-size="13.5" font-weight="700" text-anchor="middle">Rückkopplung x(t)</text>
+  <circle class="sem-success-fill sem-success-stroke" cx="222" cy="152" r="4.5" stroke-width="1.2" />
+  <text class="sem-success-text" x="352" y="176" font-size="13.5" font-weight="700" text-anchor="middle">Rückkopplung x(t)</text>
 
   <!-- Abzweig u(t) -> g -->
   <path class="sem-info-stroke" d="M 8 102 L 8 238 L 110 238" fill="none" stroke-width="2.2" marker-end="url(#arr-inf)" />
@@ -164,5 +165,5 @@
   <!-- Konkretes Mental-Model-Banner unten -->
   <rect class="sem-card" x="-34" y="298" width="552" height="64" rx="8" stroke-width="1.6" />
   <text class="sem-neutral-text" x="242" y="324" font-size="14.5" font-weight="700" text-anchor="middle">Merke: Der Zustand x(t) speichert die gesamte Vorgeschichte</text>
-  <text class="sem-info-text" x="242" y="348" font-size="13.5" font-weight="600" text-anchor="middle">Beispiel Mechanik: x = (Ort y, Tempo v)^T genügt für die Zukunft</text>
+  <text class="sem-info-text" x="242" y="348" font-size="13.5" font-weight="600" text-anchor="middle">Beispiel Mechanik: x = (Ort y, Tempo v)<tspan font-size="12.5" dy="-4">T</tspan><tspan dy="4"> genügt für die Zukunft</tspan></text>
 </svg>

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <desc>Model ConstantBlock GainBlock IntegrateBlock RecordBlock AddBlock Block ISFunction Solver D x_k x_{k+1}</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -119,58 +120,63 @@
   </style>
 
   <!-- OBEN: Konkretes Model-Netzwerk (Blocks + Connections) -->
-  <rect class="sem-card" x="-34" y="14" width="552" height="142" rx="10" stroke-width="1.8" />
-  <text class="sem-neutral-text" x="242" y="40" font-size="16" font-weight="700" text-anchor="middle">Model (Blocks &amp; Connections)</text>
+  <rect class="sem-card" x="-34" y="12" width="552" height="138" rx="10" stroke-width="1.8" />
+  <text class="sem-neutral-text" x="242" y="36" font-size="16" font-weight="700" text-anchor="middle">Model (Blocks &amp; Connections)</text>
 
   <!-- 4 konkrete Blöcke -->
-  <rect class="sem-primary" x="-24" y="58" width="122" height="68" rx="7" stroke-width="1.8" />
-  <text class="sem-primary-text" x="37" y="86" font-size="15" font-weight="700" text-anchor="middle">ConstantBlock</text>
-  <text class="sem-primary-text" x="37" y="112" font-size="15" text-anchor="middle">Quelle (u)</text>
+  <rect class="sem-primary" x="-24" y="52" width="114" height="66" rx="7" stroke-width="1.8" />
+  <text class="sem-primary-text" x="33" y="79" font-size="13.5" font-weight="700" text-anchor="middle">ConstantBlock</text>
+  <text class="sem-primary-text" x="33" y="103" font-size="13.5" text-anchor="middle">Quelle (u)</text>
 
-  <line class="sem-primary-stroke" x1="98" y1="92" x2="114" y2="92" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <line class="sem-primary-stroke" x1="90" y1="85" x2="100" y2="85" stroke-width="2.2" marker-end="url(#arr-pri)" />
 
-  <rect class="sem-primary" x="120" y="58" width="102" height="68" rx="7" stroke-width="1.8" />
-  <text class="sem-primary-text" x="171" y="86" font-size="15" font-weight="700" text-anchor="middle">GainBlock</text>
-  <text class="sem-primary-text" x="171" y="112" font-size="15" text-anchor="middle">D != 0</text>
+  <rect class="sem-primary" x="104" y="52" width="128" height="66" rx="7" stroke-width="1.8" />
+  <text class="sem-primary-text" x="168" y="79" font-size="13.5" font-weight="700" text-anchor="middle">GainBlock</text>
+  <text class="sem-primary-text" x="168" y="103" font-size="13.5" text-anchor="middle">Durchgriff (D ≠ 0)</text>
 
-  <line class="sem-primary-stroke" x1="222" y1="92" x2="238" y2="92" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <line class="sem-primary-stroke" x1="232" y1="85" x2="244" y2="85" stroke-width="2.2" marker-end="url(#arr-pri)" />
 
-  <rect class="sem-warning" x="244" y="58" width="128" height="68" rx="7" stroke-width="2" />
-  <text class="sem-warning-text" x="308" y="86" font-size="15" font-weight="700" text-anchor="middle">IntegrateBlock</text>
-  <text class="sem-warning-text" x="308" y="112" font-size="15" font-weight="700" text-anchor="middle">Speicher x</text>
+  <rect class="sem-warning" x="248" y="52" width="132" height="66" rx="7" stroke-width="2" />
+  <text class="sem-warning-text" x="314" y="79" font-size="13.5" font-weight="700" text-anchor="middle">IntegrateBlock</text>
+  <text class="sem-warning-text" x="314" y="103" font-size="12.5" font-weight="700" text-anchor="middle">Speicher x (kein D)</text>
 
-  <line class="sem-primary-stroke" x1="372" y1="92" x2="388" y2="92" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <line class="sem-primary-stroke" x1="380" y1="85" x2="392" y2="85" stroke-width="2.2" marker-end="url(#arr-pri)" />
 
-  <rect class="sem-muted" x="394" y="58" width="114" height="68" rx="7" stroke-width="1.8" />
-  <text class="sem-muted-text" x="451" y="86" font-size="15" font-weight="700" text-anchor="middle">RecordBlock</text>
-  <text class="sem-muted-text" x="451" y="112" font-size="15" text-anchor="middle">Senke (y)</text>
+  <rect class="sem-muted" x="396" y="52" width="112" height="66" rx="7" stroke-width="1.8" />
+  <text class="sem-muted-text" x="452" y="79" font-size="13.5" font-weight="700" text-anchor="middle">RecordBlock</text>
+  <text class="sem-muted-text" x="452" y="103" font-size="13.5" text-anchor="middle">Senke (y)</text>
 
-  <text class="sem-muted-text" x="242" y="146" font-size="15" font-weight="600" text-anchor="middle">AddBlock / Connection verbinden Ports entkoppelt</text>
+  <text class="sem-muted-text" x="242" y="139" font-size="14" font-weight="600" text-anchor="middle">AddBlock / Connection verbinden Ports entkoppelt</text>
+
+  <!-- Verbindung Model -> Block/Solver -->
+  <line class="sem-info-stroke" x1="85" y1="150" x2="85" y2="186" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-inf)" />
+  <line class="sem-success-stroke" x1="399" y1="150" x2="399" y2="186" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-suc)" />
+  <text class="sem-neutral-text" x="242" y="176" font-size="13.5" font-weight="700" text-anchor="middle">orchestriert / wertet aus</text>
 
   <!-- UNTEN LINKS: Modell / Block / ISFunction -->
-  <rect class="sem-info" x="-34" y="182" width="238" height="184" rx="10" stroke-width="2" />
-  <text class="sem-info-text" x="85" y="210" font-size="15.5" font-weight="700" text-anchor="middle">Block / ISFunction</text>
-  <text class="sem-info-text" x="-22" y="240" font-size="15" font-family="Consolas, monospace" font-weight="700">InitializeStates()</text>
-  <text class="sem-info-text" x="-22" y="266" font-size="15" font-family="Consolas, monospace" font-weight="700">CalculateOutputs()</text>
-  <text class="sem-info-text" x="-22" y="292" font-size="15" font-family="Consolas, monospace" font-weight="700">CalculateDerivatives()</text>
+  <rect class="sem-info" x="-34" y="192" width="238" height="176" rx="10" stroke-width="2" />
+  <text class="sem-info-text" x="85" y="218" font-size="15.5" font-weight="700" text-anchor="middle">Block / ISFunction</text>
+  <text class="sem-info-text" x="-22" y="246" font-size="15" font-family="Consolas, monospace" font-weight="700">InitializeStates()</text>
+  <text class="sem-info-text" x="-22" y="272" font-size="15" font-family="Consolas, monospace" font-weight="700">CalculateOutputs()</text>
+  <text class="sem-info-text" x="-22" y="298" font-size="15" font-family="Consolas, monospace" font-weight="700">CalculateDerivatives()</text>
 
-  <rect class="sem-card" x="-22" y="310" width="214" height="42" rx="6" stroke-width="1.4" />
-  <text class="sem-danger-text" x="85" y="336" font-size="15" font-weight="700" text-anchor="middle">Ändert x nie selbst!</text>
+  <rect class="sem-card" x="-22" y="316" width="214" height="40" rx="6" stroke-width="1.4" />
+  <text class="sem-danger-text" x="85" y="341" font-size="15" font-weight="700" text-anchor="middle">Ändert x nie selbst!</text>
 
   <!-- UNTEN RECHTS: Solver -->
-  <rect class="sem-success" x="280" y="182" width="238" height="184" rx="10" stroke-width="2" />
-  <text class="sem-success-text" x="399" y="210" font-size="15.5" font-weight="700" text-anchor="middle">Solver (Austauschbar)</text>
-  <text class="sem-success-text" x="292" y="240" font-size="15" font-family="Consolas, monospace" font-weight="700">EulerExplicitSolver</text>
-  <text class="sem-success-text" x="292" y="266" font-size="15" font-family="Consolas, monospace" font-weight="700">HeunSolver (RK2)</text>
-  <text class="sem-success-text" x="292" y="292" font-size="15" font-family="Consolas, monospace" font-weight="700">RungeKutta4Solver</text>
+  <rect class="sem-success" x="280" y="192" width="238" height="176" rx="10" stroke-width="2" />
+  <text class="sem-success-text" x="399" y="218" font-size="15.5" font-weight="700" text-anchor="middle">Solver (Austauschbar)</text>
+  <text class="sem-success-text" x="292" y="246" font-size="15" font-family="Consolas, monospace" font-weight="700">EulerExplicitSolver</text>
+  <text class="sem-success-text" x="292" y="272" font-size="15" font-family="Consolas, monospace" font-weight="700">HeunSolver (RK2)</text>
+  <text class="sem-success-text" x="292" y="298" font-size="15" font-family="Consolas, monospace" font-weight="700">RungeKutta4Solver</text>
 
-  <rect class="sem-card" x="292" y="310" width="214" height="42" rx="6" stroke-width="1.4" />
-  <text class="sem-success-text" x="399" y="336" font-size="15" font-weight="700" text-anchor="middle">Schreibt x_{k+1} fort!</text>
+  <rect class="sem-card" x="292" y="316" width="214" height="40" rx="6" stroke-width="1.4" />
+  <text class="sem-success-text" x="399" y="341" font-size="15" font-weight="700" text-anchor="middle">Schreibt x<tspan font-size="12.5" dy="2.5">k+1</tspan><tspan dy="-2.5"> fort!</tspan></text>
 
   <!-- Austauschpfeile Mitte -->
-  <line class="sem-info-stroke" x1="204" y1="242" x2="274" y2="242" stroke-width="2.5" marker-end="url(#arr-inf)" />
-  <text class="sem-info-text" x="242" y="226" font-size="15" font-weight="700" text-anchor="middle">x'</text>
+  <line class="sem-info-stroke" x1="204" y1="248" x2="274" y2="248" stroke-width="2.5" marker-end="url(#arr-inf)" />
+  <text class="sem-info-text" x="242" y="234" font-size="15" font-weight="700" text-anchor="middle">x'</text>
 
-  <line class="sem-success-stroke" x1="280" y1="288" x2="210" y2="288" stroke-width="2.5" marker-end="url(#arr-suc)" />
-  <text class="sem-success-text" x="242" y="312" font-size="15" font-weight="700" text-anchor="middle">x_{k+1}</text>
+  <line class="sem-success-stroke" x1="280" y1="292" x2="210" y2="292" stroke-width="2.5" marker-end="url(#arr-suc)" />
+  <text class="sem-success-text" x="242" y="314" font-size="15" font-weight="700" text-anchor="middle">x<tspan font-size="12.5" dy="2.5">k+1</tspan></text>
 </svg>

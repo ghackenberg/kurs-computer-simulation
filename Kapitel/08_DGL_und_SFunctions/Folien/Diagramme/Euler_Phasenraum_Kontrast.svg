@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 450" width="1080" height="450">
-  <desc>Phasenraumkontrast für ungedämpftes Federpendel mit Eigenkreisfrequenz omega_0</desc>
+  <desc>Phasenraumkontrast für ungedämpftes Federpendel mit Eigenkreisfrequenz omega_0, Energie E_k, E_{k+1}, Geschwindigkeit v_{k+1} und Ort y_{k+1}</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -105,27 +105,27 @@
   <line class="sem-neutral-stroke" x1="56" y1="204" x2="312" y2="204" stroke-width="1.6" marker-end="url(#arr-axis)" />
   <line class="sem-neutral-stroke" x1="184" y1="302" x2="184" y2="104" stroke-width="1.6" marker-end="url(#arr-axis)" />
   <text class="sem-neutral-text" x="314" y="224" font-size="15" font-weight="700" text-anchor="end">y</text>
-  <text class="sem-neutral-text" x="198" y="116" font-size="15" font-weight="700" text-anchor="start">v/ω_0</text>
+  <text class="sem-neutral-text" x="198" y="116" font-size="15" font-weight="700" text-anchor="start">v/ω<tspan font-size="13" dy="2.5">0</tspan></text>
   <circle class="sem-muted-stroke" cx="184" cy="204" r="52" fill="none" stroke-width="2" stroke-dasharray="5,4" />
   <polyline class="sem-danger-stroke" points="236,204 236,231 218,260 178,272 130,254 106,204 122,144 184,116 256,142 280,204" fill="none" stroke-width="2.8" marker-end="url(#arr-dan)" />
   <circle class="sem-danger-fill" cx="236" cy="204" r="4.5" />
   <text class="sem-danger-text" x="268" y="276" font-size="15" font-weight="700" text-anchor="middle">Spirale wächst</text>
 
   <rect class="sem-card" x="34" y="328" width="300" height="90" rx="8" stroke-width="1.5" />
-  <text class="sem-danger-text" x="184" y="355" font-size="15.5" font-weight="700" text-anchor="middle">E_{k+1} = E_k · (1 + ω_0^2 · h^2)</text>
+  <text class="sem-danger-text" x="184" y="355" font-size="15.5" font-weight="700" text-anchor="middle">E<tspan font-size="13" dy="2.5">k+1</tspan><tspan dy="-2.5"> = E</tspan><tspan font-size="13" dy="2.5">k</tspan><tspan dy="-2.5"> · (1 + ω₀² · h²)</tspan></text>
   <text class="sem-card-text" x="184" y="381" font-size="15" text-anchor="middle">Künstliche Energiezufuhr (∀ h &gt; 0)</text>
-  <text class="sem-danger-text" x="184" y="405" font-size="15" font-weight="700" text-anchor="middle">h=0,05, ω_0=10 ⇒ +25 %/Schritt</text>
+  <text class="sem-danger-text" x="184" y="405" font-size="15" font-weight="700" text-anchor="middle">E wächst bei jedem h &gt; 0!</text>
 
   <!-- PANEL 2: Euler-Cromer (Symplektisch / Geschlossen) -->
   <rect class="sem-success" x="374" y="16" width="332" height="418" rx="12" stroke-width="2" />
   <text class="sem-success-text" x="540" y="48" font-size="18" font-weight="700" text-anchor="middle">2. Euler-Cromer (Stabil)</text>
-  <text class="sem-success-text" x="540" y="74" font-size="15" font-weight="600" text-anchor="middle">Neues v_{k+1} sofort für y_{k+1}</text>
+  <text class="sem-success-text" x="540" y="74" font-size="15" font-weight="600" text-anchor="middle">Neues v<tspan font-size="13" dy="2.5">k+1</tspan><tspan dy="-2.5"> sofort für y</tspan><tspan font-size="13" dy="2.5">k+1</tspan></text>
 
   <rect class="sem-card" x="390" y="90" width="300" height="226" rx="8" stroke-width="1.4" />
   <line class="sem-neutral-stroke" x1="412" y1="204" x2="668" y2="204" stroke-width="1.6" marker-end="url(#arr-axis)" />
   <line class="sem-neutral-stroke" x1="540" y1="302" x2="540" y2="104" stroke-width="1.6" marker-end="url(#arr-axis)" />
   <text class="sem-neutral-text" x="670" y="224" font-size="15" font-weight="700" text-anchor="end">y</text>
-  <text class="sem-neutral-text" x="554" y="116" font-size="15" font-weight="700" text-anchor="start">v/ω_0</text>
+  <text class="sem-neutral-text" x="554" y="116" font-size="15" font-weight="700" text-anchor="start">v/ω<tspan font-size="13" dy="2.5">0</tspan></text>
   <circle class="sem-muted-stroke" cx="540" cy="204" r="62" fill="none" stroke-width="2" stroke-dasharray="5,4" />
   <ellipse class="sem-success-stroke" cx="540" cy="204" rx="66" ry="58" fill="none" stroke-width="3" transform="rotate(-14 540 204)" />
   <circle class="sem-success-fill" cx="602" cy="204" r="4.5" />
@@ -133,7 +133,7 @@
   <text class="sem-success-text" x="626" y="276" font-size="15" font-weight="700" text-anchor="middle">Geschlossen!</text>
 
   <rect class="sem-card" x="390" y="328" width="300" height="90" rx="8" stroke-width="1.5" />
-  <text class="sem-success-text" x="540" y="355" font-size="15.5" font-weight="700" text-anchor="middle">Erst v_{k+1}, dann y_{k+1}</text>
+  <text class="sem-success-text" x="540" y="355" font-size="15.5" font-weight="700" text-anchor="middle">Erst v<tspan font-size="13" dy="2.5">k+1</tspan><tspan dy="-2.5">, dann y</tspan><tspan font-size="13" dy="2.5">k+1</tspan></text>
   <text class="sem-card-text" x="540" y="381" font-size="15" text-anchor="middle">Phasenraumfläche bleibt erhalten</text>
   <text class="sem-success-text" x="540" y="405" font-size="15" font-weight="700" text-anchor="middle">Energie bleibt dauerhaft beschränkt!</text>
 
@@ -146,14 +146,14 @@
   <line class="sem-neutral-stroke" x1="768" y1="204" x2="1024" y2="204" stroke-width="1.6" marker-end="url(#arr-axis)" />
   <line class="sem-neutral-stroke" x1="896" y1="302" x2="896" y2="104" stroke-width="1.6" marker-end="url(#arr-axis)" />
   <text class="sem-neutral-text" x="1026" y="224" font-size="15" font-weight="700" text-anchor="end">y</text>
-  <text class="sem-neutral-text" x="910" y="116" font-size="15" font-weight="700" text-anchor="start">v/ω_0</text>
+  <text class="sem-neutral-text" x="910" y="116" font-size="15" font-weight="700" text-anchor="start">v/ω<tspan font-size="13" dy="2.5">0</tspan></text>
   <circle class="sem-muted-stroke" cx="896" cy="204" r="74" fill="none" stroke-width="2" stroke-dasharray="5,4" />
   <polyline class="sem-primary-stroke" points="970,204 956,246 914,262 866,248 846,204 862,166 902,160 932,182 924,212 898,216" fill="none" stroke-width="2.8" marker-end="url(#arr-pri)" />
   <circle class="sem-primary-fill" cx="970" cy="204" r="4.5" />
   <text class="sem-primary-text" x="970" y="286" font-size="15" font-weight="700" text-anchor="middle">Schrumpft</text>
 
   <rect class="sem-card" x="746" y="328" width="300" height="90" rx="8" stroke-width="1.5" />
-  <text class="sem-primary-text" x="896" y="355" font-size="15.5" font-weight="700" text-anchor="middle">E_{k+1} = E_k / (1 + ω_0^2 · h^2)</text>
+  <text class="sem-primary-text" x="896" y="355" font-size="15.5" font-weight="700" text-anchor="middle">E<tspan font-size="13" dy="2.5">k+1</tspan><tspan dy="-2.5"> = E</tspan><tspan font-size="13" dy="2.5">k</tspan><tspan dy="-2.5"> / (1 + ω₀² · h²)</tspan></text>
   <text class="sem-card-text" x="896" y="381" font-size="15" text-anchor="middle">A-stabil (explodiert niemals)</text>
   <text class="sem-primary-text" x="896" y="405" font-size="15" font-weight="700" text-anchor="middle">Aber: künstliche Dämpfung!</text>
 </svg>

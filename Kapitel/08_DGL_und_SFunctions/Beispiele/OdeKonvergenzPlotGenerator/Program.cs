@@ -21,7 +21,7 @@ namespace OdeKonvergenzPlotGenerator
             GenerateMotorPlots(root);
         }
 
-        static void ApplyHiDpiTypography(Plot plot, int titleSize = 24, int labelSize = 20, int tickSize = 16, int legendSize = 18)
+        static void ApplyHiDpiTypography(Plot plot, int titleSize = 30, int labelSize = 26, int tickSize = 22, int legendSize = 24)
         {
             plot.Axes.Title.Label.FontSize = titleSize;
             plot.Axes.Title.Label.Bold = true;
@@ -95,6 +95,15 @@ namespace OdeKonvergenzPlotGenerator
             plot.Title("Konvergenzordnung numerischer Solver (Log-Log-Plot)");
             plot.XLabel("log₁₀(Schrittweite h [s])");
             plot.YLabel("log₁₀(Globaler Fehler ||x(T) - x_analytisch(T)||)");
+            plot.Axes.SetLimits(-2.92, -1.2, -10.8, 0.8);
+            plot.Axes.Bottom.SetTicks(
+                [-2.8, -2.5, -2.2, -1.9, -1.6, -1.3],
+                ["-2,8", "-2,5", "-2,2", "-1,9", "-1,6", "-1,3"]
+            );
+            plot.Axes.Left.SetTicks(
+                [-10.0, -8.0, -6.0, -4.0, -2.0, 0.0],
+                ["-10", "-8", "-6", "-4", "-2", "0"]
+            );
             plot.ShowLegend(Alignment.LowerRight);
             ApplyHiDpiTypography(plot);
             plot.SavePng(Path.Combine(targetDir, "Solver_Konvergenzordnung.png"), 1700, 960);
@@ -109,20 +118,22 @@ namespace OdeKonvergenzPlotGenerator
 
             double dt = 0.0005;
             int n = 1600;
-            double[] time = new double[n], thetaNoAW = new double[n], thetaWithAW = new double[n], uWithAW = new double[n];
+            double uMax = 2.5, target = 1.0;
+            double[] time = new double[n], thetaNoAW = new double[n], thetaWithAW = new double[n];
+            double[] uWithAW = new double[n], xiNoAW = new double[n], xiWithAW = new double[n];
 
-            void Simulate(bool antiWindup, double[] outTheta, double[]? outU)
+            void Simulate(bool antiWindup, double[] outTheta, double[] outXi, double[]? outU)
             {
-                double theta = 0.0, omega = 0.0, xI = 0.0, Kp = 10.0, Ki = 48.0, Kd = 0.4, Tm = 0.08, Km = 2.0, UMax = 3.0, target = 1.0;
+                double theta = 0.0, omega = 0.0, xI = 0.0, Kp = 55.0, Ki = 345.0, Kd = 1.3, Tm = 0.05, Km = 2.5;
                 (double dTheta, double dOmega, double dxI, double uSat) Calc(double th, double om, double xi)
                 {
-                    double e = target - th, uRaw = Kp * e + xi - Kd * om, uSat = Math.Clamp(uRaw, -UMax, UMax);
-                    double dxi = (antiWindup && Math.Abs(uRaw) >= UMax && (e * uRaw) > 0.0) ? 0.0 : Ki * e;
+                    double e = target - th, uRaw = Kp * e + xi - Kd * om, uSat = Math.Clamp(uRaw, -uMax, uMax);
+                    double dxi = (antiWindup && Math.Abs(uRaw) >= uMax && (e * uRaw) > 0.0) ? 0.0 : Ki * e;
                     return (om, (-1.0 / Tm) * om + (Km / Tm) * uSat, dxi, uSat);
                 }
                 for (int i = 0; i < n; i++)
                 {
-                    time[i] = i * dt; outTheta[i] = theta;
+                    time[i] = i * dt; outTheta[i] = theta; outXi[i] = xI;
                     var k1 = Calc(theta, omega, xI);
                     if (outU != null) outU[i] = k1.uSat;
                     var k2 = Calc(theta + 0.5 * dt * k1.dTheta, omega + 0.5 * dt * k1.dOmega, xI + 0.5 * dt * k1.dxI);
@@ -134,21 +145,49 @@ namespace OdeKonvergenzPlotGenerator
                 }
             }
 
-            Simulate(false, thetaNoAW, null);
-            Simulate(true, thetaWithAW, uWithAW);
+            Simulate(false, thetaNoAW, xiNoAW, null);
+            Simulate(true, thetaWithAW, xiWithAW, uWithAW);
+
+            double overshootNoAWPct = (thetaNoAW.Max() - target) / target * 100.0;
+            double overshootAWPct = (thetaWithAW.Max() - target) / target * 100.0;
+            double minUNorm = uWithAW.Min() / uMax;
+            Console.WriteLine($"METRICS: noAW_ov={overshootNoAWPct:F2}% (maxTheta={thetaNoAW.Max():F4}, endTheta={thetaNoAW[^1]:F4}, maxXi={xiNoAW.Max():F2}V) | AW_ov={overshootAWPct:F2}% (maxTheta={thetaWithAW.Max():F4}, endTheta={thetaWithAW[^1]:F4}, minU/Umax={minUNorm:F3}, maxXi={xiWithAW.Max():F2}V)");
+
+            double[] timeTicks = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8];
+            string[] timeLabels = ["0", "0,1", "0,2", "0,3", "0,4", "0,5", "0,6", "0,7", "0,8"];
 
             var plot1 = new Plot();
-            var lNoAW = plot1.Add.ScatterLine(time, thetaNoAW); lNoAW.Color = Colors.Crimson; lNoAW.LineWidth = 3.5f; lNoAW.LegendText = "Ohne Anti-Windup (Überschwingen 60%)";
-            var lAW = plot1.Add.ScatterLine(time, thetaWithAW); lAW.Color = Colors.ForestGreen; lAW.LineWidth = 4.0f; lAW.LegendText = "Mit Anti-Windup Clamping (aperiodisch stabil)";
-            plot1.Title("DC-Servomotor Sprungantwort: Anti-Windup Clamping"); plot1.XLabel("Zeit t [s]"); plot1.YLabel("Wellenposition θ(t) [rad]"); plot1.ShowLegend();
-            plot1.Axes.SetLimits(0, 0.8, -0.05, 1.75); ApplyHiDpiTypography(plot1);
+            var ref1 = plot1.Add.HorizontalLine(1.0); ref1.Color = Colors.Gray; ref1.LineWidth = 1.5f; ref1.LinePattern = LinePattern.Dashed;
+            var lNoAW = plot1.Add.ScatterLine(time, thetaNoAW); lNoAW.Color = Colors.Crimson; lNoAW.LineWidth = 3.5f; lNoAW.LegendText = $"Ohne Anti-Windup (Überschwingen +{overshootNoAWPct:F0} %)";
+            var lAW = plot1.Add.ScatterLine(time, thetaWithAW); lAW.Color = Colors.ForestGreen; lAW.LineWidth = 4.0f; lAW.LegendText = $"Mit Anti-Windup Clamping (+{overshootAWPct:F1} %)";
+            plot1.Title("DC-Servomotor Sprungantwort: Anti-Windup Clamping"); plot1.XLabel("Zeit t [s]"); plot1.YLabel("Wellenposition θ(t) [rad]"); plot1.ShowLegend(Alignment.UpperRight);
+            plot1.Axes.SetLimits(0, 0.8, -0.05, 1.75);
+            plot1.Axes.Bottom.SetTicks(timeTicks, timeLabels);
+            plot1.Axes.Left.SetTicks([0.0, 0.4, 0.8, 1.0, 1.2, 1.6], ["0", "0,4", "0,8", "1,0", "1,2", "1,6"]);
+            ApplyHiDpiTypography(plot1);
             plot1.SavePng(Path.Combine(illustrDir, "AntiWindup_Vergleich.png"), 1600, 960);
 
             var plot2 = new Plot();
-            var lTh = plot2.Add.ScatterLine(time, thetaWithAW); lTh.Color = Colors.SteelBlue; lTh.LineWidth = 4.0f; lTh.LegendText = "Position θ(t) [rad]";
-            var lU = plot2.Add.ScatterLine(time, uWithAW.Select(u => u / 3.0).ToArray()); lU.Color = Colors.OrangeRed; lU.LineWidth = 3.0f; lU.LegendText = "Stellspannung u(t) / U_max [normiert]";
-            plot2.Title("Geschlossener Regelkreis: RK4-Simulation (dt = 0.5 ms)"); plot2.XLabel("Zeit t [s]"); plot2.YLabel("Amplitude (Position [rad] / normierte Spannung)"); plot2.ShowLegend();
-            plot2.Axes.SetLimits(0, 0.8, -0.2, 1.25); ApplyHiDpiTypography(plot2);
+            var rightAxis = plot2.Axes.AddRightAxis();
+            rightAxis.LabelText = "Integratorzustand x_I(t) [V]";
+            rightAxis.LabelFontSize = 26;
+            rightAxis.TickLabelStyle.FontSize = 22;
+
+            var ref2 = plot2.Add.HorizontalLine(1.0); ref2.Color = Colors.Gray; ref2.LineWidth = 1.5f; ref2.LinePattern = LinePattern.Dashed;
+            var lTh = plot2.Add.ScatterLine(time, thetaWithAW); lTh.Color = Colors.SteelBlue; lTh.LineWidth = 4.0f; lTh.LegendText = "θ(t) mit AW [rad]";
+            var lThNo = plot2.Add.ScatterLine(time, thetaNoAW); lThNo.Color = Colors.Crimson; lThNo.LineWidth = 2.6f; lThNo.LinePattern = LinePattern.Dotted; lThNo.LegendText = "θ(t) ohne AW [rad]";
+            var lU = plot2.Add.ScatterLine(time, uWithAW.Select(u => u / uMax).ToArray()); lU.Color = Colors.OrangeRed; lU.LineWidth = 3.2f; lU.LegendText = "u(t) / U_max (mit AW)";
+            var lXiAW = plot2.Add.ScatterLine(time, xiWithAW); lXiAW.Axes.YAxis = rightAxis; lXiAW.Color = Colors.ForestGreen; lXiAW.LineWidth = 3.2f; lXiAW.LinePattern = LinePattern.Dashed; lXiAW.LegendText = "x_I(t) mit AW [V, rechts]";
+            var lXiNo = plot2.Add.ScatterLine(time, xiNoAW); lXiNo.Axes.YAxis = rightAxis; lXiNo.Color = Colors.DarkMagenta; lXiNo.LineWidth = 2.8f; lXiNo.LinePattern = LinePattern.Dashed; lXiNo.LegendText = "x_I(t) ohne AW [V, rechts]";
+
+            plot2.Title("Geschlossener Regelkreis: RK4-Simulation (dt = 0,5 ms)"); plot2.XLabel("Zeit t [s]"); plot2.YLabel("θ(t) [rad] / u(t)/U_max");
+            plot2.ShowLegend(Alignment.UpperRight);
+            plot2.Axes.SetLimits(0, 0.8, -0.55, 1.75);
+            plot2.Axes.Bottom.SetTicks(timeTicks, timeLabels);
+            plot2.Axes.Left.SetTicks([-0.5, 0.0, 0.5, 1.0, 1.5], ["-0,5", "0", "0,5", "1,0", "1,5"]);
+            rightAxis.Range.Set(-46.0 * (0.55 / 1.75), 46.0);
+            rightAxis.SetTicks([0.0, 10.0, 20.0, 30.0, 40.0], ["0", "10", "20", "30", "40"]);
+            ApplyHiDpiTypography(plot2);
             plot2.SavePng(Path.Combine(screensDir, "ClosedLoop_RK4_StepResponse.png"), 1600, 960);
         }
     }
