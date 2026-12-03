@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <desc>Algebraische Bloecke DirectFeedThrough true GainBlock AddBlock SubtractBlock MultiplyBlock DivideBlock U Y A B Factor</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -46,11 +47,11 @@
       <stop offset="100%" stop-color="#1e293b" />
     </linearGradient>
     <!-- @svg-palette-defs:end -->
-    <marker id="arr-war" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path class="sem-warning-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    <marker id="arr-pri" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-primary-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
     </marker>
-    <marker id="arr-mut" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path class="sem-muted-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    <marker id="arr-inf" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="sem-info-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
     </marker>
   </defs>
   <style>
@@ -89,39 +90,55 @@
     text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
   </style>
 
-  <!-- Basis: DirectFeedThrough = true -->
-  <rect class="sem-warning" x="-16" y="14" width="516" height="72" rx="8" stroke-width="2" />
-  <text class="sem-warning-text" x="242" y="42" font-size="15.5" font-weight="700" text-anchor="middle">Algebraische Blöcke (DirectFeedThrough = true)</text>
-  <text class="sem-warning-text" x="242" y="66" font-size="13.5" text-anchor="middle">Keine Zustände (0 States) — Ausgang hängt direkt vom Eingang ab</text>
+  <!-- Basis: DirectFeedThrough = true (ohne verwirrende Klassifikationspfeile) -->
+  <rect class="sem-warning" x="-34" y="12" width="552" height="66" rx="9" stroke-width="2" />
+  <text class="sem-warning-text" x="242" y="38" font-size="16" font-weight="700" text-anchor="middle">Algebraische Blöcke (DirectFeedThrough = true)</text>
+  <text class="sem-warning-text" x="242" y="62" font-size="14" text-anchor="middle">0 States — Ausgang Y hängt sofort in CalculateOutputs vom Eingang ab</text>
 
-  <line class="sem-muted-stroke" x1="150" y1="86" x2="96" y2="118" stroke-width="2" marker-end="url(#arr-mut)" />
-  <line class="sem-muted-stroke" x1="332" y1="86" x2="386" y2="118" stroke-width="2" marker-end="url(#arr-mut)" />
+  <!-- Neutrale Gruppen-Überschrift -->
+  <text class="sem-muted-text" x="242" y="100" font-size="14" font-weight="700" text-anchor="middle">Konkrete Signalfluss-Beispiele (0 States, sofortiger Durchgriff)</text>
 
-  <!-- GainBlock -->
-  <rect class="sem-primary" x="-34" y="124" width="258" height="108" rx="8" stroke-width="1.8" />
-  <text class="sem-primary-text" x="95" y="150" font-size="15" font-weight="700" text-anchor="middle">GainBlock (Verstärkung)</text>
-  <text class="sem-primary-text" x="95" y="176" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">Y = Factor * U</text>
-  <text class="sem-primary-text" x="95" y="206" font-size="13.5" font-weight="700" text-anchor="middle">u = 3, Factor = 2  →  y = 6</text>
+  <!-- GainBlock mit Mini-Blockschema U=3 -> [x2] -> Y=6 -->
+  <rect class="sem-primary" x="-34" y="112" width="262" height="122" rx="8" stroke-width="1.8" />
+  <text class="sem-primary-text" x="97" y="136" font-size="15.5" font-weight="700" text-anchor="middle">GainBlock (Verstärkung)</text>
+  <text class="sem-primary-text" x="97" y="158" font-size="14" font-family="Consolas, monospace" text-anchor="middle">Y = Factor · U  (Factor=2)</text>
 
-  <!-- AddBlock -->
-  <rect class="sem-info" x="260" y="124" width="258" height="108" rx="8" stroke-width="1.8" />
-  <text class="sem-info-text" x="389" y="150" font-size="15" font-weight="700" text-anchor="middle">AddBlock (Addition)</text>
-  <text class="sem-info-text" x="389" y="176" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">Y = A + B</text>
-  <text class="sem-info-text" x="389" y="206" font-size="13.5" font-weight="700" text-anchor="middle">A = 4, B = 1,5  →  y = 5,5</text>
+  <rect class="sem-card" x="-20" y="170" width="234" height="52" rx="6" stroke-width="1.3" />
+  <text class="sem-primary-text" x="12" y="201" font-size="14" font-weight="700" text-anchor="middle">U=3</text>
+  <line class="sem-primary-stroke" x1="32" y1="196" x2="64" y2="196" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <rect class="sem-primary" x="70" y="180" width="54" height="32" rx="5" stroke-width="1.6" />
+  <text class="sem-primary-text" x="97" y="201" font-size="14.5" font-weight="700" text-anchor="middle">×2</text>
+  <line class="sem-primary-stroke" x1="124" y1="196" x2="156" y2="196" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <text class="sem-primary-text" x="184" y="201" font-size="14" font-weight="700" text-anchor="middle">Y=6</text>
+
+  <!-- AddBlock mit Mini-Blockschema A=4, B=1,5 -> [+] -> Y=5,5 -->
+  <rect class="sem-info" x="256" y="112" width="262" height="122" rx="8" stroke-width="1.8" />
+  <text class="sem-info-text" x="387" y="136" font-size="15.5" font-weight="700" text-anchor="middle">AddBlock (Addition)</text>
+  <text class="sem-info-text" x="387" y="158" font-size="14" font-family="Consolas, monospace" text-anchor="middle">Y = A + B</text>
+
+  <rect class="sem-card" x="270" y="170" width="234" height="52" rx="6" stroke-width="1.3" />
+  <text class="sem-info-text" x="304" y="190" font-size="13.5" font-weight="700" text-anchor="middle">A=4</text>
+  <text class="sem-info-text" x="304" y="213" font-size="13.5" font-weight="700" text-anchor="middle">B=1,5</text>
+  <line class="sem-info-stroke" x1="330" y1="186" x2="362" y2="192" stroke-width="2.2" marker-end="url(#arr-inf)" />
+  <line class="sem-info-stroke" x1="330" y1="208" x2="362" y2="201" stroke-width="2.2" marker-end="url(#arr-inf)" />
+  <rect class="sem-info" x="368" y="180" width="44" height="32" rx="5" stroke-width="1.6" />
+  <text class="sem-info-text" x="390" y="201" font-size="15.5" font-weight="700" text-anchor="middle">+</text>
+  <line class="sem-info-stroke" x1="412" y1="196" x2="438" y2="196" stroke-width="2.4" marker-end="url(#arr-inf)" />
+  <text class="sem-info-text" x="468" y="201" font-size="14" font-weight="700" text-anchor="middle">Y=5,5</text>
 
   <!-- Weitere Grundbausteine -->
-  <rect class="sem-card" x="-34" y="248" width="552" height="118" rx="9" stroke-width="1.6" />
-  <text class="sem-neutral-text" x="242" y="274" font-size="14.5" font-weight="700" text-anchor="middle">Weitere algebraische Bausteine (alle mit DirectFeedThrough = true)</text>
+  <rect class="sem-card" x="-34" y="250" width="552" height="118" rx="9" stroke-width="1.6" />
+  <text class="sem-neutral-text" x="242" y="276" font-size="14.5" font-weight="700" text-anchor="middle">Weitere algebraische Bausteine (alle mit DirectFeedThrough = true)</text>
 
-  <rect class="sem-muted" x="-16" y="290" width="160" height="58" rx="6" stroke-width="1.5" />
-  <text class="sem-muted-text" x="64" y="315" font-size="14" font-weight="700" text-anchor="middle">SubtractBlock</text>
-  <text class="sem-muted-text" x="64" y="336" font-size="13" font-family="Consolas, monospace" text-anchor="middle">Y = A - B</text>
+  <rect class="sem-muted" x="-16" y="292" width="160" height="58" rx="6" stroke-width="1.5" />
+  <text class="sem-muted-text" x="64" y="317" font-size="14" font-weight="700" text-anchor="middle">SubtractBlock</text>
+  <text class="sem-muted-text" x="64" y="338" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">Y = A - B</text>
 
-  <rect class="sem-muted" x="162" y="290" width="160" height="58" rx="6" stroke-width="1.5" />
-  <text class="sem-muted-text" x="242" y="315" font-size="14" font-weight="700" text-anchor="middle">MultiplyBlock</text>
-  <text class="sem-muted-text" x="242" y="336" font-size="13" font-family="Consolas, monospace" text-anchor="middle">Y = A * B</text>
+  <rect class="sem-muted" x="162" y="292" width="160" height="58" rx="6" stroke-width="1.5" />
+  <text class="sem-muted-text" x="242" y="317" font-size="14" font-weight="700" text-anchor="middle">MultiplyBlock</text>
+  <text class="sem-muted-text" x="242" y="338" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">Y = A * B</text>
 
-  <rect class="sem-muted" x="340" y="290" width="160" height="58" rx="6" stroke-width="1.5" />
-  <text class="sem-muted-text" x="420" y="315" font-size="14" font-weight="700" text-anchor="middle">DivideBlock</text>
-  <text class="sem-muted-text" x="420" y="336" font-size="13" font-family="Consolas, monospace" text-anchor="middle">Y = A / B</text>
+  <rect class="sem-muted" x="340" y="292" width="160" height="58" rx="6" stroke-width="1.5" />
+  <text class="sem-muted-text" x="420" y="317" font-size="14" font-weight="700" text-anchor="middle">DivideBlock</text>
+  <text class="sem-muted-text" x="420" y="338" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">Y = A / B</text>
 </svg>

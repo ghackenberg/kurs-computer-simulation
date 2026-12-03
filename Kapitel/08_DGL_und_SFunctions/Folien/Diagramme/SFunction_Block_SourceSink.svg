@@ -95,33 +95,34 @@
   <text class="sem-muted-text" x="241" y="66" font-size="13" font-family="Consolas, monospace" text-anchor="middle">Inputs · Outputs · ContinuousStates</text>
   <text class="sem-muted-text" x="241" y="86" font-size="13" font-family="Consolas, monospace" text-anchor="middle">CalculateOutputs(t, x, u, y)</text>
 
-  <!-- Vererbungs-Linien -->
-  <line class="sem-muted-stroke" x1="170" y1="98" x2="104" y2="144" stroke-width="2.2" marker-end="url(#arr-mut)" />
-  <line class="sem-muted-stroke" x1="312" y1="98" x2="378" y2="144" stroke-width="2.2" marker-end="url(#arr-mut)" />
+  <!-- Vererbungs-Linien (UML-Generalisierung: hohles Dreieck nach oben zur Basisklasse) -->
+  <polyline class="sem-neutral-stroke" points="95,150 95,124 241,124 241,113" fill="none" stroke-width="2" />
+  <polyline class="sem-neutral-stroke" points="389,150 389,124 241,124" fill="none" stroke-width="2" />
+  <polygon class="sem-neutral-stroke" points="241,99 233,113 249,113" fill="#ffffff" stroke-width="2" />
 
   <!-- Links: ConstantBlock (Quelle) -->
   <rect class="sem-success" x="-34" y="150" width="258" height="214" rx="10" stroke-width="2" />
   <text class="sem-success-text" x="95" y="180" font-size="15.5" font-weight="700" text-anchor="middle">ConstantBlock (Quelle)</text>
-  <text class="sem-success-text" x="95" y="206" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">0 Inputs, 0 States</text>
-  <text class="sem-success-text" x="95" y="229" font-size="13.5" font-family="Consolas, monospace" font-weight="700" text-anchor="middle">1 Output: "Value"</text>
+  <text class="sem-success-text" x="95" y="206" font-size="14.5" font-family="Consolas, monospace" text-anchor="middle">0 Inputs, 0 States</text>
+  <text class="sem-success-text" x="95" y="229" font-size="14.5" font-family="Consolas, monospace" font-weight="700" text-anchor="middle">1 Output: "Value"</text>
 
   <rect class="sem-card" x="-16" y="250" width="222" height="96" rx="7" stroke-width="1.4" />
-  <text class="sem-card-text" x="95" y="276" font-size="13.5" font-weight="700" text-anchor="middle">Beispiel: Value = 5,0</text>
+  <text class="sem-card-text" x="95" y="276" font-size="14.5" font-weight="700" text-anchor="middle">Beispiel: Value = 5,0</text>
   <rect class="sem-success" x="2" y="290" width="96" height="38" rx="5" stroke-width="1.5" />
-  <text class="sem-success-text" x="50" y="314" font-size="13.5" font-weight="700" text-anchor="middle">Const(5)</text>
+  <text class="sem-success-text" x="50" y="314" font-size="14.5" font-weight="700" text-anchor="middle">Const(5)</text>
   <line class="sem-primary-stroke" x1="98" y1="309" x2="142" y2="309" stroke-width="2.4" marker-end="url(#arr-pri)" />
-  <text class="sem-primary-text" x="152" y="314" font-size="13.5" font-weight="700" text-anchor="start">out=5</text>
+  <text class="sem-primary-text" x="152" y="314" font-size="14.5" font-weight="700" text-anchor="start">out=5</text>
 
   <!-- Rechts: RecordBlock (Senke) -->
   <rect class="sem-info" x="260" y="150" width="258" height="214" rx="10" stroke-width="2" />
   <text class="sem-info-text" x="389" y="180" font-size="15.5" font-weight="700" text-anchor="middle">RecordBlock (Senke)</text>
-  <text class="sem-info-text" x="389" y="206" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">n Inputs, 0 States</text>
-  <text class="sem-info-text" x="389" y="229" font-size="13.5" font-family="Consolas, monospace" font-weight="700" text-anchor="middle">0 Outputs (Log-Puffer)</text>
+  <text class="sem-info-text" x="389" y="206" font-size="14.5" font-family="Consolas, monospace" text-anchor="middle">n Inputs, 0 States</text>
+  <text class="sem-info-text" x="389" y="229" font-size="14.5" font-family="Consolas, monospace" font-weight="700" text-anchor="middle">0 Outputs (Log-Puffer)</text>
 
   <rect class="sem-card" x="278" y="250" width="222" height="96" rx="7" stroke-width="1.4" />
-  <text class="sem-card-text" x="389" y="276" font-size="13.5" font-weight="700" text-anchor="middle">Speichert (t, inputs[])</text>
-  <text class="sem-info-text" x="328" y="314" font-size="13.5" font-weight="700" text-anchor="end">u(t)</text>
+  <text class="sem-card-text" x="389" y="276" font-size="14" font-weight="700" text-anchor="middle">CalculateOutputs: loggt</text>
+  <text class="sem-info-text" x="328" y="314" font-size="14.5" font-weight="700" text-anchor="end">u(t)</text>
   <line class="sem-primary-stroke" x1="336" y1="309" x2="378" y2="309" stroke-width="2.4" marker-end="url(#arr-pri)" />
   <rect class="sem-info" x="384" y="290" width="96" height="38" rx="5" stroke-width="1.5" />
-  <text class="sem-info-text" x="432" y="314" font-size="13.5" font-weight="700" text-anchor="middle">Record</text>
+  <text class="sem-info-text" x="432" y="314" font-size="14.5" font-weight="700" text-anchor="middle">Record</text>
 </svg>

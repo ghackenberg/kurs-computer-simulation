@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 392" width="296" height="392">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 380" width="570" height="380">
+  <desc>DFS Zyklussuche Farben Weiss Grau Schwarz v_1 v_2 v_3 v_4 v_5 v_6 Rueckwaertskante OK</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -8,6 +9,14 @@
     <linearGradient id="grad-sem-primary-fill" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#2563eb" />
       <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="grad-sem-success-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
     </linearGradient>
     <linearGradient id="grad-sem-danger" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fef2f2" />
@@ -29,12 +38,23 @@
       <stop offset="0%" stop-color="#475569" />
       <stop offset="100%" stop-color="#334155" />
     </linearGradient>
+    <linearGradient id="grad-sem-neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
     <!-- @svg-palette-defs:end -->
     <marker id="arr-mut" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path class="sem-muted-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
     </marker>
     <marker id="arr-dan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path class="sem-danger-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
+    <marker id="arr-suc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="sem-success-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
     </marker>
   </defs>
   <style>
@@ -44,6 +64,11 @@
       .sem-primary-stroke { stroke: #2563eb; }
       .sem-primary-fill { fill: url(#grad-sem-primary-fill); }
       .sem-primary-text { fill: #1e40af; }
+      .sem-success { fill: url(#grad-sem-success); stroke: #15803d; }
+      .sem-success-bg { fill: url(#grad-sem-success); stroke: none; }
+      .sem-success-stroke { stroke: #15803d; }
+      .sem-success-fill { fill: url(#grad-sem-success-fill); }
+      .sem-success-text { fill: #166534; }
       .sem-danger { fill: url(#grad-sem-danger); stroke: #dc2626; }
       .sem-danger-bg { fill: url(#grad-sem-danger); stroke: none; }
       .sem-danger-stroke { stroke: #dc2626; }
@@ -59,64 +84,80 @@
       .sem-muted-stroke { stroke: #94a3b8; }
       .sem-muted-fill { fill: url(#grad-sem-muted-fill); }
       .sem-muted-text { fill: #334155; }
+      .sem-neutral { fill: url(#grad-sem-neutral); stroke: #334155; }
+      .sem-neutral-bg { fill: url(#grad-sem-neutral); stroke: none; }
+      .sem-neutral-stroke { stroke: #334155; }
+      .sem-neutral-fill { fill: url(#grad-sem-neutral-fill); }
+      .sem-neutral-text { fill: #0f172a; }
       /* @svg-palette:end */
-    .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: bold; text-anchor: middle; }
-    .desc { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; text-anchor: middle; }
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
   </style>
 
-  <!-- Graphic Display of 3 Colors -->
-  <g transform="translate(10, 10)">
-    <rect class="sem-card" width="276" height="198" rx="8" stroke-width="1.5" />
+  <!-- Links: DFS-Graph im Querformat -->
+  <rect class="sem-card" x="10" y="12" width="330" height="356" rx="10" stroke-width="1.6" />
+  <text class="sem-neutral-text" x="175" y="39" font-size="15.5" font-weight="700" text-anchor="middle">DFS im DirectFeedThrough-Graph</text>
 
-    <!-- Header Grau (Stack) -->
-    <text class="sem-muted-text" x="104" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle">Grau (Stack)</text>
+  <!-- Vorwärtskanten: v1 -> v2 -> v3 -> v4 -->
+  <line class="sem-neutral-stroke" x1="78" y1="90" x2="191" y2="90" stroke-width="2.2" marker-end="url(#arr-mut)" />
+  <line class="sem-neutral-stroke" x1="220" y1="112" x2="220" y2="205" stroke-width="2.2" marker-end="url(#arr-mut)" />
+  <line class="sem-neutral-stroke" x1="198" y1="234" x2="85" y2="234" stroke-width="2.2" marker-end="url(#arr-mut)" />
 
-    <!-- Node 1 (Gray, Active) -->
-    <circle class="sem-muted-fill sem-muted-stroke" cx="42" cy="56" r="17" stroke-width="2" />
-    <text x="42" y="61" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v₁</text>
+  <!-- Kante auf Weiß (v2 -> v6) -->
+  <line class="sem-muted-stroke" x1="242" y1="90" x2="274" y2="90" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-mut)" />
 
-    <!-- Node 2 (Gray, Active) -->
-    <circle class="sem-muted-fill sem-muted-stroke" cx="166" cy="56" r="17" stroke-width="2" />
-    <text x="166" y="61" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v₂</text>
+  <!-- OK-Kante auf Schwarz (v3 -> v5) -->
+  <line class="sem-success-stroke" x1="242" y1="234" x2="274" y2="234" stroke-width="2.5" marker-end="url(#arr-suc)" />
+  <text class="sem-success-text" x="262" y="204" font-size="14.5" font-weight="700" text-anchor="middle">OK</text>
 
-    <!-- Node 3 (Gray, Active) -->
-    <circle class="sem-muted-fill sem-muted-stroke" cx="166" cy="148" r="17" stroke-width="2" />
-    <text x="166" y="153" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v₃</text>
+  <!-- Rote Rückwärtskante: v4 -> v1 -->
+  <line class="sem-danger-stroke" x1="56" y1="212" x2="56" y2="119" stroke-width="2.8" stroke-dasharray="5,3" marker-end="url(#arr-dan)" />
 
-    <!-- Node 4 (Gray, Active) -->
-    <circle class="sem-muted-fill sem-muted-stroke" cx="42" cy="148" r="17" stroke-width="2" />
-    <text x="42" y="153" font-family="'Segoe UI', Arial, sans-serif" font-size="13px" font-weight="bold" fill="#ffffff" text-anchor="middle">v₄</text>
+  <!-- Entzerrtes Badge für Rückwärtskante -->
+  <rect class="sem-danger" x="72" y="146" width="136" height="32" rx="6" stroke-width="1.4" />
+  <text class="sem-danger-text" x="140" y="167" font-size="14.5" font-weight="700" text-anchor="middle">Rückwärtskante!</text>
 
-    <!-- Unvisited White Node -->
-    <circle class="sem-card sem-muted-stroke" cx="233" cy="102" r="17" stroke-width="2" />
-    <text class="sem-muted-text" x="233" y="106" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5px" font-weight="bold" text-anchor="middle">Neu</text>
-    <text class="sem-muted-text" x="233" y="137" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5px" text-anchor="middle">Weiß (Neu)</text>
+  <!-- Graue Stack-Knoten (helleres Mittelgrau) -->
+  <circle class="sem-card-fill sem-neutral-stroke" cx="56" cy="90" r="21" stroke-width="2" />
+  <text class="sem-neutral-text" x="56" y="95" font-size="15" font-weight="700" text-anchor="middle">v₁</text>
 
-    <!-- Forward Edges (v1 -> v2 -> v3 -> v4, plus v2 -> Neu) -->
-    <line class="sem-muted-stroke" x1="59" y1="56" x2="144" y2="56" stroke-width="2.2" marker-end="url(#arr-mut)" />
-    <line class="sem-muted-stroke" x1="166" y1="73" x2="166" y2="126" stroke-width="2.2" marker-end="url(#arr-mut)" />
-    <line class="sem-muted-stroke" x1="149" y1="148" x2="64" y2="148" stroke-width="2.2" marker-end="url(#arr-mut)" />
-    <line class="sem-muted-stroke" x1="180" y1="66" x2="215" y2="90" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arr-mut)" />
+  <circle class="sem-card-fill sem-neutral-stroke" cx="220" cy="90" r="21" stroke-width="2" />
+  <text class="sem-neutral-text" x="220" y="95" font-size="15" font-weight="700" text-anchor="middle">v₂</text>
 
-    <!-- Red Back-Edge from v_4 to v_1 -->
-    <line class="sem-danger-stroke" x1="42" y1="131" x2="42" y2="78" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arr-dan)" />
+  <circle class="sem-card-fill sem-neutral-stroke" cx="220" cy="234" r="21" stroke-width="2" />
+  <text class="sem-neutral-text" x="220" y="239" font-size="15" font-weight="700" text-anchor="middle">v₃</text>
 
-    <!-- Shielded badge for text -->
-    <rect class="sem-danger" x="51" y="90" width="106" height="24" rx="4" stroke-width="1.2" />
-    <text class="sem-danger-text" x="104" y="106" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5px" font-weight="bold" text-anchor="middle">Rückwärtskante!</text>
-  </g>
+  <circle class="sem-card-fill sem-neutral-stroke" cx="56" cy="234" r="21" stroke-width="2" />
+  <text class="sem-neutral-text" x="56" y="239" font-size="15" font-weight="700" text-anchor="middle">v₄</text>
 
-  <!-- Algorithm Legend -->
-  <g transform="translate(10, 220)">
-    <rect class="sem-primary" width="276" height="86" rx="8" stroke-width="1.6" />
-    <text x="138" y="23" class="lbl sem-primary-text">Die 3 Markierungsfarben</text>
-    <text x="138" y="42" class="desc sem-primary-text">1. Weiß: Noch nicht besucht</text>
-    <text x="138" y="59" class="desc sem-primary-text" font-weight="bold">2. Grau: Im aktuellen Rekursionspfad</text>
-    <text x="138" y="76" class="desc sem-primary-text">3. Schwarz: Vollständig abgeschlossen</text>
-  </g>
+  <!-- Weißer Knoten (Neu) -->
+  <circle class="sem-neutral-stroke" cx="302" cy="90" r="21" fill="#ffffff" stroke-width="2" />
+  <text class="sem-neutral-text" x="302" y="95" font-size="15" font-weight="700" text-anchor="middle">v₆</text>
 
-  <!-- Summary Footer -->
-  <rect class="sem-danger" x="10" y="318" width="276" height="64" rx="8" stroke-width="1.6" />
-  <text x="148" y="341" class="lbl sem-danger-text">Zyklen-Bedingung</text>
-  <text x="148" y="364" class="desc sem-danger-text" font-weight="bold">Kante auf grauen Knoten = Zyklus!</text>
+  <!-- Schwarzer Knoten (Abgeschlossen) -->
+  <circle cx="302" cy="234" r="21" fill="#000000" stroke="#000000" stroke-width="2" />
+  <text x="302" y="239" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">v₅</text>
+
+  <!-- Kompakte Kanten-Auswertung unten links -->
+  <text class="sem-danger-text" x="175" y="294" font-size="14.5" font-weight="700" text-anchor="middle">v₄ → v₁ (auf Grau): Schleife!</text>
+  <text class="sem-success-text" x="175" y="322" font-size="14.5" font-weight="700" text-anchor="middle">v₃ → v₅ (auf Schwarz): OK!</text>
+  <text class="sem-muted-text" x="175" y="348" font-size="14.5" text-anchor="middle">v₂ → v₆ (auf Weiß): offen</text>
+
+  <!-- Rechts oben: Legende der 3 Markierungsfarben -->
+  <rect class="sem-primary" x="354" y="12" width="206" height="202" rx="10" stroke-width="1.6" />
+  <text class="sem-primary-text" x="457" y="40" font-size="15.5" font-weight="700" text-anchor="middle">Die 3 DFS-Farben</text>
+
+  <circle class="sem-neutral-stroke" cx="376" cy="76" r="11" fill="#ffffff" stroke-width="1.8" />
+  <text class="sem-primary-text" x="396" y="81" font-size="14.5" text-anchor="start">1. Weiß: Unbesucht</text>
+
+  <circle class="sem-card-fill sem-neutral-stroke" cx="376" cy="124" r="11" stroke-width="1.8" />
+  <text class="sem-primary-text" x="396" y="129" font-size="14.5" font-weight="700" text-anchor="start">2. Grau: Im Stack</text>
+
+  <circle cx="376" cy="172" r="11" fill="#000000" stroke="#000000" stroke-width="1.8" />
+  <text class="sem-primary-text" x="396" y="177" font-size="14.5" text-anchor="start">3. Schwarz: Fertig</text>
+
+  <!-- Rechts unten: Zyklen-Bedingung -->
+  <rect class="sem-danger" x="354" y="230" width="206" height="138" rx="10" stroke-width="1.6" />
+  <text class="sem-danger-text" x="457" y="264" font-size="15.5" font-weight="700" text-anchor="middle">Zyklen-Bedingung</text>
+  <text class="sem-danger-text" x="457" y="298" font-size="14.5" font-weight="700" text-anchor="middle">Kante → Grau = Zyklus!</text>
+  <text class="sem-danger-text" x="457" y="330" font-size="14.5" text-anchor="middle">Kante → Schwarz = OK</text>
 </svg>
