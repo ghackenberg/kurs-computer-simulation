@@ -40,8 +40,9 @@ Dieser Abschnitt umfasst die folgenden Inhalte:
 ### Basisklasse `Block`: Vollständiger Rahmenvertrag in C#
 
 <style scoped>
-pre { font-size: 0.60em; line-height: 1.14; padding: 8px 12px; margin: 0; }
-li { font-size: 0.90em; margin-bottom: 4px; }
+pre { font-size: 0.60em; line-height: 1.16; padding: 8px 12px; margin: 0; }
+p { font-size: 0.88em; margin-bottom: 8px; }
+li { font-size: 0.84em; line-height: 1.24; margin-bottom: 4px; }
 </style>
 
 <div class="columns top">

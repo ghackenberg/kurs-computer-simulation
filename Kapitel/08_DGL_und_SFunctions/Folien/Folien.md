@@ -125,7 +125,7 @@ Bei bewegten Systemen steckt Energie im **Zustandsvektor** $\mathbf{x}(t)$:
 Feder-Masse-Dämpfer ($m = 1\,\mathrm{kg},\; k = 100\,\mathrm{N/m},\; d$): $m\ddot{y} + d\dot{y} + k y = F(t)$:
 
 <div class="columns top">
-<div class="three">
+<div class="two">
 
 ![](./Diagramme/Feder_Masse_Zustandsraum.svg)
 
@@ -137,6 +137,7 @@ Feder-Masse-Dämpfer ($m = 1\,\mathrm{kg},\; k = 100\,\mathrm{N/m},\; d$): $m\dd
    $$\dot{x}_1 = x_2$$
    $$\dot{x}_2 = \frac{1}{m}\big(F(t) - d x_2 - k x_1\big)$$
 3. **LTI-Ausblick:** Für **Lineare zeitinvariante Systeme (LTI)** folgt $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}F(t)$ ([Anhang A](./Folien_Anhang_A_Euler_Analyse_und_Oszillator.md)).
+4. **Systemmatrix:** $\mathbf{A}$ bündelt $-k/m$ und $-d/m$ kompakt für die Lösung.
 
 </div>
 </div>
@@ -279,7 +280,7 @@ Dieser Abschnitt umfasst die folgenden Inhalte:
 <div class="three">
 
 <style scoped>
-pre code { font-size: 0.72em; line-height: 1.22; }
+pre { font-size: 0.66em; line-height: 1.18; }
 </style>
 
 ```csharp
@@ -289,7 +290,7 @@ public abstract class Block { // volle Klasse in Anhang B
     public virtual void CalculateDerivatives(double t, double[] x, double[] u, double[] dx) { }
 }
 ```
-- **Vertrag:** `InitializeStates` lädt Startzustand `x`; `CalculateOutputs` (`y`) & `CalculateDerivatives` (`dx`) lesen nur `t, x, u` ohne Zustand zu ändern.
+- **Vertrag:** `InitializeStates` setzt `x`; `CalculateOutputs` (`y`) & `CalculateDerivatives` (`dx`) werten `t, x, u` rein lesend aus.
 - **Übung (`ISFunction`):** `SFunctionSimulation` nutzt analog `ComputeOutputs` & `ComputeDerivatives`.
 
 </div>
@@ -300,7 +301,7 @@ public abstract class Block { // volle Klasse in Anhang B
 </div>
 </div>
 
-> **Goldene Regel:** Blöcke kennen einander nicht — Ausgangs- und Ableitungsberechnung verändern niemals Zustände `x`!
+> **Goldene Regel:** Blöcke kennen einander nicht — Ausgänge und Ableitungen verändern niemals Zustände `x`!
 
 ---
 
@@ -463,8 +464,7 @@ Ermitteln Sie $h_{\max}$ via Dahlquist ($|1+z|\le 1$ für Euler; für RK4 reell 
 ### Auflösung: Stabilitätsgrenzen & Steifigkeits-Diagnose
 
 <style scoped>
-table { font-size: 0.88em; line-height: 1.25; }
-p, blockquote { margin: 8px 0; }
+table { font-size: 0.92em; line-height: 1.34; }
 </style>
 
 Vergleich der maximal zulässigen Zeitschrittweiten $h_{\max}$ nach Dahlquist:
@@ -475,7 +475,7 @@ Vergleich der maximal zulässigen Zeitschrittweiten $h_{\max}$ nach Dahlquist:
 | **2. Ankerkreis** | $\lambda_{\text{el}} = -R_A/L_A = -40\,\mathrm{s}^{-1}$ | $\frac{2}{40} = \mathbf{50\,\mathrm{ms}}$ | $\frac{2{,}785}{40} \approx \mathbf{69{,}6\,\mathrm{ms}}$ | Vorlage nutzt sicher $h = 0{,}5\,\mathrm{ms}$ |
 | **3. Diodennetz** | $\lambda = -10\,000\,\mathrm{s}^{-1}$ | $0{,}2\,\mathrm{ms}$ | $\approx \mathbf{0{,}28\,\mathrm{ms}}$ | Implizit (A-stabil) entkoppelt $h$ von $|\lambda|_{\max}$ |
 
-- **Solver-Wahl bei Steifigkeit:** Explizite Verfahren scheitern an stark negativen Eigenwerten — nur **A-stabile implizite Verfahren** erlauben praxisnahe Schrittweiten.
+- **Solver-Wahl:** Explizite Verfahren scheitern an stark negativen $\lambda$ — nur **A-stabile implizite** erlauben große $h$.
 
 > **Steifigkeit (Stiffness):** Liegen schnelle ($T_{\text{el}} = L_A / R_A = 25\,\text{ms}$) und langsame Zeitkonstanten weit auseinander, limitiert stets $|\lambda|_{\max}$ den expliziten Zeitschritt.
 
@@ -495,13 +495,7 @@ Dieser Abschnitt umfasst die folgenden Inhalte:
 
 ### Physikalisches Modell: Vom DC-Servomotor zur $\text{PT}_1$-Strecke
 
-<style scoped>
-p { margin: 4px 0; font-size: 0.90em; }
-img { max-height: 365px; }
-blockquote { margin: 8px 0 0 0; }
-</style>
-
-Vollmodell ($4$ Zustände mit $L = 0{,}05\,\mathrm{H}$, $T_e = L/R \ll T_m$, Gegen-**Elektromotorische Kraft (EMK)** $u_{\text{ind}} = k_e \omega$, $M_m = k_m i$, $M_{\text{fric}} = d\omega$, $M_L$) vs. $\text{PT}_1$-Näherung ($L \approx 0 \implies u = R i + u_R + u_L + k_e \omega$, $J\dot{\omega} = M_m - M_{\text{fric}} - M_L$, $K_S$, $\theta = \int \omega\,\mathrm{d}t$):
+Vollmodell ($4$ Zustände, $L = 0{,}05\,\mathrm{H}$, $T_e = L/R \ll T_m$, **Elektromotorische Kraft (EMK)** $u_{\text{ind}} = k_e\omega$) vs. $\text{PT}_1$ ($u = R i + u_R + u_L + k_e\omega$, $J\dot{\omega} = k_m i - d\omega - M_L = M_m - M_{\text{fric}} - M_L$, $K_S$, $\theta = \int\omega\,\mathrm{d}t$):
 
 ![](./Diagramme/DC_Motor_Ersatzschaltbild.svg)
 
@@ -512,23 +506,20 @@ Vollmodell ($4$ Zustände mit $L = 0{,}05\,\mathrm{H}$, $T_e = L/R \ll T_m$, Geg
 ### Regelkreis, Windup & Anti-Windup Clamping in C#
 
 <style scoped>
-p { margin: 4px 0 8px 0; font-size: 0.92em; }
-pre { font-size: 0.72em; line-height: 1.2; padding: 8px 12px; margin: 6px 0; }
-li { font-size: 0.90em; }
-blockquote { margin: 8px 0 0 0; }
+pre { font-size: 0.70em; line-height: 1.28; }
 </style>
 
-Bei $e(t) = w(t) - \theta(t)$ klebt $u = \operatorname{clamp}(u_{\text{raw}}, -u_{\max}, +u_{\max})$ am Anschlag — solange der Motor anläuft, lädt sich $x_I$ ohne Schutz wie ein Stausee auf (**+60,13 %** statt **+2,37 %** Überschwinger):
+Bei $e(t) = w(t) - \theta(t)$ klebt $u = \operatorname{clamp}(u_{\text{raw}}, -u_{\max}, +u_{\max})$ am Anschlag — $x_I$ läuft ohne Schutz über (**+60,13 %** statt **+2,37 %** Überschwinger):
 
 <div class="columns top">
-<div class="three">
+<div class="two">
 
 ![](./Diagramme/Blockschaltbild_DCServo.svg)
 
 </div>
 <div class="two">
 
-$$\dot{x}_I = \begin{cases} 0, & |u_{\text{raw}}| \ge u_{\max} \land e \cdot u_{\text{raw}} > 0 \\ e, & \text{sonst} \end{cases}$$
+$$\dot{x}_I = 0 \;\text{ bei }\; |u_{\text{raw}}| \ge u_{\max} \land e \cdot u_{\text{raw}} > 0 \quad (\text{sonst } e)$$
 
 ```csharp
 // PidController / DCMotorWithAntiWindup
@@ -538,12 +529,12 @@ bool isSaturated = (uRaw > UMax) || (uRaw < UMin);
 double dxi_dt = (AntiWindupEnabled && isSaturated
     && (e * uRaw) > 0.0) ? 0.0 : e;
 ```
-- `uRaw` (`Kp, Ki, Kd, xi, eDot` bzw. $K_p e + x_I - K_d \omega$), `uA` (`[UMin, UMax]`), `dxi_dt` bei `AntiWindupEnabled` stoppen, bei $e \cdot u_{\text{raw}} < 0$ freigeben ([Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md)).
+- `uRaw` ($K_p, K_i, K_d, x_I, \dot{e}$), `uA` (`[UMin, UMax]`), `dxi_dt` bei `AntiWindupEnabled` einfrieren ($e \cdot u_{\text{raw}} > 0$), bei Vorzeichenwechsel ($e \cdot u_{\text{raw}} < 0$) sofort freigeben ([Anhang C](./Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md)).
 
 </div>
 </div>
 
-> **Kernregel:** Integrator nur bei Sättigung **und** Gleichsinn ($e \cdot u_{\text{raw}} > 0$) einfrieren — bei Vorzeichenwechsel sofort wieder freigeben!
+> **Kernregel:** Integrator bei Sättigung ($e \cdot u_{\text{raw}} > 0$) einfrieren — sonst sofort freigeben!
 
 ---
 
