@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 390" width="570" height="390">
+  <desc>Algebraische Schleife Mechanik Added Mass D != 0 F_Antrieb F_Netto F_Zusatz m_Zusatz F_Widerstand v_k a m c</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -36,6 +37,14 @@
     <linearGradient id="grad-sem-card" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" />
       <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="grad-sem-neutral-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
     </linearGradient>
     <!-- @svg-palette-defs:end -->
     <marker id="arr-dan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -75,52 +84,68 @@
       .sem-card-stroke { stroke: #cbd5e1; }
       .sem-card-fill { fill: #cbd5e1; }
       .sem-card-text { fill: #1e293b; }
+      .sem-neutral { fill: url(#grad-sem-neutral); stroke: #334155; }
+      .sem-neutral-bg { fill: url(#grad-sem-neutral); stroke: none; }
+      .sem-neutral-stroke { stroke: #334155; }
+      .sem-neutral-fill { fill: url(#grad-sem-neutral-fill); }
+      .sem-neutral-text { fill: #0f172a; }
       /* @svg-palette:end */
     text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
   </style>
 
   <!-- OBEN: Algebraische Schleife (Added Mass) -->
-  <rect class="sem-danger" x="-34" y="14" width="552" height="176" rx="10" stroke-width="2" />
-  <text class="sem-danger-text" x="242" y="40" font-size="15.5" font-weight="700" text-anchor="middle">1. Algebraische Schleife (Added Mass, D != 0)</text>
+  <rect class="sem-danger" x="-34" y="10" width="552" height="192" rx="10" stroke-width="2" />
+  <text class="sem-danger-text" x="242" y="34" font-size="14.5" font-weight="700" text-anchor="middle">1. Algebraische Schleife (Added Mass, D ≠ 0 / DirectFeedThrough)</text>
 
-  <rect class="sem-card" x="-20" y="54" width="132" height="54" rx="7" stroke-width="1.6" />
-  <text class="sem-primary-text" x="46" y="86" font-size="14.5" font-weight="700" text-anchor="middle">F_Antrieb</text>
+  <!-- Quelle F_Antrieb speist F_Netto (+) -->
+  <rect class="sem-card" x="-22" y="48" width="114" height="52" rx="7" stroke-width="1.6" />
+  <text class="sem-primary-text" x="35" y="79" font-size="14" font-weight="700" text-anchor="middle">F<tspan font-size="12.5" dy="2.5">Antrieb</tspan></text>
 
-  <line class="sem-primary-stroke" x1="112" y1="81" x2="148" y2="81" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <line class="sem-primary-stroke" x1="92" y1="74" x2="128" y2="74" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <text class="sem-neutral-text" x="116" y="64" font-size="13.5" font-weight="700" text-anchor="middle">+</text>
 
-  <rect class="sem-card" x="154" y="54" width="136" height="54" rx="7" stroke-width="1.6" />
-  <text class="sem-danger-text" x="222" y="86" font-size="14.5" font-weight="700" text-anchor="middle">F_Netto</text>
+  <!-- Summationsblock F_Netto = F_Antrieb - F_Zusatz -->
+  <rect class="sem-card" x="134" y="48" width="186" height="52" rx="7" stroke-width="1.6" />
+  <text class="sem-danger-text" x="227" y="79" font-size="13.5" font-weight="700" text-anchor="middle">F<tspan font-size="12.5" dy="2">Netto</tspan><tspan dy="-2"> = F</tspan><tspan font-size="12.5" dy="2">Antr</tspan><tspan dy="-2"> − F</tspan><tspan font-size="12.5" dy="2">Zusatz</tspan></text>
 
-  <line class="sem-danger-stroke" x1="290" y1="81" x2="334" y2="81" stroke-width="2.4" marker-end="url(#arr-dan)" />
+  <line class="sem-danger-stroke" x1="320" y1="74" x2="352" y2="74" stroke-width="2.4" marker-end="url(#arr-dan)" />
 
-  <rect class="sem-card" x="340" y="54" width="164" height="54" rx="7" stroke-width="1.6" />
-  <text class="sem-danger-text" x="422" y="86" font-size="14.5" font-weight="700" text-anchor="middle">a = F_Netto / m</text>
+  <rect class="sem-card" x="358" y="48" width="146" height="52" rx="7" stroke-width="1.6" />
+  <text class="sem-danger-text" x="431" y="79" font-size="14" font-weight="700" text-anchor="middle">a = F<tspan font-size="12.5" dy="2">Netto</tspan><tspan dy="-2"> / m</tspan></text>
 
-  <!-- Feedback Zusatzmasse -->
-  <path class="sem-danger-stroke" d="M 422 108 L 422 146 L 348 146" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
-  <rect class="sem-card" x="98" y="124" width="244" height="44" rx="6" stroke-width="1.6" />
-  <text class="sem-danger-text" x="220" y="152" font-size="14.5" font-weight="700" text-anchor="middle">F_Zusatz = m_Zusatz · a (iterativ!)</text>
-  <path class="sem-danger-stroke" d="M 98 146 L 46 146 L 46 114" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
+  <!-- Feedback Zusatzmasse zurück IN F_Netto (mit -) -->
+  <path class="sem-danger-stroke" d="M 431 100 L 431 138 L 382 138" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
+  <rect class="sem-card" x="158" y="116" width="218" height="44" rx="6" stroke-width="1.6" />
+  <text class="sem-danger-text" x="267" y="143" font-size="13.5" font-weight="700" text-anchor="middle">F<tspan font-size="12.5" dy="2">Zusatz</tspan><tspan dy="-2"> = m</tspan><tspan font-size="12.5" dy="2">Zusatz</tspan><tspan dy="-2"> · a (iterativ)</tspan></text>
+  <path class="sem-danger-stroke" d="M 158 138 L 194 138 L 194 106" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
+  <line class="sem-danger-stroke" x1="158" y1="138" x2="122" y2="138" stroke-width="0" />
+  <path class="sem-danger-stroke" d="M 158 138 L 146 138 L 146 106" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
+  <text class="sem-danger-text" x="134" y="122" font-size="15" font-weight="700" text-anchor="middle">−</text>
+
+  <!-- Zahlenbeispiel -->
+  <text class="sem-danger-text" x="242" y="186" font-size="13" font-weight="700" text-anchor="middle">Beispiel: m = 10 kg, m<tspan font-size="12.5" dy="2">Zusatz</tspan><tspan dy="-2"> = 5 kg, F</tspan><tspan font-size="12.5" dy="2">Antrieb</tspan><tspan dy="-2"> = 15 N ⇒ a = 1 m/s²</tspan></text>
 
   <!-- UNTEN: Zulässige Schleife (Widerstand über 1/s) -->
-  <rect class="sem-success" x="-34" y="206" width="552" height="160" rx="10" stroke-width="2" />
-  <text class="sem-success-text" x="242" y="232" font-size="15.5" font-weight="700" text-anchor="middle">2. Kausale Schleife (Strömungswiderstand über 1/s)</text>
+  <rect class="sem-success" x="-34" y="216" width="552" height="164" rx="10" stroke-width="2" />
+  <text class="sem-success-text" x="242" y="242" font-size="15" font-weight="700" text-anchor="middle">2. Kausale Schleife (Strömungswiderstand über 1/s)</text>
 
-  <rect class="sem-card" x="-20" y="246" width="110" height="50" rx="7" stroke-width="1.6" />
-  <text class="sem-success-text" x="35" y="276" font-size="14.5" font-weight="700" text-anchor="middle">a</text>
+  <rect class="sem-card" x="-22" y="256" width="188" height="52" rx="7" stroke-width="1.6" />
+  <text class="sem-success-text" x="72" y="287" font-size="13.5" font-weight="700" text-anchor="middle">a = (F<tspan font-size="12.5" dy="2">Antr</tspan><tspan dy="-2"> − F</tspan><tspan font-size="12.5" dy="2">Wid</tspan><tspan dy="-2">) / m</tspan></text>
 
-  <line class="sem-success-stroke" x1="90" y1="271" x2="146" y2="271" stroke-width="2.4" marker-end="url(#arr-suc)" />
+  <line class="sem-success-stroke" x1="166" y1="282" x2="196" y2="282" stroke-width="2.4" marker-end="url(#arr-suc)" />
 
-  <rect class="sem-warning" x="152" y="246" width="144" height="50" rx="7" stroke-width="2" />
-  <text class="sem-warning-text" x="224" y="276" font-size="15" font-weight="700" text-anchor="middle">1/s (Speicher)</text>
+  <rect class="sem-warning" x="202" y="256" width="136" height="52" rx="7" stroke-width="2" />
+  <text class="sem-warning-text" x="270" y="287" font-size="14.5" font-weight="700" text-anchor="middle">1/s (Speicher)</text>
 
-  <line class="sem-success-stroke" x1="296" y1="271" x2="356" y2="271" stroke-width="2.4" marker-end="url(#arr-suc)" />
+  <line class="sem-success-stroke" x1="338" y1="282" x2="366" y2="282" stroke-width="2.4" marker-end="url(#arr-suc)" />
 
-  <rect class="sem-card" x="362" y="246" width="142" height="50" rx="7" stroke-width="1.6" />
-  <text class="sem-success-text" x="433" y="276" font-size="14.5" font-weight="700" text-anchor="middle">v(t)</text>
+  <rect class="sem-card" x="372" y="256" width="132" height="52" rx="7" stroke-width="1.6" />
+  <text class="sem-success-text" x="438" y="279" font-size="14" font-weight="700" text-anchor="middle">v(tₖ) bekannt</text>
+  <text class="sem-success-text" x="438" y="299" font-size="12.5" text-anchor="middle">(aus 1/s-Zustand)</text>
 
-  <path class="sem-success-stroke" d="M 433 296 L 433 332 L 348 332" fill="none" stroke-width="2.4" marker-end="url(#arr-suc)" />
-  <rect class="sem-card" x="108" y="310" width="234" height="44" rx="6" stroke-width="1.6" />
-  <text class="sem-success-text" x="225" y="338" font-size="14.5" font-weight="700" text-anchor="middle">F_Widerstand = c · v^2 (bekannt)</text>
-  <path class="sem-success-stroke" d="M 108 332 L 35 332 L 35 302" fill="none" stroke-width="2.4" marker-end="url(#arr-suc)" />
+  <path class="sem-success-stroke" d="M 438 308 L 438 344 L 366 344" fill="none" stroke-width="2.4" marker-end="url(#arr-suc)" />
+  <rect class="sem-card" x="148" y="322" width="212" height="44" rx="6" stroke-width="1.6" />
+  <text class="sem-success-text" x="254" y="349" font-size="13.5" font-weight="700" text-anchor="middle">F<tspan font-size="12.5" dy="2">Widerstand</tspan><tspan dy="-2"> = c · v² (bekannt)</tspan></text>
+  <path class="sem-success-stroke" d="M 148 344 L 72 344 L 72 314" fill="none" stroke-width="2.4" marker-end="url(#arr-suc)" />
+  <text class="sem-success-text" x="58" y="334" font-size="15" font-weight="700" text-anchor="middle">−</text>
 </svg>

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <desc>EulerExplicitLoopSolver Master Slave guess_0 guess_1 alpha LearningRate y</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -89,40 +90,40 @@
     text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
   </style>
 
-  <!-- Oben: Vererbung & Master/Slave Datenstrukturen -->
-  <rect class="sem-primary" x="-34" y="14" width="552" height="146" rx="10" stroke-width="2" />
-  <text class="sem-primary-text" x="242" y="42" font-size="15.5" font-weight="700" text-anchor="middle">EulerExplicitLoopSolver (Master / Slave)</text>
+  <!-- Oben: Master/Slave Prinzip & Datenstrukturen -->
+  <rect class="sem-primary" x="-34" y="12" width="552" height="148" rx="10" stroke-width="2" />
+  <text class="sem-primary-text" x="242" y="38" font-size="15.5" font-weight="700" text-anchor="middle">EulerExplicitLoopSolver: Schleife per Master/Slave aufbrechen</text>
 
-  <rect class="sem-card" x="-20" y="56" width="256" height="88" rx="7" stroke-width="1.5" />
-  <text class="sem-primary-text" x="108" y="82" font-size="15" font-weight="700" text-anchor="middle">Anker-Ports:</text>
-  <text class="sem-card-text" x="108" y="106" font-size="15" text-anchor="middle">InputGuessMasterFlags</text>
-  <text class="sem-card-text" x="108" y="130" font-size="15" text-anchor="middle">SlaveFlags &amp; Values</text>
+  <rect class="sem-card" x="-20" y="50" width="256" height="96" rx="7" stroke-width="1.5" />
+  <text class="sem-primary-text" x="108" y="74" font-size="14.5" font-weight="700" text-anchor="middle">Master: liefert Schätzwert</text>
+  <text class="sem-card-text" x="108" y="98" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">InputGuessMasterFlags</text>
+  <text class="sem-card-text" x="108" y="120" font-size="13.5" text-anchor="middle">bricht Zyklus mit guess auf</text>
 
-  <rect class="sem-card" x="248" y="56" width="256" height="88" rx="7" stroke-width="1.5" />
-  <text class="sem-warning-text" x="376" y="82" font-size="15" font-weight="700" text-anchor="middle">Relaxation:</text>
-  <text class="sem-card-text" x="376" y="106" font-size="15" text-anchor="middle">AlgebraicLoopErrorThreshold</text>
-  <text class="sem-card-text" x="376" y="130" font-size="15" text-anchor="middle">LearningRate α = 0,1</text>
+  <rect class="sem-card" x="248" y="50" width="256" height="96" rx="7" stroke-width="1.5" />
+  <text class="sem-warning-text" x="376" y="74" font-size="14.5" font-weight="700" text-anchor="middle">Slave: prüft Konvergenz</text>
+  <text class="sem-card-text" x="376" y="98" font-size="13.5" font-family="Consolas, monospace" text-anchor="middle">SlaveFlags |new − guess| &lt; ε</text>
+  <text class="sem-card-text" x="376" y="120" font-size="13.5" text-anchor="middle">Relaxation α = 0,1 (Threshold)</text>
 
-  <!-- Unten: Fixpunkt-Iteration Ablauf & Zahlenbeispiel -->
+  <!-- Unten: Fixpunkt-Iteration Ablauf & korrigiertes Zahlenbeispiel -->
   <rect class="sem-info" x="-34" y="176" width="552" height="190" rx="10" stroke-width="1.8" />
-  <text class="sem-info-text" x="242" y="204" font-size="15.5" font-weight="700" text-anchor="middle">Gedämpfte Fixpunktiteration: y = 1 - y</text>
+  <text class="sem-info-text" x="242" y="204" font-size="15.5" font-weight="700" text-anchor="middle">Gedämpfte Fixpunktiteration:  y = 1 − y</text>
 
-  <rect class="sem-card" x="-18" y="220" width="150" height="72" rx="7" stroke-width="1.5" />
-  <text class="sem-card-text" x="57" y="246" font-size="15" font-weight="700" text-anchor="middle">1. Startwert</text>
-  <text class="sem-info-text" x="57" y="274" font-size="15" font-weight="700" text-anchor="middle">guess = 0</text>
+  <rect class="sem-card" x="-18" y="220" width="144" height="72" rx="7" stroke-width="1.5" />
+  <text class="sem-card-text" x="54" y="246" font-size="15" font-weight="700" text-anchor="middle">1. Startwert</text>
+  <text class="sem-info-text" x="54" y="274" font-size="15" font-weight="700" text-anchor="middle">guess₀ = 0</text>
 
-  <line class="sem-primary-stroke" x1="132" y1="256" x2="164" y2="256" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <line class="sem-primary-stroke" x1="126" y1="256" x2="152" y2="256" stroke-width="2.4" marker-end="url(#arr-pri)" />
 
-  <rect class="sem-card" x="170" y="220" width="166" height="72" rx="7" stroke-width="1.5" />
-  <text class="sem-card-text" x="253" y="246" font-size="15" font-weight="700" text-anchor="middle">2. Auswerten</text>
-  <text class="sem-info-text" x="253" y="274" font-size="15" font-weight="700" text-anchor="middle">new = 1 - guess</text>
+  <rect class="sem-card" x="158" y="220" width="166" height="72" rx="7" stroke-width="1.5" />
+  <text class="sem-card-text" x="241" y="246" font-size="15" font-weight="700" text-anchor="middle">2. Auswerten</text>
+  <text class="sem-info-text" x="241" y="274" font-size="15" font-weight="700" text-anchor="middle">new = 1 − 0 = 1</text>
 
-  <line class="sem-success-stroke" x1="336" y1="256" x2="368" y2="256" stroke-width="2.4" marker-end="url(#arr-suc)" />
+  <line class="sem-success-stroke" x1="324" y1="256" x2="350" y2="256" stroke-width="2.4" marker-end="url(#arr-suc)" />
 
-  <rect class="sem-success" x="374" y="220" width="130" height="72" rx="7" stroke-width="1.8" />
-  <text class="sem-success-text" x="439" y="246" font-size="15" font-weight="700" text-anchor="middle">3. Dämpfen</text>
-  <text class="sem-success-text" x="439" y="274" font-size="15" font-weight="700" text-anchor="middle">α=0,1 → 0,5</text>
+  <rect class="sem-success" x="356" y="220" width="148" height="72" rx="7" stroke-width="1.8" />
+  <text class="sem-success-text" x="430" y="246" font-size="15" font-weight="700" text-anchor="middle">3. Dämpfen</text>
+  <text class="sem-success-text" x="430" y="274" font-size="15" font-weight="700" text-anchor="middle">⇒ 1. Schritt: 0,1</text>
 
   <rect class="sem-card" x="-18" y="308" width="522" height="44" rx="6" stroke-width="1.4" />
-  <text class="sem-neutral-text" x="243" y="336" font-size="15" font-weight="700" text-anchor="middle">guess += 0.1 * (new_value - guess)  ⇒  y = 0,5</text>
+  <text class="sem-neutral-text" x="243" y="336" font-size="14.5" font-weight="700" text-anchor="middle">guess += 0,1 · (new − guess):  0,1 → 0,18 → … → y* = 0,5</text>
 </svg>

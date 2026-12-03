@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <desc>Feder Masse Daempfer Zustandsraum x_1 x_2 y F m d k A B</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -119,61 +120,75 @@
   </style>
 
   <!-- Linkes Panel: Physikalisches Feder-Masse-Dämpfer-System -->
-  <rect class="sem-card" x="-34" y="14" width="224" height="352" rx="10" stroke-width="1.8" />
-  <text class="sem-neutral-text" x="78" y="40" font-size="16" font-weight="700" text-anchor="middle">Physik (2. Ordnung)</text>
+  <rect class="sem-card" x="-34" y="14" width="218" height="352" rx="10" stroke-width="1.8" />
+  <text class="sem-neutral-text" x="75" y="40" font-size="16" font-weight="700" text-anchor="middle">Physik (2. Ordnung)</text>
 
-  <rect class="sem-neutral-fill" x="-4" y="54" width="164" height="10" rx="2" />
+  <rect class="sem-neutral-fill" x="-4" y="54" width="158" height="10" rx="2" />
 
   <!-- Feder k links -->
   <path class="sem-success-stroke" d="M 38 64 L 38 78 L 24 86 L 52 96 L 24 106 L 52 116 L 24 126 L 38 134 L 38 148" fill="none" stroke-width="2.6" />
-  <text class="sem-success-text" x="-10" y="110" font-size="15.5" font-weight="700" text-anchor="middle">k</text>
+  <text class="sem-success-text" x="-2" y="103" font-size="15.5" font-weight="700" text-anchor="middle">k</text>
+  <text class="sem-success-text" x="-2" y="121" font-size="13" font-weight="600" text-anchor="middle">100 N/m</text>
 
   <!-- Dämpfer d rechts -->
-  <line class="sem-info-stroke" x1="118" y1="64" x2="118" y2="94" stroke-width="2.4" />
-  <path class="sem-info-stroke" d="M 104 94 L 104 124 L 132 124 L 132 94" fill="none" stroke-width="2.4" />
-  <line class="sem-info-stroke" x1="108" y1="108" x2="128" y2="108" stroke-width="3" />
-  <line class="sem-info-stroke" x1="118" y1="124" x2="118" y2="148" stroke-width="2.4" />
-  <text class="sem-info-text" x="154" y="110" font-size="15.5" font-weight="700" text-anchor="middle">d</text>
+  <line class="sem-info-stroke" x1="114" y1="64" x2="114" y2="94" stroke-width="2.4" />
+  <path class="sem-info-stroke" d="M 100 94 L 100 124 L 128 124 L 128 94" fill="none" stroke-width="2.4" />
+  <line class="sem-info-stroke" x1="104" y1="108" x2="124" y2="108" stroke-width="3" />
+  <line class="sem-info-stroke" x1="114" y1="124" x2="114" y2="148" stroke-width="2.4" />
+  <text class="sem-info-text" x="148" y="110" font-size="15.5" font-weight="700" text-anchor="middle">d</text>
 
   <!-- Masse m -->
-  <rect class="sem-primary" x="16" y="148" width="124" height="62" rx="8" stroke-width="2" />
-  <text class="sem-primary-text" x="78" y="176" font-size="16" font-weight="700" text-anchor="middle">Masse m</text>
-  <text class="sem-primary-text" x="78" y="198" font-size="15" text-anchor="middle">m = 1 kg</text>
+  <rect class="sem-primary" x="14" y="148" width="122" height="62" rx="8" stroke-width="2" />
+  <text class="sem-primary-text" x="75" y="176" font-size="16" font-weight="700" text-anchor="middle">Masse m</text>
+  <text class="sem-primary-text" x="75" y="198" font-size="15" text-anchor="middle">m = 1 kg</text>
 
   <!-- Auslenkung y(t) -->
-  <line class="sem-neutral-stroke" x1="156" y1="148" x2="156" y2="218" stroke-width="2.2" marker-end="url(#arr-neu)" />
-  <text class="sem-neutral-text" x="172" y="186" font-size="15" font-weight="700" text-anchor="middle">y</text>
+  <line class="sem-neutral-stroke" x1="152" y1="148" x2="152" y2="218" stroke-width="2.2" marker-end="url(#arr-neu)" />
+  <text class="sem-neutral-text" x="168" y="186" font-size="15" font-weight="700" text-anchor="middle">y</text>
 
   <!-- Kraft F(t) -->
-  <line class="sem-danger-stroke" x1="78" y1="210" x2="78" y2="268" stroke-width="3" marker-end="url(#arr-dan)" />
-  <text class="sem-danger-text" x="106" y="250" font-size="15" font-weight="700" text-anchor="start">F(t)</text>
+  <line class="sem-danger-stroke" x1="75" y1="210" x2="75" y2="268" stroke-width="3" marker-end="url(#arr-dan)" />
+  <text class="sem-danger-text" x="102" y="250" font-size="15" font-weight="700" text-anchor="start">F(t)</text>
 
   <!-- DGL 2. Ordnung unten links -->
-  <rect class="sem-muted" x="-24" y="288" width="204" height="62" rx="6" stroke-width="1.4" />
-  <text class="sem-muted-text" x="78" y="313" font-size="15" font-weight="700" text-anchor="middle">Bewegungsgleichung:</text>
-  <text class="sem-neutral-text" x="78" y="336" font-size="15" font-weight="700" text-anchor="middle">m·y'' + d·y' + k·y = F</text>
+  <rect class="sem-muted" x="-24" y="288" width="198" height="62" rx="6" stroke-width="1.4" />
+  <text class="sem-muted-text" x="75" y="313" font-size="14.5" font-weight="700" text-anchor="middle">Bewegungsgleichung:</text>
+  <text class="sem-neutral-text" x="75" y="337" font-size="15" font-weight="700" text-anchor="middle">m·y&#x0308; + d·y&#x0307; + k·y = F(t)</text>
 
   <!-- Pfeil Links -> Rechts -->
-  <line class="sem-primary-stroke" x1="190" y1="184" x2="210" y2="184" stroke-width="3" marker-end="url(#arr-pri)" />
+  <line class="sem-primary-stroke" x1="184" y1="184" x2="208" y2="184" stroke-width="3" marker-end="url(#arr-pri)" />
 
   <!-- Rechtes Panel: 2 Zustände 1. Ordnung -->
-  <rect class="sem-primary" x="216" y="14" width="302" height="352" rx="10" stroke-width="2" />
-  <text class="sem-primary-text" x="367" y="42" font-size="16" font-weight="700" text-anchor="middle">Zustandsraum (2 × 1. Ord.)</text>
+  <rect class="sem-primary" x="214" y="14" width="304" height="352" rx="10" stroke-width="2" />
+  <text class="sem-primary-text" x="366" y="42" font-size="16" font-weight="700" text-anchor="middle">Zustandsraum (2 × 1. Ord.)</text>
 
-  <!-- Zustand 1: x_1 -->
-  <rect class="sem-success" x="228" y="60" width="278" height="78" rx="8" stroke-width="1.8" />
-  <text class="sem-success-text" x="367" y="88" font-size="15.5" font-weight="700" text-anchor="middle">1. x_1(t) = y(t)   (Ort)</text>
-  <text class="sem-success-text" x="367" y="118" font-size="15.5" font-weight="700" text-anchor="middle">x_1' = x_2</text>
+  <!-- Zustand 1: x₁ -->
+  <rect class="sem-success" x="226" y="58" width="280" height="72" rx="8" stroke-width="1.8" />
+  <text class="sem-success-text" x="366" y="84" font-size="15.5" font-weight="700" text-anchor="middle">1. x₁(t) = y(t)   (Ort)</text>
+  <text class="sem-success-text" x="366" y="113" font-size="15.5" font-weight="700" text-anchor="middle">x&#x0307;₁ = x₂</text>
 
-  <!-- Zustand 2: x_2 -->
-  <rect class="sem-warning" x="228" y="154" width="278" height="86" rx="8" stroke-width="1.8" />
-  <text class="sem-warning-text" x="367" y="182" font-size="15.5" font-weight="700" text-anchor="middle">2. x_2(t) = v(t)   (Tempo)</text>
-  <text class="sem-warning-text" x="367" y="210" font-size="15" font-weight="700" text-anchor="middle">x_2' = (F - d·x_2 - k·x_1) / m</text>
-  <text class="sem-warning-text" x="367" y="232" font-size="14.5" text-anchor="middle">aus Kraft / Masse</text>
+  <!-- Zustand 2: x₂ -->
+  <rect class="sem-warning" x="226" y="144" width="280" height="78" rx="8" stroke-width="1.8" />
+  <text class="sem-warning-text" x="366" y="170" font-size="15.5" font-weight="700" text-anchor="middle">2. x₂(t) = v(t)   (Tempo)</text>
+  <text class="sem-warning-text" x="366" y="201" font-size="15" font-weight="700" text-anchor="middle">x&#x0307;₂ = (F − d·x₂ − k·x₁) / m</text>
 
-  <!-- Matrixform unten rechts -->
-  <rect class="sem-card" x="228" y="256" width="278" height="94" rx="8" stroke-width="1.5" />
-  <text class="sem-card-text" x="367" y="282" font-size="15" font-weight="700" text-anchor="middle">LTI:  x' = A·x + B·F</text>
-  <text class="sem-primary-text" x="367" y="308" font-size="15" font-family="Consolas, monospace" font-weight="700" text-anchor="middle">A = [[0,1],[-k/m,-d/m]]</text>
-  <text class="sem-primary-text" x="367" y="332" font-size="15" font-family="Consolas, monospace" font-weight="700" text-anchor="middle">B = [0, 1/m]^T  (k=100)</text>
+  <!-- Matrixform unten rechts mit echten 2x2-Matrixklammern -->
+  <rect class="sem-card" x="226" y="236" width="280" height="114" rx="8" stroke-width="1.5" />
+  <text class="sem-card-text" x="366" y="260" font-size="15" font-weight="700" text-anchor="middle">LTI-Form:  x&#x0307; = A·x + B·F</text>
+
+  <!-- A = [ ... ] -->
+  <text class="sem-primary-text" x="242" y="310" font-size="15" font-weight="700" text-anchor="start">A =</text>
+  <path class="sem-primary-stroke" d="M 278 278 L 272 278 L 272 332 L 278 332" fill="none" stroke-width="2" />
+  <text class="sem-primary-text" x="302" y="298" font-size="14.5" font-weight="700" text-anchor="middle">0</text>
+  <text class="sem-primary-text" x="358" y="298" font-size="14.5" font-weight="700" text-anchor="middle">1</text>
+  <text class="sem-primary-text" x="302" y="324" font-size="14.5" font-weight="700" text-anchor="middle">−k/m</text>
+  <text class="sem-primary-text" x="358" y="324" font-size="14.5" font-weight="700" text-anchor="middle">−d/m</text>
+  <path class="sem-primary-stroke" d="M 384 278 L 390 278 L 390 332 L 384 332" fill="none" stroke-width="2" />
+
+  <!-- B = [ 0 ; 1/m ] -->
+  <text class="sem-primary-text" x="408" y="310" font-size="15" font-weight="700" text-anchor="start">B =</text>
+  <path class="sem-primary-stroke" d="M 444 278 L 438 278 L 438 332 L 444 332" fill="none" stroke-width="2" />
+  <text class="sem-primary-text" x="466" y="298" font-size="14.5" font-weight="700" text-anchor="middle">0</text>
+  <text class="sem-primary-text" x="466" y="324" font-size="14.5" font-weight="700" text-anchor="middle">1/m</text>
+  <path class="sem-primary-stroke" d="M 488 278 L 494 278 L 494 332 L 488 332" fill="none" stroke-width="2" />
 </svg>

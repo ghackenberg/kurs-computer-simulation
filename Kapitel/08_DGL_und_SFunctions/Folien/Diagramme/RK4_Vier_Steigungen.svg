@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <desc>RK4 vier Steigungen k_1 k_2 k_3 k_4 t_k x_k x_{k+1}</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -125,63 +126,66 @@
   </style>
 
   <!-- Achsen -->
-  <line class="sem-neutral-stroke" x1="20" y1="262" x2="496" y2="262" stroke-width="2.2" marker-end="url(#arr-axis)" />
+  <line class="sem-neutral-stroke" x1="20" y1="262" x2="500" y2="262" stroke-width="2.2" marker-end="url(#arr-axis)" />
   <line class="sem-neutral-stroke" x1="34" y1="272" x2="34" y2="20" stroke-width="2.2" marker-end="url(#arr-axis)" />
-  <text class="sem-neutral-text" x="498" y="286" font-size="15" font-weight="700" text-anchor="end">t</text>
+  <text class="sem-neutral-text" x="514" y="286" font-size="14.5" font-weight="700" text-anchor="end">Zeit t</text>
   <text class="sem-neutral-text" x="-8" y="144" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(-90 -8 144)">Zustand x</text>
 
   <!-- Zeitraster: t_k, t_k + h/2, t_k + h -->
   <line class="sem-muted-stroke" x1="88" y1="210" x2="88" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
-  <line class="sem-muted-stroke" x1="262" y1="232" x2="262" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
-  <line class="sem-muted-stroke" x1="436" y1="196" x2="436" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
+  <line class="sem-muted-stroke" x1="262" y1="121" x2="262" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
+  <line class="sem-muted-stroke" x1="436" y1="72" x2="436" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
 
-  <text class="sem-neutral-text" x="88" y="286" font-size="15" font-weight="700" text-anchor="middle">t_k</text>
-  <text class="sem-neutral-text" x="262" y="286" font-size="15" font-weight="700" text-anchor="middle">t_k + h/2</text>
-  <text class="sem-neutral-text" x="436" y="286" font-size="15" font-weight="700" text-anchor="middle">t_k + h</text>
+  <text class="sem-neutral-text" x="88" y="286" font-size="15" font-weight="700" text-anchor="middle">t<tspan font-size="12.5" dy="3">k</tspan></text>
+  <text class="sem-neutral-text" x="262" y="286" font-size="15" font-weight="700" text-anchor="middle">t<tspan font-size="12.5" dy="3">k</tspan><tspan dy="-3"> + h/2</tspan></text>
+  <text class="sem-neutral-text" x="436" y="286" font-size="15" font-weight="700" text-anchor="middle">t<tspan font-size="12.5" dy="3">k</tspan><tspan dy="-3"> + h</tspan></text>
 
-  <!-- Exakte Kurve -->
-  <path class="sem-neutral-stroke" d="M 88 210 C 180 120 310 92 436 122" fill="none" stroke-width="2.5" stroke-dasharray="5,4" />
+  <!-- Exakte Kurve (x' = 2,0 - 1,1x + 0,2t, x(0) = 0,2) -->
+  <path class="sem-neutral-stroke" d="M 88 210 C 204 150.7 320 118.8 436 95" fill="none" stroke-width="2.5" stroke-dasharray="5,4" />
+  <text class="sem-neutral-text" x="356" y="136" font-size="14" font-weight="700" text-anchor="middle">Exakt x(t)</text>
 
-  <!-- k_1 am Start (t_k, x_k) -->
-  <line class="sem-info-stroke" x1="88" y1="210" x2="255" y2="86" stroke-width="2.2" stroke-dasharray="5,3" />
-  <line class="sem-info-stroke" x1="88" y1="210" x2="152" y2="162" stroke-width="3" marker-end="url(#arr-inf)" />
+  <!-- 1. k₁ am Start (88, 210), Steigung m = -0.5115 -> Schritt nach Mitte 1 (262, 121) -->
+  <line class="sem-info-stroke" x1="88" y1="210" x2="255" y2="124.6" stroke-width="2.2" stroke-dasharray="5,3" />
+  <line class="sem-info-stroke" x1="88" y1="210" x2="152" y2="177.3" stroke-width="3" marker-end="url(#arr-inf)" />
   <circle class="sem-info-fill sem-info-stroke" cx="88" cy="210" r="6" stroke-width="1.5" />
-  <text class="sem-info-text" x="128" y="146" font-size="15" font-weight="700" text-anchor="middle">k_1 (Start)</text>
+  <text class="sem-info-text" x="118" y="160" font-size="15" font-weight="700" text-anchor="middle">k₁ (Start)</text>
 
-  <!-- k_2 am 1. Mittelpunkt -->
-  <circle class="sem-warning-fill sem-warning-stroke" cx="262" cy="81" r="6" stroke-width="1.5" />
-  <line class="sem-warning-stroke" x1="224" y1="74" x2="306" y2="90" stroke-width="3" marker-end="url(#arr-war)" />
-  <text class="sem-warning-text" x="262" y="54" font-size="15" font-weight="700" text-anchor="middle">k_2 (Mitte 1)</text>
+  <!-- 2. k₂ am 1. Mittelpunkt (262, 121), Steigung m = -0.2586 -> parallel zu Schritt nach (262, 165) -->
+  <circle class="sem-warning-fill sem-warning-stroke" cx="262" cy="121" r="6" stroke-width="1.5" />
+  <line class="sem-warning-stroke" x1="220" y1="131.9" x2="304" y2="110.1" stroke-width="3" marker-end="url(#arr-war)" />
+  <text class="sem-warning-text" x="262" y="96" font-size="15" font-weight="700" text-anchor="middle">k₂ (Mitte 1)</text>
 
-  <!-- k_3 am korrigierten Mittelpunkt -->
-  <line class="sem-warning-stroke" x1="88" y1="210" x2="254" y2="146" stroke-width="1.8" stroke-dasharray="3,3" />
-  <circle class="sem-accent-fill sem-accent-stroke" cx="262" cy="143" r="6" stroke-width="1.5" />
-  <line class="sem-accent-stroke" x1="222" y1="150" x2="304" y2="136" stroke-width="3" marker-end="url(#arr-acc)" />
-  <text class="sem-accent-text" x="262" y="218" font-size="15" font-weight="700" text-anchor="middle">k_3 (Mitte 2)</text>
+  <!-- 3. k₃ am korrigierten Mittelpunkt (262, 165), Schritt parallel zu Pfeil(k₂) (m = -0.2586) -->
+  <line class="sem-warning-stroke" x1="88" y1="210" x2="254" y2="167.1" stroke-width="2" stroke-dasharray="3,3" />
+  <circle class="sem-accent-fill sem-accent-stroke" cx="262" cy="165" r="6" stroke-width="1.5" />
+  <!-- Pfeil(k₃) an (262, 165) mit Steigung m = -0.3977 -> parallel zu Schritt nach (436, 71.6) -->
+  <line class="sem-accent-stroke" x1="220" y1="181.7" x2="304" y2="148.3" stroke-width="3" marker-end="url(#arr-acc)" />
+  <text class="sem-accent-text" x="272" y="206" font-size="15" font-weight="700" text-anchor="start">k₃ (Mitte 2)</text>
 
-  <!-- k_4 am Intervallende -->
-  <line class="sem-accent-stroke" x1="88" y1="210" x2="428" y2="146" stroke-width="1.8" stroke-dasharray="3,3" />
-  <circle class="sem-primary-fill sem-primary-stroke" cx="436" cy="144" r="6" stroke-width="1.5" />
-  <line class="sem-primary-stroke" x1="396" y1="138" x2="476" y2="152" stroke-width="3" marker-end="url(#arr-pri)" />
-  <text class="sem-primary-text" x="436" y="184" font-size="15" font-weight="700" text-anchor="middle">k_4 (Ende)</text>
+  <!-- 4. k₄ am Intervallende (436, 71.6), Schritt ab (88, 210) parallel zu Pfeil(k₃) (m = -0.3977) -->
+  <line class="sem-accent-stroke" x1="88" y1="210" x2="428" y2="74.8" stroke-width="2" stroke-dasharray="3,3" />
+  <circle class="sem-primary-fill sem-primary-stroke" cx="436" cy="71.6" r="6" stroke-width="1.5" />
+  <!-- Pfeil(k₄) an (436, 71.6), Steigung m = -0.131 -->
+  <line class="sem-primary-stroke" x1="394" y1="77.1" x2="478" y2="66.1" stroke-width="3" marker-end="url(#arr-pri)" />
+  <text class="sem-primary-text" x="436" y="50" font-size="15" font-weight="700" text-anchor="middle">k₄ (Ende)</text>
 
   <!-- RK4 Gesamtpunkt -->
-  <circle class="sem-success-fill sem-success-stroke" cx="436" cy="122" r="7" stroke-width="2" />
-  <text class="sem-success-text" x="436" y="102" font-size="15" font-weight="700" text-anchor="middle">x_{k+1}</text>
+  <circle class="sem-success-fill sem-success-stroke" cx="436" cy="96.5" r="7" stroke-width="2" />
+  <text class="sem-success-text" x="454" y="106" font-size="15" font-weight="700" text-anchor="start">x<tspan font-size="12.5" dy="3">k+1</tspan></text>
 
   <!-- Simpson-Gewichtungsbalken unten (1 : 2 : 2 : 1) -->
   <rect class="sem-card" x="-30" y="300" width="546" height="68" rx="8" stroke-width="1.5" />
-  <text class="sem-neutral-text" x="243" y="324" font-size="15" font-weight="700" text-anchor="middle">x_{k+1} = x_k + (h/6)·(k_1 + 2·k_2 + 2·k_3 + k_4)</text>
+  <text class="sem-neutral-text" x="243" y="324" font-size="15" font-weight="700" text-anchor="middle">x<tspan font-size="12.5" dy="3">k+1</tspan><tspan dy="-3"> = x</tspan><tspan font-size="12.5" dy="3">k</tspan><tspan dy="-3"> + (h/6)·(k₁ + 2·k₂ + 2·k₃ + k₄)</tspan></text>
 
   <rect class="sem-info" x="-16" y="335" width="90" height="25" rx="5" stroke-width="1.4" />
-  <text class="sem-info-text" x="29" y="353" font-size="15" font-weight="700" text-anchor="middle">1/6 k_1</text>
+  <text class="sem-info-text" x="29" y="353" font-size="15" font-weight="700" text-anchor="middle">1/6 k₁</text>
 
   <rect class="sem-warning" x="80" y="335" width="158" height="25" rx="5" stroke-width="1.4" />
-  <text class="sem-warning-text" x="159" y="353" font-size="15" font-weight="700" text-anchor="middle">2/6 k_2 (2×)</text>
+  <text class="sem-warning-text" x="159" y="353" font-size="15" font-weight="700" text-anchor="middle">2/6 k₂ (2×)</text>
 
   <rect class="sem-accent" x="244" y="335" width="158" height="25" rx="5" stroke-width="1.4" />
-  <text class="sem-accent-text" x="323" y="353" font-size="15" font-weight="700" text-anchor="middle">2/6 k_3 (2×)</text>
+  <text class="sem-accent-text" x="323" y="353" font-size="15" font-weight="700" text-anchor="middle">2/6 k₃ (2×)</text>
 
   <rect class="sem-primary" x="408" y="335" width="94" height="25" rx="5" stroke-width="1.4" />
-  <text class="sem-primary-text" x="455" y="353" font-size="15" font-weight="700" text-anchor="middle">1/6 k_4</text>
+  <text class="sem-primary-text" x="455" y="353" font-size="15" font-weight="700" text-anchor="middle">1/6 k₄</text>
 </svg>

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+  <desc>Impliziter Euler mit x_k, x_{k+1}, t_k, t_{k+1}, x(t_k), x(t_{k+1}) und Ziel-Tangente</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -98,8 +99,8 @@
   <!-- Ticks & vertikale Hilfslinien -->
   <line class="sem-neutral-stroke" x1="140" y1="316" x2="140" y2="328" stroke-width="2" />
   <line class="sem-neutral-stroke" x1="376" y1="316" x2="376" y2="328" stroke-width="2" />
-  <text class="sem-neutral-text" x="140" y="352" font-size="15.5" font-weight="700" text-anchor="middle">t_k</text>
-  <text class="sem-neutral-text" x="376" y="352" font-size="15.5" font-weight="700" text-anchor="middle">t_{k+1}</text>
+  <text class="sem-neutral-text" x="140" y="352" font-size="15.5" font-weight="700" text-anchor="middle">t<tspan font-size="13" dy="3">k</tspan></text>
+  <text class="sem-neutral-text" x="376" y="352" font-size="15.5" font-weight="700" text-anchor="middle">t<tspan font-size="13" dy="3">k+1</tspan></text>
 
   <line class="sem-muted-stroke" x1="140" y1="204" x2="140" y2="316" stroke-width="1.5" stroke-dasharray="4,4" />
   <line class="sem-muted-stroke" x1="376" y1="158" x2="376" y2="316" stroke-width="1.5" stroke-dasharray="4,4" />
@@ -112,10 +113,10 @@
   <path class="sem-primary-stroke" d="M 88 228 Q 114 210 140 194" fill="none" stroke-width="2.5" stroke-dasharray="5,4" />
   <path class="sem-primary-stroke" d="M 140 194 C 218 148 310 128 376 152 C 414 166 445 184 470 202" fill="none" stroke-width="3" />
 
-  <!-- Tangente bei t_{k+1} (f(t_{k+1}, x_{k+1})) parallel zum Schritt -->
-  <line class="sem-danger-stroke" x1="312" y1="133" x2="436" y2="170" stroke-width="2.5" />
+  <!-- Ziel-Tangente EXAKT am Zielpunkt (t_{k+1}, x_{k+1}) = (376, 265) mit gleicher Steigung 71/236 = 0,30085 -->
+  <line class="sem-danger-stroke" x1="306" y1="243.9" x2="446" y2="286.1" stroke-width="2.8" stroke-dasharray="6,3" />
 
-  <!-- Impliziter Euler-Schritt (parallel zur Zielsteigung) -->
+  <!-- Impliziter Euler-Schritt von (140, 194) nach (376, 265), parallel zur Zielsteigung -->
   <line class="sem-success-stroke" x1="140" y1="194" x2="366" y2="262" stroke-width="2.8" marker-end="url(#arr-step)" />
 
   <!-- Knotenpunkte -->
@@ -124,19 +125,19 @@
   <circle class="sem-success-fill sem-success-stroke" cx="376" cy="265" r="6.5" stroke-width="1.5" />
 
   <!-- Punkt- & Kurvenbeschriftungen -->
-  <text class="sem-primary-text" x="122" y="182" font-size="15" font-weight="700" text-anchor="end">x(t_k)</text>
-  <text class="sem-primary-text" x="394" y="144" font-size="15" font-weight="700" text-anchor="start">x(t_{k+1})</text>
-  <text class="sem-success-text" x="394" y="270" font-size="15.5" font-weight="700" text-anchor="start">x_{k+1}</text>
+  <text class="sem-primary-text" x="122" y="182" font-size="15" font-weight="700" text-anchor="end">x(t<tspan font-size="12.5" dy="3">k</tspan><tspan dy="-3">)</tspan></text>
+  <text class="sem-primary-text" x="394" y="144" font-size="15" font-weight="700" text-anchor="start">x(t<tspan font-size="12.5" dy="3">k+1</tspan><tspan dy="-3">)</tspan></text>
+  <text class="sem-success-text" x="388" y="258" font-size="15.5" font-weight="700" text-anchor="start">x<tspan font-size="13" dy="3">k+1</tspan></text>
 
-  <text class="sem-danger-text" x="330" y="114" font-size="15" font-weight="700" text-anchor="middle">Steigung bei t_{k+1}</text>
-  <text class="sem-primary-text" x="242" y="136" font-size="15" font-weight="700" text-anchor="middle">Exakt x(t)</text>
+  <text class="sem-danger-text" x="454" y="226" font-size="14" font-weight="700" text-anchor="middle">Steigung f(t<tspan font-size="12.5" dy="2.5">k+1</tspan><tspan dy="-2.5">, x</tspan><tspan font-size="12.5" dy="2.5">k+1</tspan><tspan dy="-2.5">)</tspan></text>
+  <text class="sem-primary-text" x="256" y="132" font-size="15" font-weight="700" text-anchor="middle">Exakt x(t)</text>
 
   <!-- Kompakte Legende oben links -->
-  <rect class="sem-card" x="56" y="14" width="286" height="84" rx="7" stroke-width="1.4" />
+  <rect class="sem-card" x="56" y="14" width="296" height="84" rx="7" stroke-width="1.4" />
   <line class="sem-primary-stroke" x1="68" y1="34" x2="98" y2="34" stroke-width="3" />
   <text class="sem-primary-text" x="108" y="39" font-size="15" font-weight="700">Exakte Lösung x(t)</text>
   <line class="sem-success-stroke" x1="68" y1="56" x2="98" y2="56" stroke-width="2.8" />
-  <text class="sem-success-text" x="108" y="61" font-size="15" font-weight="700">Impliziter Schritt (x_{k+1})</text>
-  <line class="sem-danger-stroke" x1="68" y1="78" x2="98" y2="78" stroke-width="2.5" />
-  <text class="sem-danger-text" x="108" y="83" font-size="15" font-weight="700">Tangente am Ziel (t_{k+1})</text>
+  <text class="sem-success-text" x="108" y="61" font-size="15" font-weight="700">Impliziter Schritt (x<tspan font-size="12.5" dy="3">k+1</tspan><tspan dy="-3">)</tspan></text>
+  <line class="sem-danger-stroke" x1="68" y1="78" x2="98" y2="78" stroke-width="2.8" stroke-dasharray="6,3" />
+  <text class="sem-danger-text" x="108" y="83" font-size="15" font-weight="700">Ziel-Tangente bei (t<tspan font-size="12.5" dy="3">k+1</tspan><tspan dy="-3">, x</tspan><tspan font-size="12.5" dy="3">k+1</tspan><tspan dy="-3">)</tspan></text>
 </svg>

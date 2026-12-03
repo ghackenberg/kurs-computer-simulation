@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 390" width="570" height="390">
+  <desc>Algebraische Schleife Praxis V_in V_out R_1 R1 U_T U_R1 I</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -90,61 +91,67 @@
   </style>
 
   <!-- OBEN: Schaltplan Spannungsteiler mit Shockley-Diode -->
-  <rect class="sem-card" x="-34" y="14" width="552" height="142" rx="10" stroke-width="1.6" />
-  <text class="sem-neutral-text" x="242" y="40" font-size="15" font-weight="700" text-anchor="middle">Schaltkreis: Spannungsteiler mit nichtlinearer Diode</text>
+  <rect class="sem-card" x="-34" y="10" width="552" height="162" rx="10" stroke-width="1.6" />
+  <text class="sem-neutral-text" x="242" y="34" font-size="15" font-weight="700" text-anchor="middle">Schaltkreis: Spannungsteiler mit nichtlinearer Diode</text>
 
   <!-- Quelle V_in -->
-  <rect class="sem-primary" x="-16" y="60" width="94" height="58" rx="7" stroke-width="1.8" />
-  <text class="sem-primary-text" x="31" y="85" font-size="14.5" font-weight="700" text-anchor="middle">V_in</text>
-  <text class="sem-primary-text" x="31" y="106" font-size="13" text-anchor="middle">5,0 V</text>
+  <rect class="sem-primary" x="-16" y="54" width="84" height="54" rx="7" stroke-width="1.8" />
+  <text class="sem-primary-text" x="26" y="77" font-size="14.5" font-weight="700" text-anchor="middle">V<tspan font-size="12.5" dy="2.5">in</tspan></text>
+  <text class="sem-primary-text" x="26" y="98" font-size="13" text-anchor="middle">5,0 V</text>
 
-  <line class="sem-primary-stroke" x1="78" y1="89" x2="112" y2="89" stroke-width="2.4" />
-  <!-- Widerstand R_1 -->
-  <rect class="sem-neutral" x="112" y="75" width="76" height="28" rx="4" stroke-width="2" />
-  <text class="sem-neutral-text" x="150" y="94" font-size="14" font-weight="700" text-anchor="middle">R1 (100Ω)</text>
+  <line class="sem-primary-stroke" x1="68" y1="81" x2="102" y2="81" stroke-width="2.4" />
+  <!-- Widerstand R₁ -->
+  <rect class="sem-neutral" x="102" y="67" width="82" height="28" rx="4" stroke-width="2" />
+  <text class="sem-neutral-text" x="143" y="86" font-size="13.5" font-weight="700" text-anchor="middle">R<tspan font-size="12.5" dy="2">1</tspan><tspan dy="-2"> (100 Ω)</tspan></text>
 
-  <line class="sem-primary-stroke" x1="188" y1="89" x2="262" y2="89" stroke-width="2.4" marker-end="url(#arr-pri)" />
-  <text class="sem-primary-text" x="224" y="112" font-size="13.5" font-weight="700" text-anchor="middle">Strom I</text>
+  <line class="sem-primary-stroke" x1="184" y1="81" x2="254" y2="81" stroke-width="2.4" marker-end="url(#arr-pri)" />
+  <text class="sem-primary-text" x="219" y="104" font-size="13" font-weight="700" text-anchor="middle">Strom I</text>
 
   <!-- Knoten V_out -->
-  <circle class="sem-warning-fill sem-warning-stroke" cx="270" cy="89" r="6" stroke-width="1.6" />
-  <text class="sem-warning-text" x="270" y="68" font-size="14.5" font-weight="700" text-anchor="middle">V_out</text>
+  <circle class="sem-warning-fill sem-warning-stroke" cx="262" cy="81" r="6" stroke-width="1.6" />
+  <text class="sem-warning-text" x="262" y="61" font-size="14" font-weight="700" text-anchor="middle">V<tspan font-size="12.5" dy="2.5">out</tspan></text>
 
-  <line class="sem-primary-stroke" x1="276" y1="89" x2="322" y2="89" stroke-width="2.4" />
+  <line class="sem-primary-stroke" x1="268" y1="81" x2="320" y2="81" stroke-width="2.4" />
   <!-- Diode Symbol -->
-  <polygon class="sem-danger" points="322,71 322,107 354,89" stroke-width="2" />
-  <line class="sem-danger-stroke" x1="354" y1="71" x2="354" y2="107" stroke-width="2.6" />
-  <text class="sem-danger-text" x="338" y="128" font-size="13" font-weight="700" text-anchor="middle">Diode (26 mV)</text>
+  <polygon class="sem-danger" points="320,63 320,99 352,81" stroke-width="2" />
+  <line class="sem-danger-stroke" x1="352" y1="63" x2="352" y2="99" stroke-width="2.6" />
+  <text class="sem-danger-text" x="336" y="118" font-size="13" font-weight="700" text-anchor="middle">Diode (U<tspan font-size="12.5" dy="2">T</tspan><tspan dy="-2">: 26 mV)</tspan></text>
 
-  <!-- Masse rechts -->
-  <line class="sem-primary-stroke" x1="354" y1="89" x2="404" y2="89" stroke-width="2.4" />
-  <line class="sem-neutral-stroke" x1="404" y1="71" x2="404" y2="107" stroke-width="2.6" />
-  <line class="sem-neutral-stroke" x1="414" y1="77" x2="414" y2="101" stroke-width="2.2" />
-  <line class="sem-neutral-stroke" x1="424" y1="83" x2="424" y2="95" stroke-width="1.8" />
-  <text class="sem-muted-text" x="466" y="94" font-size="13.5" font-weight="700" text-anchor="middle">GND (0 V)</text>
+  <!-- Klassisches GND-Symbol nach unten gerichtet -->
+  <line class="sem-primary-stroke" x1="352" y1="81" x2="438" y2="81" stroke-width="2.4" />
+  <line class="sem-neutral-stroke" x1="438" y1="81" x2="438" y2="104" stroke-width="2.4" />
+  <line class="sem-neutral-stroke" x1="420" y1="104" x2="456" y2="104" stroke-width="2.6" />
+  <line class="sem-neutral-stroke" x1="426" y1="112" x2="450" y2="112" stroke-width="2.2" />
+  <line class="sem-neutral-stroke" x1="432" y1="120" x2="444" y2="120" stroke-width="1.8" />
+  <text class="sem-muted-text" x="438" y="138" font-size="13" font-weight="700" text-anchor="middle">GND (0 V)</text>
 
-  <!-- UNTEN: Geschlossener algebraischer Signalzyklus -->
-  <rect class="sem-danger" x="-34" y="176" width="552" height="190" rx="10" stroke-width="2" />
-  <text class="sem-danger-text" x="242" y="204" font-size="15.5" font-weight="700" text-anchor="middle">Algebraische Schleife ohne Integrator (DirectFeedThrough = true)</text>
+  <!-- Arbeitspunkt-Box -->
+  <text class="sem-primary-text" x="210" y="158" font-size="13" font-weight="700" text-anchor="middle">Arbeitspunkt: V<tspan font-size="12.5" dy="2">in</tspan><tspan dy="-2"> = 5 V, R</tspan><tspan font-size="12.5" dy="2">1</tspan><tspan dy="-2"> = 100 Ω ⇒ V</tspan><tspan font-size="12.5" dy="2">out</tspan><tspan dy="-2"> ≈ 0,7 V, I ≈ 43 mA</tspan></text>
 
-  <rect class="sem-card" x="-14" y="222" width="160" height="72" rx="7" stroke-width="1.6" />
-  <text class="sem-card-text" x="66" y="249" font-size="14" font-weight="700" text-anchor="middle">Maschenregel</text>
-  <text class="sem-primary-text" x="66" y="275" font-size="13.5" font-weight="700" text-anchor="middle">V_out = V_in - R1·I</text>
+  <!-- UNTEN: Geschlossener algebraischer Signalzyklus (ohne Doppelmultiplikation!) -->
+  <rect class="sem-danger" x="-34" y="186" width="552" height="194" rx="10" stroke-width="2" />
+  <text class="sem-danger-text" x="242" y="212" font-size="15" font-weight="700" text-anchor="middle">Algebraische Schleife ohne Integrator (DirectFeedThrough = true)</text>
 
-  <line class="sem-danger-stroke" x1="146" y1="258" x2="188" y2="258" stroke-width="2.6" marker-end="url(#arr-dan)" />
-  <text class="sem-danger-text" x="167" y="244" font-size="13" font-weight="700" text-anchor="middle">V_out</text>
+  <rect class="sem-card" x="-16" y="228" width="166" height="72" rx="7" stroke-width="1.6" />
+  <text class="sem-card-text" x="67" y="254" font-size="14" font-weight="700" text-anchor="middle">Maschenregel</text>
+  <text class="sem-primary-text" x="67" y="280" font-size="13.5" font-weight="700" text-anchor="middle">V<tspan font-size="12.5" dy="2">out</tspan><tspan dy="-2">: V</tspan><tspan font-size="12.5" dy="2">in</tspan><tspan dy="-2"> − U</tspan><tspan font-size="12.5" dy="2">R1</tspan></text>
 
-  <rect class="sem-card" x="194" y="222" width="164" height="72" rx="7" stroke-width="1.6" />
-  <text class="sem-card-text" x="276" y="249" font-size="14" font-weight="700" text-anchor="middle">Shockley-Diode</text>
-  <text class="sem-danger-text" x="276" y="275" font-size="13.5" font-weight="700" text-anchor="middle">I = f(V_out)</text>
+  <line class="sem-danger-stroke" x1="150" y1="264" x2="188" y2="264" stroke-width="2.6" marker-end="url(#arr-dan)" />
+  <text class="sem-danger-text" x="169" y="250" font-size="13" font-weight="700" text-anchor="middle">V<tspan font-size="12.5" dy="2">out</tspan></text>
 
-  <line class="sem-danger-stroke" x1="358" y1="258" x2="394" y2="258" stroke-width="2.6" marker-end="url(#arr-dan)" />
+  <rect class="sem-card" x="194" y="228" width="150" height="72" rx="7" stroke-width="1.6" />
+  <text class="sem-card-text" x="269" y="254" font-size="14" font-weight="700" text-anchor="middle">Shockley-Diode</text>
+  <text class="sem-danger-text" x="269" y="280" font-size="13.5" font-weight="700" text-anchor="middle">I = f(V<tspan font-size="12.5" dy="2">out</tspan><tspan dy="-2">)</tspan></text>
 
-  <rect class="sem-card" x="400" y="222" width="102" height="72" rx="7" stroke-width="1.6" />
-  <text class="sem-card-text" x="451" y="249" font-size="14" font-weight="700" text-anchor="middle">Spannung</text>
-  <text class="sem-danger-text" x="451" y="275" font-size="13.5" font-weight="700" text-anchor="middle">I · R1</text>
+  <line class="sem-danger-stroke" x1="344" y1="264" x2="378" y2="264" stroke-width="2.6" marker-end="url(#arr-dan)" />
+  <text class="sem-danger-text" x="361" y="250" font-size="13" font-weight="700" text-anchor="middle">I</text>
 
-  <!-- Rückführung unten -->
-  <path class="sem-danger-stroke" d="M 451 294 L 451 334 L 66 334 L 66 300" fill="none" stroke-width="2.6" marker-end="url(#arr-dan)" />
-  <text class="sem-danger-text" x="258" y="355" font-size="13.5" font-weight="700" text-anchor="middle">Rückkopplung im selben Zeitschritt ⇒ iterative Lösung nötig!</text>
+  <rect class="sem-card" x="384" y="228" width="118" height="72" rx="7" stroke-width="1.6" />
+  <text class="sem-card-text" x="443" y="254" font-size="14" font-weight="700" text-anchor="middle">Spannung R<tspan font-size="12.5" dy="2">1</tspan></text>
+  <text class="sem-danger-text" x="443" y="280" font-size="13.5" font-weight="700" text-anchor="middle">U<tspan font-size="12.5" dy="2">R1</tspan><tspan dy="-2">: I · R</tspan><tspan font-size="12.5" dy="2">1</tspan></text>
+
+  <!-- Rückführung unten mit Signalbeschriftung U_R1 -->
+  <path class="sem-danger-stroke" d="M 443 300 L 443 340 L 67 340 L 67 306" fill="none" stroke-width="2.6" marker-end="url(#arr-dan)" />
+  <text class="sem-danger-text" x="255" y="330" font-size="13" font-weight="700" text-anchor="middle">Rückkopplung U<tspan font-size="12.5" dy="2">R1</tspan><tspan dy="-2"> (selber Zeitschritt)</tspan></text>
+  <text class="sem-danger-text" x="255" y="364" font-size="13.5" font-weight="700" text-anchor="middle">Keine 1/s-Entkopplung ⇒ iterative Lösung nötig!</text>
 </svg>

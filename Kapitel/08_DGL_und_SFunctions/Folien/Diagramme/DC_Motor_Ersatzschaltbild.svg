@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400">
+  <desc>DC Motor Ersatzschaltbild u_R u_L u_ind M_m k_m k_e M_fric M_L T_e T_m PT_1 K_S R L J d omega theta i</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -71,6 +72,9 @@
     <marker id="arr-success" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path class="sem-success-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
     </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path class="sem-muted-fill" d="M 0 1.5 L 8 5 L 0 8.5 z" />
+    </marker>
   </defs>
   <style>
     /* @svg-palette:start */
@@ -118,41 +122,39 @@
     text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
   </style>
 
-  <!-- ========================================================================= -->
-  <!-- 1. BEREICH LINKS: ELEKTRISCHER ANKERKREIS                                 -->
-  <!-- ========================================================================= -->
-  <rect class="sem-primary" x="6" y="6" width="338" height="250" rx="8" stroke-width="1.5" />
+  <!-- 1. ELEKTRISCHER ANKERKREIS -->
+  <rect class="sem-primary" x="6" y="6" width="338" height="256" rx="8" stroke-width="1.5" />
   <text class="sem-primary-text" x="175" y="30" font-size="14.5" font-weight="700" text-anchor="middle">1. Elektrischer Ankerkreis (Kirchhoff)</text>
 
-  <!-- Innenfläche Schaltplan -->
-  <rect class="sem-primary-stroke" x="16" y="42" width="318" height="154" rx="6" fill="#ffffff" stroke-width="1.2" />
+  <rect class="sem-primary-stroke" x="16" y="42" width="318" height="158" rx="6" fill="#ffffff" stroke-width="1.2" />
 
   <!-- Eingangsspannung Klemmen & Pfeil -->
   <circle class="sem-primary-stroke" cx="62" cy="96" r="4" fill="#ffffff" stroke-width="2" />
-  <circle class="sem-primary-stroke" cx="62" cy="176" r="4" fill="#ffffff" stroke-width="2" />
-  <line class="sem-danger-stroke" x1="62" y1="166" x2="62" y2="108" stroke-width="2.2" marker-end="url(#arr-danger)" />
-  <text class="sem-danger-text" x="38" y="141" font-size="14" font-weight="700" text-anchor="middle">u(t)</text>
+  <circle class="sem-primary-stroke" cx="62" cy="178" r="4" fill="#ffffff" stroke-width="2" />
+  <line class="sem-danger-stroke" x1="62" y1="168" x2="62" y2="108" stroke-width="2.2" marker-end="url(#arr-danger)" />
+  <text class="sem-danger-text" x="38" y="142" font-size="14" font-weight="700" text-anchor="middle">u(t)</text>
 
   <!-- Strompfeil i(t) -->
   <line class="sem-primary-stroke" x1="66" y1="96" x2="100" y2="96" stroke-width="2.2" />
-  <line class="sem-primary-stroke" x1="72" y1="82" x2="94" y2="82" stroke-width="1.8" marker-end="url(#arr-primary)" />
-  <text class="sem-primary-text" x="83" y="68" font-size="13.5" font-weight="700" text-anchor="middle">i(t)</text>
+  <line class="sem-primary-stroke" x1="70" y1="82" x2="92" y2="82" stroke-width="1.8" marker-end="url(#arr-primary)" />
+  <text class="sem-primary-text" x="81" y="68" font-size="13.5" font-weight="700" text-anchor="middle">i(t)</text>
 
-  <!-- Ankerwiderstand R -->
+  <!-- Ankerwiderstand R + Zählpfeil u_R -->
   <rect class="sem-primary-stroke" x="100" y="88" width="38" height="16" fill="#ffffff" stroke-width="2" />
   <text class="sem-primary-text" x="119" y="72" font-size="14" font-weight="700" text-anchor="middle">R</text>
-  <text class="sem-muted-text" x="118" y="128" font-size="13.5" font-weight="600" text-anchor="middle">u_R=R·i</text>
+  <line class="sem-muted-stroke" x1="100" y1="114" x2="136" y2="114" stroke-width="1.8" marker-end="url(#arr-muted)" />
+  <text class="sem-muted-text" x="118" y="133" font-size="13.5" font-weight="600" text-anchor="middle">u<tspan font-size="11.5" dy="2.5">R</tspan><tspan dy="-2.5"> = R·i</tspan></text>
 
-  <!-- Verbindung R -> L -->
-  <line class="sem-primary-stroke" x1="138" y1="96" x2="156" y2="96" stroke-width="2.2" />
+  <line class="sem-primary-stroke" x1="138" y1="96" x2="158" y2="96" stroke-width="2.2" />
 
-  <!-- Ankerinduktivität L -->
-  <path class="sem-primary-stroke" d="M 156 96 Q 163 78 170 96 Q 177 78 184 96 Q 191 78 198 96" fill="none" stroke-width="2.2" />
-  <text class="sem-primary-text" x="177" y="72" font-size="14" font-weight="700" text-anchor="middle">L</text>
-  <text class="sem-muted-text" x="177" y="150" font-size="13.5" font-weight="600" text-anchor="middle">u_L=L·di/dt</text>
+  <!-- Ankerinduktivität L + Zählpfeil u_L -->
+  <path class="sem-primary-stroke" d="M 158 96 Q 165 78 172 96 Q 179 78 186 96 Q 193 78 200 96" fill="none" stroke-width="2.2" />
+  <text class="sem-primary-text" x="179" y="72" font-size="14" font-weight="700" text-anchor="middle">L</text>
+  <line class="sem-muted-stroke" x1="158" y1="114" x2="198" y2="114" stroke-width="1.8" marker-end="url(#arr-muted)" />
+  <text class="sem-muted-text" x="182" y="154" font-size="13.5" font-weight="600" text-anchor="middle">u<tspan font-size="11.5" dy="2.5">L</tspan><tspan dy="-2.5"> = L·di/dt</tspan></text>
 
   <!-- Verbindung L -> Rotor -->
-  <line class="sem-primary-stroke" x1="198" y1="96" x2="250" y2="96" stroke-width="2.2" />
+  <line class="sem-primary-stroke" x1="200" y1="96" x2="250" y2="96" stroke-width="2.2" />
   <line class="sem-primary-stroke" x1="250" y1="96" x2="250" y2="112" stroke-width="2.2" />
 
   <!-- Rotor / Anker -->
@@ -163,75 +165,64 @@
 
   <!-- Gegen-EMK Pfeil & Label -->
   <line class="sem-success-stroke" x1="280" y1="158" x2="280" y2="116" stroke-width="2.2" marker-end="url(#arr-success)" />
-  <text class="sem-success-text" x="307" y="141" font-size="14" font-weight="700" text-anchor="middle">u_ind</text>
+  <text class="sem-success-text" x="307" y="141" font-size="14" font-weight="700" text-anchor="middle">u<tspan font-size="11.5" dy="2.5">ind</tspan></text>
 
   <!-- Rückleitung unten -->
-  <line class="sem-primary-stroke" x1="250" y1="161" x2="250" y2="176" stroke-width="2.2" />
-  <line class="sem-primary-stroke" x1="250" y1="176" x2="66" y2="176" stroke-width="2.2" />
+  <line class="sem-primary-stroke" x1="250" y1="161" x2="250" y2="178" stroke-width="2.2" />
+  <line class="sem-primary-stroke" x1="250" y1="178" x2="66" y2="178" stroke-width="2.2" />
 
   <!-- Maschenregel Kasten -->
-  <rect class="sem-primary-stroke" x="16" y="204" width="318" height="44" rx="6" fill="#ffffff" stroke-width="1.2" />
-  <text class="sem-primary-text" x="175" y="222" font-size="13.5" font-weight="700" text-anchor="middle">u(t) - u_R - u_L - u_ind = 0</text>
-  <text class="sem-primary-text" x="175" y="241" font-size="13.5" font-weight="600" text-anchor="middle">u(t) = R·i(t) + L·(di/dt) + k_e·ω(t)</text>
+  <rect class="sem-primary-stroke" x="16" y="207" width="318" height="48" rx="6" fill="#ffffff" stroke-width="1.2" />
+  <text class="sem-primary-text" x="175" y="223" font-size="13.5" font-weight="700" text-anchor="middle">u(t) − u<tspan font-size="12.5" dy="2.5">R</tspan><tspan dy="-2.5"> − u</tspan><tspan font-size="12.5" dy="2.5">L</tspan><tspan dy="-2.5"> − u</tspan><tspan font-size="12.5" dy="2.5">ind</tspan><tspan dy="-2.5"> = 0</tspan></text>
+  <text class="sem-primary-text" x="175" y="247" font-size="13.5" font-weight="600" text-anchor="middle">u(t) = R·i(t) + L·(di/dt) + k<tspan font-size="12.5" dy="2.5">e</tspan><tspan dy="-2.5">·ω(t)</tspan></text>
 
-  <!-- ========================================================================= -->
-  <!-- 2. BEREICH MITTE: ELEKTROMECHANISCHE KOPPLUNG                             -->
-  <!-- ========================================================================= -->
-  <rect class="sem-success" x="358" y="6" width="254" height="250" rx="8" stroke-width="1.5" />
+  <!-- 2. ELEKTROMECHANISCHE KOPPLUNG -->
+  <rect class="sem-success" x="358" y="6" width="254" height="256" rx="8" stroke-width="1.5" />
   <text class="sem-success-text" x="485" y="30" font-size="14.5" font-weight="700" text-anchor="middle">2. Elektromech. Kopplung</text>
 
-  <!-- Motormoment -->
-  <rect class="sem-success-stroke" x="370" y="42" width="230" height="70" rx="6" fill="#ffffff" stroke-width="1.3" />
+  <rect class="sem-success-stroke" x="370" y="42" width="230" height="72" rx="6" fill="#ffffff" stroke-width="1.3" />
   <text class="sem-success-text" x="485" y="65" font-size="13.5" font-weight="700" text-anchor="middle">Motormoment (Lorentz):</text>
-  <text class="sem-success-text" x="485" y="95" font-size="14.5" font-weight="700" text-anchor="middle">M_m(t) = k_m · i(t)</text>
+  <text class="sem-success-text" x="485" y="96" font-size="14.5" font-weight="700" text-anchor="middle">Mₘ(t) = kₘ · i(t)</text>
 
-  <!-- Gegen-EMK -->
-  <rect class="sem-success-stroke" x="370" y="122" width="230" height="70" rx="6" fill="#ffffff" stroke-width="1.3" />
-  <text class="sem-success-text" x="485" y="145" font-size="13.5" font-weight="700" text-anchor="middle">Gegen-EMK (Induktion):</text>
-  <text class="sem-success-text" x="485" y="175" font-size="14.5" font-weight="700" text-anchor="middle">u_ind(t) = k_e · ω(t)</text>
+  <rect class="sem-success-stroke" x="370" y="124" width="230" height="74" rx="6" fill="#ffffff" stroke-width="1.3" />
+  <text class="sem-success-text" x="485" y="147" font-size="13.5" font-weight="700" text-anchor="middle">Gegen-EMK (Induktion):</text>
+  <text class="sem-success-text" x="485" y="178" font-size="14.5" font-weight="700" text-anchor="middle">u<tspan font-size="12.5" dy="2.5">ind</tspan><tspan dy="-2.5">(t) = k</tspan><tspan font-size="12.5" dy="2.5">e</tspan><tspan dy="-2.5"> · ω(t)</tspan></text>
 
-  <!-- SI-Symmetrie -->
-  <rect class="sem-warning" x="370" y="204" width="230" height="44" rx="6" stroke-width="1.2" />
-  <text class="sem-warning-text" x="485" y="222" font-size="13.5" font-weight="700" text-anchor="middle">SI-Symmetrie: k_m ≡ k_e</text>
-  <text class="sem-warning-text" x="485" y="241" font-size="13.5" font-weight="600" text-anchor="middle">[N·m/A] ≡ [V·s/rad]</text>
+  <rect class="sem-warning" x="370" y="207" width="230" height="48" rx="6" stroke-width="1.2" />
+  <text class="sem-warning-text" x="485" y="223" font-size="13.5" font-weight="700" text-anchor="middle">SI-Symmetrie: kₘ ≡ k<tspan font-size="12.5" dy="2.5">e</tspan></text>
+  <text class="sem-warning-text" x="485" y="247" font-size="13.5" font-weight="600" text-anchor="middle">[N·m/A] ≡ [V·s/rad]</text>
 
-  <!-- Kopplungspfeile Links <-> Mitte -->
   <line class="sem-success-stroke" x1="338" y1="77" x2="365" y2="77" stroke-width="2.4" marker-end="url(#arr-success)" />
-  <line class="sem-success-stroke" x1="365" y1="157" x2="338" y2="157" stroke-width="2.4" marker-end="url(#arr-success)" />
+  <line class="sem-success-stroke" x1="365" y1="159" x2="338" y2="159" stroke-width="2.4" marker-end="url(#arr-success)" />
 
-  <!-- ========================================================================= -->
-  <!-- 3. BEREICH RECHTS: MECHANISCHER ANTRIEBSSTRANG                            -->
-  <!-- ========================================================================= -->
-  <rect class="sem-warning" x="626" y="6" width="348" height="250" rx="8" stroke-width="1.5" />
+  <!-- 3. MECHANISCHER ANTRIEBSSTRANG -->
+  <rect class="sem-warning" x="626" y="6" width="348" height="256" rx="8" stroke-width="1.5" />
   <text class="sem-warning-text" x="800" y="30" font-size="14.5" font-weight="700" text-anchor="middle">3. Mechanischer Rotor (Drallsatz)</text>
 
-  <!-- Kopplungspfeil Mitte -> Rechts -->
   <line class="sem-success-stroke" x1="605" y1="112" x2="632" y2="112" stroke-width="2.4" marker-end="url(#arr-success)" />
 
-  <!-- Innenfläche Mechanik -->
-  <rect class="sem-warning-stroke" x="636" y="42" width="328" height="154" rx="6" fill="#ffffff" stroke-width="1.2" />
+  <rect class="sem-warning-stroke" x="636" y="42" width="328" height="156" rx="6" fill="#ffffff" stroke-width="1.2" />
 
-  <!-- Welle links + Rotor J + Welle rechts -->
   <line class="sem-neutral-stroke" x1="646" y1="112" x2="696" y2="112" stroke-width="4.5" stroke-linecap="round" />
   <rect class="sem-warning" x="696" y="80" width="56" height="62" rx="6" stroke-width="2" />
   <text class="sem-warning-text" x="724" y="106" font-size="15" font-weight="700" text-anchor="middle">J</text>
   <text class="sem-warning-text" x="724" y="129" font-size="13.5" font-weight="600" text-anchor="middle">kg·m²</text>
   <line class="sem-neutral-stroke" x1="752" y1="112" x2="942" y2="112" stroke-width="4.5" stroke-linecap="round" />
 
-  <!-- Motormoment +M_m -->
+  <!-- Motormoment Mₘ -->
   <path class="sem-success-stroke" d="M 672 86 A 14 14 0 0 1 672 138" fill="none" stroke-width="2.4" marker-end="url(#arr-success)" />
-  <text class="sem-success-text" x="668" y="68" font-size="13.5" font-weight="700" text-anchor="middle">+M_m</text>
+  <text class="sem-success-text" x="668" y="68" font-size="13.5" font-weight="700" text-anchor="middle">Mₘ(t)</text>
 
-  <!-- Lastmoment -M_L -->
+  <!-- Lastmoment M_L (Gegenrichtung zeigt Vorzeichen!) -->
   <path class="sem-danger-stroke" d="M 926 138 A 14 14 0 0 1 926 86" fill="none" stroke-width="2.4" marker-end="url(#arr-danger)" />
-  <text class="sem-danger-text" x="926" y="68" font-size="13.5" font-weight="700" text-anchor="middle">-M_L(t)</text>
+  <text class="sem-danger-text" x="926" y="68" font-size="13.5" font-weight="700" text-anchor="middle">M<tspan font-size="12.5" dy="2.5">L</tspan><tspan dy="-2.5">(t)</tspan></text>
 
   <!-- Viskose Dämpfung d -->
   <line class="sem-warning-stroke" x1="790" y1="112" x2="790" y2="124" stroke-width="2" />
   <rect class="sem-warning-stroke" x="772" y="124" width="36" height="16" fill="#ffffff" stroke-width="1.6" />
   <line class="sem-muted-stroke" x1="790" y1="140" x2="790" y2="152" stroke-width="2" />
   <line class="sem-muted-stroke" x1="776" y1="152" x2="804" y2="152" stroke-width="2.4" />
-  <text class="sem-warning-text" x="790" y="178" font-size="13.5" font-weight="600" text-anchor="middle">M_fric=d·ω</text>
+  <text class="sem-warning-text" x="790" y="178" font-size="13.5" font-weight="600" text-anchor="middle">M<tspan font-size="12.5" dy="2.5">fric</tspan><tspan dy="-2.5"> = d·ω</tspan></text>
 
   <!-- Abtriebszustände -->
   <rect class="sem-warning" x="844" y="128" width="110" height="58" rx="5" stroke-width="1.2" />
@@ -239,33 +230,25 @@
   <text class="sem-warning-text" x="899" y="174" font-size="13.5" font-weight="600" text-anchor="middle">θ(t) = ∫ω dt</text>
 
   <!-- Drallsatz Kasten -->
-  <rect class="sem-warning-stroke" x="636" y="204" width="328" height="44" rx="6" fill="#ffffff" stroke-width="1.2" />
-  <text class="sem-warning-text" x="800" y="222" font-size="13.5" font-weight="700" text-anchor="middle">J·(dω/dt) = M_m - M_fric - M_L</text>
-  <text class="sem-warning-text" x="800" y="241" font-size="13.5" font-weight="600" text-anchor="middle">J·(dω/dt) = k_m·i(t) - d·ω(t) - M_L(t)</text>
+  <rect class="sem-warning-stroke" x="636" y="207" width="328" height="48" rx="6" fill="#ffffff" stroke-width="1.2" />
+  <text class="sem-warning-text" x="800" y="223" font-size="13.5" font-weight="700" text-anchor="middle">J·(dω/dt) = Mₘ − M<tspan font-size="12.5" dy="2.5">fric</tspan><tspan dy="-2.5"> − M</tspan><tspan font-size="12.5" dy="2.5">L</tspan></text>
+  <text class="sem-warning-text" x="800" y="247" font-size="13.5" font-weight="600" text-anchor="middle">J·(dω/dt) = kₘ·i(t) − d·ω(t) − M<tspan font-size="12.5" dy="2.5">L</tspan><tspan dy="-2.5">(t)</tspan></text>
 
-  <!-- ========================================================================= -->
-  <!-- 4. UNTERER BEREICH: QUASISTATIONÄRE NÄHERUNG & PT_1-MODELL                -->
-  <!-- ========================================================================= -->
-  <!-- Unten Links -->
-  <rect class="sem-card" x="6" y="268" width="466" height="126" rx="8" stroke-width="1.4" />
-  <text class="sem-neutral-text" x="239" y="291" font-size="14" font-weight="700" text-anchor="middle">Quasistationäre Stromnäherung (T_e = L/R &lt;&lt; T_m)</text>
-  <text class="sem-muted-text" x="239" y="314" font-size="13.5" font-weight="500" text-anchor="middle">T_e ≈ 0,5 ms &lt;&lt; T_m ≈ 50 ms  ⇒  L ≈ 0 (Blockmodell)</text>
-  <rect class="sem-muted-stroke" x="34" y="325" width="410" height="28" rx="5" fill="#ffffff" stroke-width="1.2" />
-  <text class="sem-neutral-text" x="239" y="344" font-size="14" font-weight="700" text-anchor="middle">i(t) ≈ (u(t) - k_e·ω(t)) / R</text>
-  <text class="sem-info-text" x="239" y="378" font-size="13.5" font-weight="700" text-anchor="middle">J·(dω/dt) = (k_m / R)·(u - k_e·ω) - d·ω - M_L</text>
+  <!-- 4. UNTERER BEREICH (ENTSCHLACKT & K_S STATT K_m) -->
+  <rect class="sem-card" x="6" y="274" width="440" height="118" rx="8" stroke-width="1.4" />
+  <text class="sem-neutral-text" x="226" y="300" font-size="14.5" font-weight="700" text-anchor="middle">Quasistationäre Näherung (T<tspan font-size="12" dy="2.5">e</tspan><tspan dy="-2.5"> = L/R ≪ Tₘ)</tspan></text>
+  <text class="sem-muted-text" x="226" y="328" font-size="14" font-weight="600" text-anchor="middle">T<tspan font-size="12" dy="2.5">e</tspan><tspan dy="-2.5"> ≈ 0,5 ms ≪ Tₘ ≈ 50 ms  ⇒  L ≈ 0 (Blockmodell)</tspan></text>
+  <rect class="sem-muted-stroke" x="26" y="344" width="400" height="34" rx="5" fill="#ffffff" stroke-width="1.2" />
+  <text class="sem-info-text" x="226" y="366" font-size="14" font-weight="700" text-anchor="middle">i(t) ≈ (u − k<tspan font-size="12" dy="2.5">e</tspan><tspan dy="-2.5">·ω) / R   (Vollmodell: 4 Zustände mit L)</tspan></text>
 
-  <!-- Unten Rechts -->
-  <rect class="sem-success" x="486" y="268" width="488" height="126" rx="8" stroke-width="1.4" />
-  <text class="sem-success-text" x="730" y="291" font-size="14" font-weight="700" text-anchor="middle">PT_1-Streckenmodell: T_m·dω/dt + ω = K_m·u</text>
+  <rect class="sem-success" x="460" y="274" width="514" height="118" rx="8" stroke-width="1.4" />
+  <text class="sem-success-text" x="717" y="299" font-size="14.5" font-weight="700" text-anchor="middle">PT₁-Strecke:  dω/dt = −(1/Tₘ)·ω + (K<tspan font-size="12" dy="2.5">S</tspan><tspan dy="-2.5">/Tₘ)·u − (1/J)·M</tspan><tspan font-size="12" dy="2.5">L</tspan></text>
 
-  <rect class="sem-success-stroke" x="500" y="302" width="222" height="46" rx="5" fill="#ffffff" stroke-width="1.2" />
-  <text class="sem-success-text" x="611" y="320" font-size="13.5" font-weight="700" text-anchor="middle">Zeitkonstante T_m [s]:</text>
-  <text class="sem-success-text" x="611" y="340" font-size="13.5" font-weight="700" text-anchor="middle">T_m = (J·R)/(k_m·k_e + d·R)</text>
+  <rect class="sem-success-stroke" x="476" y="314" width="234" height="62" rx="6" fill="#ffffff" stroke-width="1.2" />
+  <text class="sem-success-text" x="593" y="338" font-size="14" font-weight="700" text-anchor="middle">Zeitkonstante Tₘ [s]</text>
+  <text class="sem-success-text" x="593" y="362" font-size="14" font-weight="700" text-anchor="middle">(J·R) / (kₘ·k<tspan font-size="12" dy="2.5">e</tspan><tspan dy="-2.5"> + d·R)</tspan></text>
 
-  <rect class="sem-success-stroke" x="734" y="302" width="226" height="46" rx="5" fill="#ffffff" stroke-width="1.2" />
-  <text class="sem-success-text" x="847" y="320" font-size="13.5" font-weight="700" text-anchor="middle">Verstärkung K_m [rad/(s·V)]:</text>
-  <text class="sem-success-text" x="847" y="340" font-size="13.5" font-weight="700" text-anchor="middle">K_m = k_m / (k_m·k_e + d·R)</text>
-
-  <rect class="sem-success-stroke" x="500" y="356" width="460" height="28" rx="5" fill="#ffffff" stroke-width="1.2" />
-  <text class="sem-success-text" x="730" y="375" font-size="13.5" font-weight="700" text-anchor="middle">dω/dt = -(1/T_m)·ω + (K_m/T_m)·u - (1/J)·M_L</text>
+  <rect class="sem-success-stroke" x="724" y="314" width="234" height="62" rx="6" fill="#ffffff" stroke-width="1.2" />
+  <text class="sem-success-text" x="841" y="338" font-size="14" font-weight="700" text-anchor="middle">Verstärkung K<tspan font-size="12" dy="2.5">S</tspan><tspan dy="-2.5"> [rad/(s·V)]</tspan></text>
+  <text class="sem-success-text" x="841" y="362" font-size="14" font-weight="700" text-anchor="middle">kₘ / (kₘ·k<tspan font-size="12" dy="2.5">e</tspan><tspan dy="-2.5"> + d·R)</tspan></text>
 </svg>
