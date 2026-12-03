@@ -126,16 +126,16 @@
   <rect class="sem-neutral-fill" x="-4" y="54" width="158" height="10" rx="2" />
 
   <!-- Feder k links -->
-  <path class="sem-success-stroke" d="M 38 64 L 38 78 L 24 86 L 52 96 L 24 106 L 52 116 L 24 126 L 38 134 L 38 148" fill="none" stroke-width="2.6" />
-  <text class="sem-success-text" x="-2" y="103" font-size="15.5" font-weight="700" text-anchor="middle">k</text>
-  <text class="sem-success-text" x="-2" y="121" font-size="13" font-weight="600" text-anchor="middle">100 N/m</text>
+  <path class="sem-success-stroke" d="M 46 64 L 46 78 L 32 86 L 60 96 L 32 106 L 60 116 L 32 126 L 46 134 L 46 148" fill="none" stroke-width="2.6" />
+  <text class="sem-success-text" x="0" y="103" font-size="15.5" font-weight="700" text-anchor="middle">k</text>
+  <text class="sem-success-text" x="0" y="122" font-size="14.5" font-weight="600" text-anchor="middle">100 N/m</text>
 
   <!-- Dämpfer d rechts -->
-  <line class="sem-info-stroke" x1="114" y1="64" x2="114" y2="94" stroke-width="2.4" />
-  <path class="sem-info-stroke" d="M 100 94 L 100 124 L 128 124 L 128 94" fill="none" stroke-width="2.4" />
-  <line class="sem-info-stroke" x1="104" y1="108" x2="124" y2="108" stroke-width="3" />
-  <line class="sem-info-stroke" x1="114" y1="124" x2="114" y2="148" stroke-width="2.4" />
-  <text class="sem-info-text" x="148" y="110" font-size="15.5" font-weight="700" text-anchor="middle">d</text>
+  <line class="sem-info-stroke" x1="120" y1="64" x2="120" y2="94" stroke-width="2.4" />
+  <path class="sem-info-stroke" d="M 106 94 L 106 124 L 134 124 L 134 94" fill="none" stroke-width="2.4" />
+  <line class="sem-info-stroke" x1="110" y1="108" x2="130" y2="108" stroke-width="3" />
+  <line class="sem-info-stroke" x1="120" y1="124" x2="120" y2="148" stroke-width="2.4" />
+  <text class="sem-info-text" x="154" y="110" font-size="15.5" font-weight="700" text-anchor="middle">d</text>
 
   <!-- Masse m -->
   <rect class="sem-primary" x="14" y="148" width="122" height="62" rx="8" stroke-width="2" />

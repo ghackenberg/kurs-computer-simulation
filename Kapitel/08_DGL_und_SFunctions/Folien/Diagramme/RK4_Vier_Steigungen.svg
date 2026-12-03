@@ -136,13 +136,13 @@
   <line class="sem-muted-stroke" x1="262" y1="121" x2="262" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
   <line class="sem-muted-stroke" x1="436" y1="72" x2="436" y2="262" stroke-width="1.5" stroke-dasharray="4,4" />
 
-  <text class="sem-neutral-text" x="88" y="286" font-size="15" font-weight="700" text-anchor="middle">t<tspan font-size="12.5" dy="3">k</tspan></text>
-  <text class="sem-neutral-text" x="262" y="286" font-size="15" font-weight="700" text-anchor="middle">t<tspan font-size="12.5" dy="3">k</tspan><tspan dy="-3"> + h/2</tspan></text>
-  <text class="sem-neutral-text" x="436" y="286" font-size="15" font-weight="700" text-anchor="middle">t<tspan font-size="12.5" dy="3">k</tspan><tspan dy="-3"> + h</tspan></text>
+  <text class="sem-neutral-text" x="88" y="286" font-size="15.5" font-weight="700" text-anchor="middle">t<tspan font-size="14.5" dy="3">k</tspan></text>
+  <text class="sem-neutral-text" x="262" y="286" font-size="15.5" font-weight="700" text-anchor="middle">t<tspan font-size="14.5" dy="3">k</tspan><tspan dy="-3"> + h/2</tspan></text>
+  <text class="sem-neutral-text" x="436" y="286" font-size="15.5" font-weight="700" text-anchor="middle">t<tspan font-size="14.5" dy="3">k</tspan><tspan dy="-3"> + h</tspan></text>
 
   <!-- Exakte Kurve (x' = 2,0 - 1,1x + 0,2t, x(0) = 0,2) -->
   <path class="sem-neutral-stroke" d="M 88 210 C 204 150.7 320 118.8 436 95" fill="none" stroke-width="2.5" stroke-dasharray="5,4" />
-  <text class="sem-neutral-text" x="356" y="136" font-size="14" font-weight="700" text-anchor="middle">Exakt x(t)</text>
+  <text class="sem-neutral-text" x="356" y="136" font-size="14.5" font-weight="700" text-anchor="middle">Exakt x(t)</text>
 
   <!-- 1. k₁ am Start (88, 210), Steigung m = -0.5115 -> Schritt nach Mitte 1 (262, 121) -->
   <line class="sem-info-stroke" x1="88" y1="210" x2="255" y2="124.6" stroke-width="2.2" stroke-dasharray="5,3" />
@@ -171,11 +171,11 @@
 
   <!-- RK4 Gesamtpunkt -->
   <circle class="sem-success-fill sem-success-stroke" cx="436" cy="96.5" r="7" stroke-width="2" />
-  <text class="sem-success-text" x="454" y="106" font-size="15" font-weight="700" text-anchor="start">x<tspan font-size="12.5" dy="3">k+1</tspan></text>
+  <text class="sem-success-text" x="454" y="106" font-size="15.5" font-weight="700" text-anchor="start">x<tspan font-size="14.5" dy="3">k+1</tspan></text>
 
   <!-- Simpson-Gewichtungsbalken unten (1 : 2 : 2 : 1) -->
   <rect class="sem-card" x="-30" y="300" width="546" height="68" rx="8" stroke-width="1.5" />
-  <text class="sem-neutral-text" x="243" y="324" font-size="15" font-weight="700" text-anchor="middle">x<tspan font-size="12.5" dy="3">k+1</tspan><tspan dy="-3"> = x</tspan><tspan font-size="12.5" dy="3">k</tspan><tspan dy="-3"> + (h/6)·(k₁ + 2·k₂ + 2·k₃ + k₄)</tspan></text>
+  <text class="sem-neutral-text" x="243" y="324" font-size="15.5" font-weight="700" text-anchor="middle">x<tspan font-size="14.5" dy="3">k+1</tspan><tspan dy="-3"> = x</tspan><tspan font-size="14.5" dy="3">k</tspan><tspan dy="-3"> + (h/6)·(k₁ + 2·k₂ + 2·k₃ + k₄)</tspan></text>
 
   <rect class="sem-info" x="-16" y="335" width="90" height="25" rx="5" stroke-width="1.4" />
   <text class="sem-info-text" x="29" y="353" font-size="15" font-weight="700" text-anchor="middle">1/6 k₁</text>

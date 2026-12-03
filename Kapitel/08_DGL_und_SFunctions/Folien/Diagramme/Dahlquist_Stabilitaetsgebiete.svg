@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 570 380" width="570" height="380">
-  <desc>Dahlquist Stabilitaetsgebiete mit Eigenkreisfrequenz omega_0</desc>
+  <desc>Dahlquist Stabilitaetsgebiete omega_0 x_k x_{k+1} z_min R_A L_A Euler Heun RK4</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -145,11 +145,16 @@
   <text class="sem-success-text" x="384" y="42" font-size="15" font-weight="700" text-anchor="start">+2√2·i</text>
 
   <line class="sem-success-stroke" x1="348" y1="108" x2="378" y2="108" stroke-width="1.8" />
-  <text class="sem-primary-text" x="384" y="106" font-size="15" font-weight="700" text-anchor="start">z = i·ω_0·h</text>
-  <text class="sem-success-text" x="384" y="126" font-size="15" font-weight="700" text-anchor="start">(nur RK4!)</text>
+  <text class="sem-primary-text" x="384" y="103" font-size="15" font-weight="700" text-anchor="start">z = i·ω<tspan font-size="13" dy="2.5">0</tspan><tspan dy="-2.5">·h</tspan></text>
+  <text class="sem-success-text" x="384" y="129" font-size="15" font-weight="700" text-anchor="start">(nur RK4!)</text>
 
   <line class="sem-success-stroke" x1="348" y1="331" x2="378" y2="331" stroke-width="1.8" />
   <text class="sem-success-text" x="384" y="336" font-size="15" font-weight="700" text-anchor="start">-2√2·i</text>
+
+  <!-- Kurven direkt im Plot beschriftet -->
+  <text class="sem-danger-text" x="288" y="162" font-size="14.5" font-weight="700" text-anchor="middle">Euler</text>
+  <text class="sem-warning-text" x="288" y="118" font-size="14.5" font-weight="700" text-anchor="middle">Heun</text>
+  <text class="sem-success-text" x="305" y="66" font-size="14.5" font-weight="700" text-anchor="middle">RK4</text>
   </g>
 
   <!-- Kompakte Legende links -->
@@ -169,10 +174,11 @@
   <text class="sem-success-text" x="2" y="182" font-size="15" font-weight="700">+ i-Achse ±2√2</text>
 
   <!-- Unten links Merksatz -->
-  <rect class="sem-info" x="-36" y="214" width="196" height="142" rx="9" stroke-width="1.6" />
-  <text class="sem-info-text" x="62" y="242" font-size="15" font-weight="700" text-anchor="middle">x_{k+1} = R(z)·x_k</text>
-  <text class="sem-info-text" x="62" y="268" font-size="15" text-anchor="middle">z = λ · h</text>
-  <text class="sem-info-text" x="62" y="294" font-size="15" text-anchor="middle">h ≤ |z_min| / |λ|</text>
-  <text class="sem-info-text" x="62" y="322" font-size="15" font-weight="700" text-anchor="middle">λ = ±i·ω_0</text>
-  <text class="sem-info-text" x="62" y="344" font-size="15" font-weight="700" text-anchor="middle">λ = -R_A / L_A</text>
+  <rect class="sem-info" x="-36" y="206" width="196" height="160" rx="9" stroke-width="1.6" />
+  <text class="sem-info-text" x="62" y="230" font-size="15" font-weight="700" text-anchor="middle">x<tspan font-size="13" dy="2.5">k+1</tspan><tspan dy="-2.5"> = R(z)·x</tspan><tspan font-size="13" dy="2.5">k</tspan></text>
+  <text class="sem-info-text" x="62" y="253" font-size="15" text-anchor="middle">z = λ · h</text>
+  <text class="sem-info-text" x="62" y="276" font-size="15" text-anchor="middle">h ≤ |z<tspan font-size="13" dy="2.5">min</tspan><tspan dy="-2.5">| / |λ|</tspan></text>
+  <text class="sem-info-text" x="62" y="301" font-size="14.5" font-weight="700" text-anchor="middle">Euler: h ≤ 2·L<tspan font-size="13" dy="2.5">A</tspan><tspan dy="-2.5">/R</tspan><tspan font-size="13" dy="2.5">A</tspan></text>
+  <text class="sem-info-text" x="62" y="328" font-size="15" font-weight="700" text-anchor="middle">λ = ±i·ω<tspan font-size="13" dy="2.5">0</tspan></text>
+  <text class="sem-info-text" x="62" y="352" font-size="15" font-weight="700" text-anchor="middle">λ = -R<tspan font-size="13" dy="2.5">A</tspan><tspan dy="-2.5"> / L</tspan><tspan font-size="13" dy="2.5">A</tspan></text>
 </svg>

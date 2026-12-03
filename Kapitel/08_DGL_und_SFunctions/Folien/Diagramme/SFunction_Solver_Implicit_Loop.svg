@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 0 556 380" width="556" height="380">
+  <desc>EulerImplicitLoopSolver EulerImplicitSolver EulerExplicitLoopSolver ContinuousStatesPrevious ImplicitLearningRate ImplicitIterationCountLimit InputGuessMasterFlags AlgebraicLoopLearningRate AlgebraicLoopIterationCountLimit</desc>
   <defs>
     <!-- @svg-palette-defs:start -->
     <linearGradient id="grad-sem-primary" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -76,34 +77,42 @@
     text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
   </style>
 
-  <!-- Oben: Vererbung & Mischung -->
-  <rect class="sem-info" x="-34" y="14" width="260" height="88" rx="8" stroke-width="1.8" />
-  <text class="sem-info-text" x="96" y="40" font-size="15.5" font-weight="700" text-anchor="middle">EulerImplicitSolver</text>
-  <text class="sem-info-text" x="96" y="65" font-size="15" text-anchor="middle">ContinuousStatesPrevious</text>
-  <text class="sem-info-text" x="96" y="88" font-size="15" text-anchor="middle">ImplicitLearningRate</text>
+  <!-- Oben: Vererbung vs. Komposition -->
+  <rect class="sem-info" x="-34" y="10" width="262" height="88" rx="8" stroke-width="1.8" />
+  <text class="sem-info-text" x="97" y="35" font-size="15.5" font-weight="700" text-anchor="middle">EulerImplicitSolver</text>
+  <text class="sem-info-text" x="97" y="61" font-size="14.5" text-anchor="middle">Zustandssicherung x<tspan font-size="14.5" dy="2.5">k</tspan><tspan dy="-2.5"> &amp; α-Glättung</tspan></text>
+  <text class="sem-info-text" x="97" y="85" font-size="14.5" text-anchor="middle">Äußere x<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5">-Schleife</tspan></text>
 
-  <rect class="sem-warning" x="258" y="14" width="260" height="88" rx="8" stroke-width="1.8" />
-  <text class="sem-warning-text" x="388" y="40" font-size="15.5" font-weight="700" text-anchor="middle">EulerExplicitLoopSolver</text>
-  <text class="sem-warning-text" x="388" y="65" font-size="15" text-anchor="middle">InputGuessMasterFlags</text>
-  <text class="sem-warning-text" x="388" y="88" font-size="15" text-anchor="middle">AlgebraicLoopLearningRate</text>
+  <rect class="sem-warning" x="252" y="10" width="262" height="88" rx="8" stroke-width="1.8" />
+  <text class="sem-warning-text" x="383" y="35" font-size="15.5" font-weight="700" text-anchor="middle">EulerExplicitLoopSolver</text>
+  <text class="sem-warning-text" x="383" y="61" font-size="14.5" text-anchor="middle">Master/Slave-Anker (D ≠ 0)</text>
+  <text class="sem-warning-text" x="383" y="85" font-size="14.5" text-anchor="middle">CalculateOutputs-Schleife</text>
 
-  <line class="sem-primary-stroke" x1="120" y1="102" x2="184" y2="142" stroke-width="2.4" marker-end="url(#arr-pri)" />
-  <line class="sem-warning-stroke" x1="364" y1="102" x2="300" y2="142" stroke-width="2.4" marker-end="url(#arr-war)" />
+  <!-- UML-Generalisierung (hohles Dreieck nach oben) & Kompositions-/Delegationspfeil -->
+  <line class="sem-info-stroke" x1="97" y1="142" x2="97" y2="112" stroke-width="2.2" />
+  <polygon class="sem-info-stroke" points="97,98 89,112 105,112" fill="#ffffff" stroke-width="2" />
+  <text class="sem-info-text" x="112" y="126" font-size="14.5" font-weight="700" text-anchor="start">erbt</text>
+
+  <line class="sem-warning-stroke" x1="383" y1="98" x2="383" y2="136" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-war)" />
+  <text class="sem-warning-text" x="371" y="126" font-size="14.5" font-weight="700" text-anchor="end">übernimmt Logik</text>
 
   <!-- Mitte: EulerImplicitLoopSolver (Geschachtelte Schleifen) -->
-  <rect class="sem-primary" x="-34" y="148" width="552" height="218" rx="10" stroke-width="2" />
-  <text class="sem-primary-text" x="242" y="176" font-size="15.5" font-weight="700" text-anchor="middle">EulerImplicitLoopSolver: Geschachtelt</text>
+  <rect class="sem-primary" x="-34" y="142" width="548" height="230" rx="10" stroke-width="2" />
+  <text class="sem-primary-text" x="240" y="167" font-size="15.5" font-weight="700" text-anchor="middle">EulerImplicitLoopSolver: Geschachtelt</text>
 
   <!-- Äußere Schleife -->
-  <rect class="sem-info" x="-16" y="192" width="516" height="122" rx="8" stroke-width="1.8" />
-  <text class="sem-info-text" x="242" y="218" font-size="16" font-weight="700" text-anchor="middle">Äußere Schleife: Implizit (x<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5">)</tspan></text>
+  <rect class="sem-info" x="-18" y="177" width="516" height="108" rx="8" stroke-width="1.8" />
+  <text class="sem-info-text" x="240" y="200" font-size="15.5" font-weight="700" text-anchor="middle">Äußere Schleife: Implizit (x<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5">)</tspan></text>
 
   <!-- Innere Schleife -->
-  <rect class="sem-warning" x="6" y="232" width="472" height="70" rx="7" stroke-width="1.8" />
-  <text class="sem-warning-text" x="242" y="258" font-size="15" font-weight="700" text-anchor="middle">Innere Schleife: CalculateOutputs (D != 0)</text>
-  <text class="sem-warning-text" x="242" y="284" font-size="15" text-anchor="middle">Master/Slave mit AlgebraicLoopLearningRate</text>
+  <rect class="sem-warning" x="0" y="211" width="480" height="64" rx="7" stroke-width="1.8" />
+  <text class="sem-warning-text" x="240" y="236" font-size="15" font-weight="700" text-anchor="middle">Innere Schleife: CalculateOutputs (D ≠ 0)</text>
+  <text class="sem-warning-text" x="240" y="262" font-size="14.5" text-anchor="middle">Master/Slave mit AlgebraicLoopLearningRate</text>
 
-  <!-- Abbruchschutz -->
-  <rect class="sem-card" x="-16" y="324" width="516" height="32" rx="6" stroke-width="1.4" />
-  <text class="sem-danger-text" x="242" y="346" font-size="15" font-weight="700" text-anchor="middle">Limits: Implicit- &amp; AlgebraicLoopIterationCountLimit</text>
+  <!-- Aufwandshinweis & Abbruchschutz -->
+  <rect class="sem-danger" x="-18" y="293" width="516" height="34" rx="6" stroke-width="1.4" />
+  <text class="sem-danger-text" x="240" y="316" font-size="14.5" font-weight="700" text-anchor="middle">Pro Test x<tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3"> läuft innen komplett → Aufwand bis M · N!</tspan></text>
+
+  <rect class="sem-card" x="-18" y="332" width="516" height="32" rx="6" stroke-width="1.4" />
+  <text class="sem-card-text" x="240" y="353" font-size="14.5" font-weight="700" text-anchor="middle">Limits: Implicit- &amp; AlgebraicLoopIterationCountLimit</text>
 </svg>

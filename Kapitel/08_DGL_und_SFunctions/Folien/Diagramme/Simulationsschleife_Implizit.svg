@@ -83,34 +83,34 @@
   <!-- 1. Sicherung vor Schritt -->
   <rect class="sem-info" x="-34" y="10" width="550" height="54" rx="8" stroke-width="2" />
   <text class="sem-info-text" x="241" y="33" font-size="14.5" font-weight="700" text-anchor="middle">1. RememberInternalVariables() → ContinuousStatesPrevious</text>
-  <text class="sem-info-text" x="241" y="54" font-size="14" text-anchor="middle">Startzustand x<tspan font-size="12.5" dy="2.5">k</tspan><tspan dy="-2.5"> sichern vor der Fixpunktschleife</tspan></text>
+  <text class="sem-info-text" x="241" y="54" font-size="14.5" text-anchor="middle">Startzustand x<tspan font-size="14.5" dy="2.5">k</tspan><tspan dy="-2.5"> sichern vor der Fixpunktschleife</tspan></text>
 
   <line class="sem-primary-stroke" x1="241" y1="64" x2="241" y2="82" stroke-width="2.4" marker-end="url(#arr-pri)" />
 
   <!-- 2. Äußere Fixpunktiteration (konsistent zu SFunction_Solver_Implicit_Loop) -->
   <rect class="sem-warning" x="-34" y="88" width="550" height="202" rx="10" stroke-width="2" />
-  <text class="sem-warning-text" x="241" y="114" font-size="15.5" font-weight="700" text-anchor="middle">2. Äußere Fixpunktiteration für x<tspan font-size="13" dy="2.5">k+1</tspan><tspan dy="-2.5"> (t</tspan><tspan font-size="13" dy="2.5">k+1</tspan><tspan dy="-2.5"> = t + h)</tspan></text>
+  <text class="sem-warning-text" x="241" y="114" font-size="15.5" font-weight="700" text-anchor="middle">2. Äußere Fixpunktiteration für x<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5"> (t</tspan><tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5"> = t + h)</tspan></text>
 
-  <rect class="sem-card" x="24" y="128" width="474" height="42" rx="6" stroke-width="1.5" />
-  <text class="sem-card-text" x="261" y="155" font-size="14.5" font-weight="700" text-anchor="middle">a) x<tspan font-size="12.5" dy="-3">(m)</tspan><tspan dy="3"> testen → CalculateOutputs / Derivatives(t + h)</tspan></text>
+  <rect class="sem-card" x="20" y="128" width="484" height="42" rx="6" stroke-width="1.5" />
+  <text class="sem-card-text" x="262" y="155" font-size="14.5" font-weight="700" text-anchor="middle">a) x<tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3"> testen → CalculateOutputs / Derivatives(t + h)</tspan></text>
 
-  <rect class="sem-card" x="24" y="180" width="474" height="44" rx="6" stroke-width="1.5" />
-  <text class="sem-warning-text" x="261" y="207" font-size="14" font-weight="700" text-anchor="middle">b) x̃ = x<tspan font-size="12.5" dy="2.5">k</tspan><tspan dy="-2.5"> + h·ẋ(t+h, x</tspan><tspan font-size="12.5" dy="-3">(m)</tspan><tspan dy="3">),  x</tspan><tspan font-size="12.5" dy="-3">(m+1)</tspan><tspan dy="3"> = x</tspan><tspan font-size="12.5" dy="-3">(m)</tspan><tspan dy="3"> + α·(x̃ − x</tspan><tspan font-size="12.5" dy="-3">(m)</tspan><tspan dy="3">)</tspan></text>
+  <rect class="sem-card" x="20" y="180" width="484" height="44" rx="6" stroke-width="1.5" />
+  <text class="sem-warning-text" x="262" y="207" font-size="14.5" font-weight="700" text-anchor="middle">b) x̃ = x<tspan font-size="14.5" dy="2.5">k</tspan><tspan dy="-2.5"> + h·ẋ(t+h, x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3">),  x</tspan><tspan font-size="14.5" dy="-3">(m+1)</tspan><tspan dy="3"> = x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3"> + α·(x̃ − x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3">)</tspan></text>
 
-  <rect class="sem-card" x="24" y="234" width="474" height="42" rx="6" stroke-width="1.5" />
-  <text class="sem-success-text" x="261" y="261" font-size="14.5" font-weight="700" text-anchor="middle">c) Stopp bei Fehler &lt; ImplicitErrorThreshold (10<tspan font-size="12.5" dy="-3">−4</tspan><tspan dy="3">)</tspan></text>
+  <rect class="sem-card" x="20" y="234" width="484" height="42" rx="6" stroke-width="1.5" />
+  <text class="sem-success-text" x="262" y="261" font-size="14.5" font-weight="700" text-anchor="middle">c) Stopp bei Fehler &lt; ImplicitErrorThreshold (10<tspan font-size="14.5" dy="-3">−4</tspan><tspan dy="3">)</tspan></text>
 
   <!-- Rücksprungpfeil Nein: m -> m+1 -->
-  <path class="sem-warning-stroke" d="M 24 255 L -16 255 L -16 149 L 18 149" fill="none" stroke-width="2.4" marker-end="url(#arr-war)" />
-  <text class="sem-warning-text" x="-2" y="202" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 -2 202)">Nein: m → m+1</text>
+  <path class="sem-warning-stroke" d="M 20 255 L -16 255 L -16 149 L 14 149" fill="none" stroke-width="2.4" marker-end="url(#arr-war)" />
+  <text class="sem-warning-text" x="3" y="202" font-size="14.5" font-weight="700" text-anchor="middle" transform="rotate(-90 3 202)">Nein: m → m+1</text>
 
   <line class="sem-success-stroke" x1="241" y1="290" x2="241" y2="304" stroke-width="2.4" marker-end="url(#arr-suc)" />
 
   <!-- 3. Ergebnis -->
   <rect class="sem-success" x="-34" y="310" width="550" height="36" rx="8" stroke-width="1.8" />
-  <text class="sem-success-text" x="241" y="334" font-size="15" font-weight="700" text-anchor="middle">3. Akzeptiert (x<tspan font-size="12.5" dy="2.5">k+1</tspan><tspan dy="-2.5">): A-stabil (t += h)</tspan></text>
+  <text class="sem-success-text" x="241" y="334" font-size="15" font-weight="700" text-anchor="middle">3. Akzeptiert (x<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5">): A-stabil (t += h)</tspan></text>
 
   <!-- Banach-Hinweis sauber als Fußzeile -->
   <rect class="sem-card" x="-34" y="352" width="550" height="32" rx="6" stroke-width="1.3" />
-  <text class="sem-info-text" x="241" y="373" font-size="13.5" font-weight="700" text-anchor="middle">Hinweis: Picard-Fixpunkt braucht Lipschitz L·h &lt; 1 (steif → Newton)</text>
+  <text class="sem-info-text" x="241" y="373" font-size="14.5" font-weight="700" text-anchor="middle">Hinweis: Picard-Fixpunkt braucht Lipschitz L·h &lt; 1 (steif → Newton)</text>
 </svg>
