@@ -7,11 +7,11 @@
 
 ## 1. Artefakte, Abgrenzung, Vorgreif-Sperre & Kapitel-Schnittstellen
 - **Foliensätze & Abgrenzung Hauptdeck vs. Anhänge:**
-  - **Hauptfoliensatz (Pflichtstoff für Vorlesung, Übung & Quiz 04):** [`Folien/Folien.md`](./Folien/Folien.md) — in sich geschlossene 5-teilige Einführung in Zustandsraumdarstellung ($\dot{\mathbf{x}}=\mathbf{f}$), Euler-Verfahren (explizit, semi-implizit, implizit), S-Function-Blockarchitektur & algebraische Schleifen, Heun (RK2) / klassisches RK4 sowie das DC-Servomotor-Leitbeispiel mit Anti-Windup Clamping.
+  - **Hauptfoliensatz (Pflichtstoff für Vorlesung, Übung & Quiz 04):** [`Folien/Folien.md`](./Folien/Folien.md) — kompakte 31-Folien-Einführung in 5 Abschnitten (~78–86 Min.) zu Zustandsraumdarstellung ($\dot{\mathbf{x}}=\mathbf{f}$), Euler-Verfahren (explizit, Euler-Cromer-Reihenfolge, implizit), kompaktem `Block`-/`ISFunction`-Vertrag & algebraischen Schleifen, Heun (RK2) / klassischem RK4 (`xTemp`) & Dahlquist-Stabilität sowie dem DC-Servomotor-Leitbeispiel ($K_S$, Anti-Windup Clamping: $+60{,}13\,\%$ $\to$ $+2{,}37\,\%$).
   - **Optionale Vertiefungs-Anhänge (freiwillig fürs Selbststudium, nicht prüfungsrelevant für Stufe 1 / Quiz 04):**
     - [`Folien/Folien_Anhang_A_Euler_Analyse_und_Oszillator.md`](./Folien/Folien_Anhang_A_Euler_Analyse_und_Oszillator.md) (Analytische Wurf-Herleitung, Vorlesungs-Tafelbilder, allgemeine LTI-Form $\mathbf{A}$–$\mathbf{D}$, Euler-Cromer-Symplektizität $\det(\mathbf{J})\equiv 1$ & Federpendel-Energiebilanz inkl. Solver-Vergleich)
-    - [`Folien/Folien_Anhang_B_SFunction_Framework_und_Schleifen.md`](./Folien/Folien_Anhang_B_SFunction_Framework_und_Schleifen.md) (Konkrete Blockklassen `ConstantBlock`–`IntegrateBlock`, Shockley-Diode, hydrodynamische Zusatzmasse, Tiefensuche (DFS) & `EulerExplicitLoopSolver`/`EulerImplicitLoopSolver`)
-    - [`Folien/Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md`](./Folien/Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md) (Butcher-Tableaus, Simpson-Quadratur, Dahlquist-Stabilitätsfunktion $R(z)$ & Architektur-Brücke `ClosedLoopMotorBlock` $\leftrightarrow$ `ISFunction`/`DCMotorWithAntiWindup`)
+    - [`Folien/Folien_Anhang_B_SFunction_Framework_und_Schleifen.md`](./Folien/Folien_Anhang_B_SFunction_Framework_und_Schleifen.md) (Vollständige Basisklasse `Block`, konkrete Blockklassen `ConstantBlock`–`IntegrateBlock`, Shockley-Diode, hydrodynamische Zusatzmasse, Tiefensuche (DFS) & `EulerExplicitLoopSolver`/`EulerImplicitLoopSolver`)
+    - [`Folien/Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md`](./Folien/Folien_Anhang_C_RK4_Stabilitaet_und_Reglerdetails.md) (Butcher-Tableaus, Simpson-Quadratur, Dahlquist-$R(z)$ & Architektur-Brücke `ClosedLoopMotorBlock` ($K_S$ / Code-Property `Km`) $\leftrightarrow$ `ISFunction`/`DCMotorWithAntiWindup`)
 - **Übungsblatt & Vorlage:** [`Aufgabenblatt.md`](./Uebung/Aufgabenblatt.md) | **Moodle-Text:** [`Text.md`](./Moodle/Text.md) | [`SFunctionSimulation.sln`](./Uebung/Vorlage/SFunctionSimulation.sln)
 - **Assessment zu Terminbeginn:** **Moodle-Test 3** ([`Quiz/README.md`](./Quiz/README.md), 15 Min., prüft ausschließlich Kap. 05–07).
 - **Vorgreif-Sperre (Technologie-Stand T08):** `ISFunction`, Butcher-Tableaus (Euler, Heun, RK4), Steifigkeit, algebraische Schleifen, PID mit Anti-Windup. *Strikte Tabus:* Noch keine DES-Warteschlangen (T09) oder Zero-Crossing-Bisektion (T10).
@@ -22,7 +22,7 @@
 
 ## 2. Lernziele der Vorlesung (Bloom-Kaskade)
 1. **Verstehen:** Zustandsraumdarstellung $\dot{\mathbf{x}} = \mathbf{f}(t, \mathbf{x}, \mathbf{u})$, Konsistenz-/Konvergenzordnung $\mathcal{O}(\Delta t^4)$ von RK4, Stabilitätsgebiete bei steifen Systemen und Ursache von Integrator-Windup bei Aktor-Sättigung.
-2. **Anwenden:** Allokationsarmen `RungeKutta4Solver`, modulare S-Function-Blöcke und bedingte Integration (*Anti-Windup Clamping*) implementieren.
+2. **Anwenden:** Seiteneffektfreien `RungeKutta4Solver`, modulare S-Function-Blöcke und bedingte Integration (*Anti-Windup Clamping*) implementieren.
 3. **Erschaffen & Evaluieren:** Einen geregelten DC-Servomotor unter Lastsprung bzw. eine landende Raketenstufe (Falcon Hop) simulieren und RK4 vs. Euler sowie Mit vs. Ohne Anti-Windup quantitativ vergleichen.
 
 ## 3. Zweistufige Hausübung (`Einheit 08`) & Showcase-Fokus
