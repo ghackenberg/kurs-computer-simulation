@@ -473,7 +473,7 @@ Vergleich der maximal zulässigen Zeitschrittweiten $h_{\max}$ nach Dahlquist:
 | :--- | :--- | :---: | :---: | :--- |
 | **1. Federpendel** | $\pm i \cdot 10\,\mathrm{s}^{-1}$ ($\omega_0 = 10$) | **$0$** (immer instabil) | $\frac{2\sqrt{2}}{10} \approx \mathbf{0{,}283\,\mathrm{s}}$ | Euler: $\sqrt{1 + \omega_0^2 h^2} > 1$ |
 | **2. Ankerkreis** | $\lambda_{\text{el}} = -R_A/L_A = -40\,\mathrm{s}^{-1}$ | $\frac{2}{40} = \mathbf{50\,\mathrm{ms}}$ | $\frac{2{,}785}{40} \approx \mathbf{69{,}6\,\mathrm{ms}}$ | Vorlage nutzt sicher $h = 0{,}5\,\mathrm{ms}$ |
-| **3. Diodennetz** | $\lambda = -10\,000\,\mathrm{s}^{-1}$ | $0{,}2\,\mathrm{ms}$ | $\approx \mathbf{0{,}28\,\mathrm{ms}}$ | Implizit (A-stabil) entkoppelt $h$ von $|\lambda|_{\max}$ |
+| **3. Diodennetz** | $\lambda = -10\,000\,\mathrm{s}^{-1}$ | $0{,}2\,\mathrm{ms}$ | $\approx \mathbf{0{,}28\,\mathrm{ms}}$ | Implizit (A-stabil) entkoppelt $h$ von $\lvert \lambda \rvert_{\max}$ |
 
 - **Solver-Wahl:** Explizite Verfahren scheitern an stark negativen $\lambda$ — nur **A-stabile implizite** erlauben große $h$.
 

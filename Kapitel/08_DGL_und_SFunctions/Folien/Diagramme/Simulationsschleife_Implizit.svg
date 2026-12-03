@@ -91,18 +91,18 @@
   <rect class="sem-warning" x="-34" y="88" width="550" height="202" rx="10" stroke-width="2" />
   <text class="sem-warning-text" x="241" y="114" font-size="15.5" font-weight="700" text-anchor="middle">2. Äußere Fixpunktiteration für x<tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5"> (t</tspan><tspan font-size="14.5" dy="2.5">k+1</tspan><tspan dy="-2.5"> = t + h)</tspan></text>
 
-  <rect class="sem-card" x="20" y="128" width="484" height="42" rx="6" stroke-width="1.5" />
-  <text class="sem-card-text" x="262" y="155" font-size="14.5" font-weight="700" text-anchor="middle">a) x<tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3"> testen → CalculateOutputs / Derivatives(t + h)</tspan></text>
+  <rect class="sem-card" x="28" y="128" width="476" height="42" rx="6" stroke-width="1.5" />
+  <text class="sem-card-text" x="266" y="155" font-size="14.5" font-weight="700" text-anchor="middle">a) x<tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3"> testen → CalculateOutputs / Derivatives(t + h)</tspan></text>
 
-  <rect class="sem-card" x="20" y="180" width="484" height="44" rx="6" stroke-width="1.5" />
-  <text class="sem-warning-text" x="262" y="207" font-size="14.5" font-weight="700" text-anchor="middle">b) x̃ = x<tspan font-size="14.5" dy="2.5">k</tspan><tspan dy="-2.5"> + h·ẋ(t+h, x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3">),  x</tspan><tspan font-size="14.5" dy="-3">(m+1)</tspan><tspan dy="3"> = x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3"> + α·(x̃ − x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3">)</tspan></text>
+  <rect class="sem-card" x="28" y="180" width="476" height="44" rx="6" stroke-width="1.5" />
+  <text class="sem-warning-text" x="266" y="207" font-size="14.5" font-weight="700" text-anchor="middle">b) x̃ = x<tspan font-size="14.5" dy="2.5">k</tspan><tspan dy="-2.5"> + h·ẋ(t+h, x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3">),  x</tspan><tspan font-size="14.5" dy="-3">(m+1)</tspan><tspan dy="3"> = x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3"> + α·(x̃ − x</tspan><tspan font-size="14.5" dy="-3">(m)</tspan><tspan dy="3">)</tspan></text>
 
-  <rect class="sem-card" x="20" y="234" width="484" height="42" rx="6" stroke-width="1.5" />
-  <text class="sem-success-text" x="262" y="261" font-size="14.5" font-weight="700" text-anchor="middle">c) Stopp bei Fehler &lt; ImplicitErrorThreshold (10<tspan font-size="14.5" dy="-3">−4</tspan><tspan dy="3">)</tspan></text>
+  <rect class="sem-card" x="28" y="234" width="476" height="42" rx="6" stroke-width="1.5" />
+  <text class="sem-success-text" x="266" y="261" font-size="14.5" font-weight="700" text-anchor="middle">c) Stopp bei Fehler &lt; ImplicitErrorThreshold (10<tspan font-size="14.5" dy="-3">−4</tspan><tspan dy="3">)</tspan></text>
 
   <!-- Rücksprungpfeil Nein: m -> m+1 -->
-  <path class="sem-warning-stroke" d="M 20 255 L -16 255 L -16 149 L 14 149" fill="none" stroke-width="2.4" marker-end="url(#arr-war)" />
-  <text class="sem-warning-text" x="3" y="202" font-size="14.5" font-weight="700" text-anchor="middle" transform="rotate(-90 3 202)">Nein: m → m+1</text>
+  <path class="sem-warning-stroke" d="M 28 255 L 2 255 L 2 149 L 22 149" fill="none" stroke-width="2.4" marker-end="url(#arr-war)" />
+  <text class="sem-warning-text" x="-12" y="202" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 -12 202)">Nein: m → m+1</text>
 
   <line class="sem-success-stroke" x1="241" y1="290" x2="241" y2="304" stroke-width="2.4" marker-end="url(#arr-suc)" />
 

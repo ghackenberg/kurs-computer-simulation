@@ -115,12 +115,10 @@
 
   <!-- Feedback Zusatzmasse zurück IN F_Netto (mit -) -->
   <path class="sem-danger-stroke" d="M 431 100 L 431 138 L 382 138" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
-  <rect class="sem-card" x="158" y="116" width="218" height="44" rx="6" stroke-width="1.6" />
-  <text class="sem-danger-text" x="267" y="143" font-size="13.5" font-weight="700" text-anchor="middle">F<tspan font-size="12.5" dy="2">Zusatz</tspan><tspan dy="-2"> = m</tspan><tspan font-size="12.5" dy="2">Zusatz</tspan><tspan dy="-2"> · a (iterativ)</tspan></text>
-  <path class="sem-danger-stroke" d="M 158 138 L 194 138 L 194 106" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
-  <line class="sem-danger-stroke" x1="158" y1="138" x2="122" y2="138" stroke-width="0" />
-  <path class="sem-danger-stroke" d="M 158 138 L 146 138 L 146 106" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
-  <text class="sem-danger-text" x="134" y="122" font-size="15" font-weight="700" text-anchor="middle">−</text>
+  <rect class="sem-card" x="164" y="116" width="212" height="44" rx="6" stroke-width="1.6" />
+  <text class="sem-danger-text" x="270" y="143" font-size="13.5" font-weight="700" text-anchor="middle">F<tspan font-size="12.5" dy="2">Zusatz</tspan><tspan dy="-2"> = m</tspan><tspan font-size="12.5" dy="2">Zusatz</tspan><tspan dy="-2"> · a (iterativ)</tspan></text>
+  <path class="sem-danger-stroke" d="M 164 138 L 148 138 L 148 106" fill="none" stroke-width="2.4" marker-end="url(#arr-dan)" />
+  <text class="sem-danger-text" x="134" y="124" font-size="15" font-weight="700" text-anchor="middle">−</text>
 
   <!-- Zahlenbeispiel -->
   <text class="sem-danger-text" x="242" y="186" font-size="13" font-weight="700" text-anchor="middle">Beispiel: m = 10 kg, m<tspan font-size="12.5" dy="2">Zusatz</tspan><tspan dy="-2"> = 5 kg, F</tspan><tspan font-size="12.5" dy="2">Antrieb</tspan><tspan dy="-2"> = 15 N ⇒ a = 1 m/s²</tspan></text>
