@@ -15,7 +15,7 @@
 Dieses vierte summative Quiz überprüft zu Beginn von Termin 10 nach dem Prinzip der strikten Rückwärts-Kausalität ausschließlich den Stoff der vorangegangenen Termine 08 und 09 (Kapitel 08 und 09): die Zustandsraumdarstellung und numerische Lösung kontinuierlicher Differentialgleichungen (Expliziter Euler, Heun/RK2, klassisches Runge-Kutta-4, Stabilitätsgebiete, S-Functions und Anti-Windup-Regelung) sowie die ereignisdiskrete Simulation (DES, Next-Event-Time-Advance, `PriorityQueue`, Kendall-Notation, zeitgewichtete Statistik, Little's Gesetz und stochastische Zufallszahlengenerierung).
 
 ### Stoffabgrenzung & Tabu-Grenzen (Rückwärts-Kausalität)
-* **Geprüfte Inhalte (Termin 08 & 09):** Kapitel 08 (Zustandsraumdarstellung 1. Ordnung, Expliziter Euler vs. Heun/RK2 vs. RK4, Butcher-Tableau, lokale vs. globale Fehlerordnung, Stabilitätsgebiete bei ungedämpften Schwingern, Simulink-analoge S-Functions `ComputeDerivatives`/`ComputeOutputs`, Aktor-Sättigung & Anti-Windup Clamping), Kapitel 09 (Diskrete Ereignissimulation DES, Next-Event-Time-Advance, Future Event List via `PriorityQueue`, Kendall-Notation $M/M/1$ & $M/M/c/K$, zeitgewichtetes Flächenintegral `areaUnderL`, Little's Gesetz $\bar{L} = \lambda_{\text{eff}} \bar{W}$, Stochastik mit Inversionsmethode und Box-Muller).
+* **Geprüfte Inhalte (Termin 08 & 09):** Kapitel 08 (Zustandsraumdarstellung 1. Ordnung, Expliziter Euler vs. Heun/RK2 vs. RK4, lokale vs. globale Fehlerordnung, Stabilitätsgebiete bei ungedämpften Schwingern, Simulink-analoge S-Functions `ComputeDerivatives`/`ComputeOutputs`, Aktor-Sättigung & Anti-Windup Clamping), Kapitel 09 (Diskrete Ereignissimulation DES, Next-Event-Time-Advance, Future Event List via `PriorityQueue`, Kendall-Notation $M/M/1$ & $M/M/c/K$, zeitgewichtetes Flächenintegral `areaUnderL`, Little's Gesetz $\bar{L} = \lambda_{\text{eff}} \bar{W}$, Stochastik mit Inversionsmethode und Box-Muller).
 * **Strikte Tabu-Grenzen (ab Termin 10+):**
   - ❌ **KEINE** hybride Zero-Crossing-Bisektion, Schaltfunktionen $z(\mathbf{x}) = 0$, Tunneling bei Stoßkontakten oder Zeno-Kollaps / Chattering (Kapitel 10 – wird erst nach dem Quiz gelehrt!)
   - ❌ **KEIN** FMI-Standard (Model Exchange vs. Co-Simulation) oder Virtuelle Inbetriebnahme VIBN (Kapitel 11)
@@ -32,7 +32,7 @@ Dieses vierte summative Quiz überprüft zu Beginn von Termin 10 nach dem Prinzi
 | **Q4.4** | ODE-Solver bei Oszillatoren: Expliziter Euler vs. Runge-Kutta-4 (RK4) | Stabilitätsanalyse (Single-Choice, 4 Optionen) | Bewerten / Urteilen (L5) | 1,0 |
 | **Q4.5** | S-Functions: Aktor-Sättigung & Anti-Windup (Conditional Integration) | Mechatronische Regelung (Single-Choice, 4 Optionen) | Verstehen / Analysieren (L3) | 1,0 |
 | **Q4.6** | Stochastik in DES: Analytische Inversionsmethode für Exponentialverteilung | Stochastik & Code (Single-Choice, 4 Optionen) | Verstehen / Analysieren (L3) | 1,0 |
-| **Q4.7** | Zustandsraumtransformation, Butcher-Tableau & Konsistenzordnung | Vernetztes Wissen (Multiple-Select, 4 Optionen) | Verstehen / Differenzieren (L3) | 1,0 |
+| **Q4.7** | Zustandsraumtransformation, S-Function-Vertrag & Konsistenzordnung | Vernetztes Wissen (Multiple-Select, 4 Optionen) | Verstehen / Differenzieren (L3) | 1,0 |
 | **Q4.8** | DES-Architektur (`PriorityQueue`, Next-Event-Time-Advance & Kendall) | Vernetztes Wissen (Multiple-Select, 4 Optionen) | Verstehen / Analysieren (L3) | 1,0 |
 | **Gesamt** | **3× Numerisch (5,0 P.) + 3× Single-Choice (3,0 P.) + 2× Multiple-Select (2,0 P.)** | | | **10,0 Pkt.** |
 
@@ -206,7 +206,7 @@ Warum wird in produktiven C#-Simulationskernen stattdessen fast immer die Anweis
 
 ---
 
-### Frage 4.7: Zustandsraumtransformation, Butcher-Tableau & Konsistenzordnung (Multiple-Select – 1,0 Punkte)
+### Frage 4.7: Zustandsraumtransformation, S-Function-Vertrag & Konsistenzordnung (Multiple-Select – 1,0 Punkte)
 
 #### Fragetext
 Welche der folgenden Aussagen zur Überführung mechanischer Differentialgleichungen in den Zustandsraum sowie zu expliziten Runge-Kutta-Verfahren sind **mathematisch und numerisch zutreffend**?  

@@ -237,9 +237,9 @@
   <!-- 4. UNTERER BEREICH (ENTSCHLACKT & K_S STATT K_m) -->
   <rect class="sem-card" x="6" y="274" width="440" height="118" rx="8" stroke-width="1.4" />
   <text class="sem-neutral-text" x="226" y="300" font-size="14.5" font-weight="700" text-anchor="middle">Quasistationäre Näherung (T<tspan font-size="13" dy="2.5">e</tspan><tspan dy="-2.5"> = L/R ≪ Tₘ)</tspan></text>
-  <text class="sem-muted-text" x="226" y="328" font-size="14" font-weight="600" text-anchor="middle">T<tspan font-size="13" dy="2.5">e</tspan><tspan dy="-2.5"> ≈ 0,5 ms ≪ Tₘ ≈ 50 ms  ⇒  L ≈ 0 (Blockmodell)</tspan></text>
+  <text class="sem-muted-text" x="226" y="328" font-size="14" font-weight="600" text-anchor="middle">PT₁-Demo: T<tspan font-size="13" dy="2.5">e</tspan><tspan dy="-2.5"> ≈ 0,5 ms ≪ Tₘ = 50 ms (L ≈ 0)</tspan></text>
   <rect class="sem-muted-stroke" x="26" y="344" width="400" height="34" rx="5" fill="#ffffff" stroke-width="1.2" />
-  <text class="sem-info-text" x="226" y="366" font-size="14" font-weight="700" text-anchor="middle">i(t) ≈ (u − k<tspan font-size="13" dy="2.5">e</tspan><tspan dy="-2.5">·ω) / R   (Vollmodell: 4 Zustände mit L)</tspan></text>
+  <text class="sem-info-text" x="226" y="366" font-size="13.5" font-weight="700" text-anchor="middle">i(t) ≈ (u − k<tspan font-size="13" dy="2.5">e</tspan><tspan dy="-2.5">·ω)/R | Labor: T</tspan><tspan font-size="13" dy="2.5">e</tspan><tspan dy="-2.5"> = 25 ms, Tₘ ≈ 833 ms</tspan></text>
 
   <rect class="sem-success" x="460" y="274" width="514" height="118" rx="8" stroke-width="1.4" />
   <text class="sem-success-text" x="717" y="299" font-size="14.5" font-weight="700" text-anchor="middle">PT₁-Strecke:  dω/dt = −(1/Tₘ)·ω + (K<tspan font-size="13" dy="2.5">S</tspan><tspan dy="-2.5">/Tₘ)·u − (1/J)·M</tspan><tspan font-size="13" dy="2.5">L</tspan></text>

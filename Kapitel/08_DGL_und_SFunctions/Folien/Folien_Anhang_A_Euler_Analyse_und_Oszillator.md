@@ -19,7 +19,7 @@ math: mathjax
 Vertiefende Herleitungen, Vorlesungs-Tafelbilder und Phasenraum-Analysen zu Euler-Verfahren und Federpendel zum Selbststudium:
 
 - Analytische Integration und Schritt-für-Schritt-Tafelbilder am vertikalen und schiefen Wurf
-- Allgemeine LTI-Zustandsraumform ($\mathbf{A}, \mathbf{B}, \mathbf{C}, \mathbf{D}$) und Symplektizität von Euler-Cromer ($\det(\mathbf{J}) \equiv 1$)
+- Allgemeine lineare zeitinvariante Systeme (LTI) in Zustandsraumform ($\mathbf{A}, \mathbf{B}, \mathbf{C}, \mathbf{D}$) und Symplektizität von Euler-Cromer ($\det(\mathbf{J}) \equiv 1$)
 - Analytische Energiebilanz ($1 + \omega_0^2 h^2$), implizites Federpendel und Solver-Vergleich
 
 ---
@@ -171,7 +171,7 @@ $$\dot{\mathbf{x}}(t) = \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t), \qqua
 - **$\mathbf{C} \in \mathbb{R}^{p \times n}$ (Ausgangsmatrix):** Projiziert die internen Zustände $\mathbf{x}(t)$ auf die Messgrößen $\mathbf{y}(t)$.
 - **$\mathbf{D} \in \mathbb{R}^{p \times m}$ (Durchgriffsmatrix):** Direkte algebraische Durchkopplung von $\mathbf{u}(t)$ auf $\mathbf{y}(t)$ ($\mathbf{D} \neq \mathbf{0}$ bei algebraischen Schleifen).
 
-> **Bezug zum Hauptdeck:** Beim Feder-Masse-Dämpfer ($n = 2, m = p = 1$) selektiert $\mathbf{C} = (1 \;\; 0)$ den Ort $x_1$ (in den Folien auch als $y$ notiert) ohne Durchgriff ($\mathbf{D} = \mathbf{0}$).
+> **Bezug zum Hauptdeck (Abschnitt 8.1, Zerlegungs-Folie):** Beim Feder-Masse-Dämpfer ($n = 2, m = p = 1$) selektiert $\mathbf{C} = (1 \;\; 0)$ den Ort $x_1$ (in den Folien auch als $y$ notiert) ohne Durchgriff ($\mathbf{D} = \mathbf{0}$).
 
 ---
 

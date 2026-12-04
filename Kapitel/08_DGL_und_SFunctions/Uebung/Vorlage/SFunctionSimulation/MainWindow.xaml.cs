@@ -91,8 +91,24 @@ namespace SFunctionSimulation
             double overshoot = Math.Max(0.0, (maxThetaAfterLoad - wTarget) / wTarget * 100.0);
             double maxXi = xiList.Select(Math.Abs).Max();
 
+            // 2-%-Einschwingzeit nach Lastwegfall (t >= 2.3s)
+            double band = Math.Max(0.02 * Math.Abs(wTarget), 1e-3);
+            int loadEndIndex = timeList.FindIndex(t => t >= 2.3);
+            string settlingDisplay = "nicht erreicht";
+            if (loadEndIndex >= 0 && Math.Abs(thetaList[^1] - wTarget) <= band)
+            {
+                int settledIndex = timeList.Count - 1;
+                while (settledIndex > loadEndIndex && Math.Abs(thetaList[settledIndex - 1] - wTarget) <= band)
+                {
+                    settledIndex--;
+                }
+                double settlingDuration = timeList[settledIndex] - 2.3;
+                settlingDisplay = $"{settlingDuration:F2} s";
+            }
+
             OvershootText.Text = $"Überschwingen (nach Last): {overshoot:F1} %";
             MaxXiText.Text = $"Max. |x_i|: {maxXi:F2}";
+            SettlingText.Text = $"Einschwingzeit (2 %): {settlingDisplay}";
             StatusNote.Text = antiWindup ? "Anti-Windup aktiv (Clamping)" : "Ohne Anti-Windup (Windup aktiv!)";
             StatusNote.Foreground = antiWindup ? System.Windows.Media.Brushes.ForestGreen : System.Windows.Media.Brushes.Crimson;
 

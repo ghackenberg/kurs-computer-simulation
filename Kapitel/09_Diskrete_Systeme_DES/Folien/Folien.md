@@ -37,7 +37,7 @@ Präsentation der Hausübung aus Termin 08 (**Stufe 1: Basisaufgabe** + **Stufe 
 <div class="two">
 
 #### Stufe 2 – Track A: DC-Servomotor (Industrie)
-- Zustandsraum-Modellierung ($i, \omega, \theta, T_{\text{Cu}}$)
+- Zustandsmodell ($i_A, \omega, \theta, x_i, T_{\text{Cu}}$)
 - Verfahrensvergleich Euler vs. Heun vs. RK4
 - PID-Lageregelung mit Lastsprung & Derating
 - Anti-Windup Clamping gegen Überschwingen

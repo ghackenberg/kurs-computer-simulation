@@ -145,7 +145,7 @@ Mit $z = i\beta$ ($\beta = \omega_0 h > 0$) entscheidet $|R(i\beta)| \le 1$:
 - Elektrischer Ankerkreis ($R_A = 2{,}0\,\Omega$, $L_A = 0{,}05\,\mathrm{H}$):
   $$T_{\text{el}} = \frac{L_A}{R_A} = 0{,}025\,\mathrm{s} = 25\,\mathrm{ms} \implies \lambda_{\text{el}} \approx -40\,\mathrm{s}^{-1}$$
 - Mechanisches Rotorverhalten läuft deutlich langsamer als $T_{\text{el}}$.
-- **Schrittweiten-Effekt:** Bereits bei $h \ge 0{,}025\,\mathrm{s}$ wird explizites Euler kritisch (Stabilitätsgrenze $2 / 40 = 0{,}05\,\mathrm{s}$); $h = 0{,}5\,\mathrm{ms}$ liefert dagegen sichere Reserve.
+- **Schrittweiten-Effekt:** Bereits ab $h > 0{,}025\,\mathrm{s}$ alterniert explizites Euler (Stabilitätsgrenze $2 / 40 = 0{,}05\,\mathrm{s}$); $h = 0{,}5\,\mathrm{ms}$ liefert dagegen sichere Reserve.
 
 </div>
 </div>
@@ -177,11 +177,11 @@ blockquote { margin-top: 12px; }
 | **System-Abstraktion** | Graph (`Model`, `Block`, `Connection`) | `ISFunction` (`ComputeDerivatives`,<br>`ComputeOutputs`) |
 | **Motorklasse** | `ClosedLoopMotorBlock` ($L \approx 0$) | `DCMotorWithAntiWindup` ($L_A = 0{,}05\,\mathrm{H}$) |
 | **Zustandsvektor** | **3 Zustände:** $\theta, \omega, x_I$ | **4 Zustände:** $i_A, \omega, \theta, x_i$<br>(Stufe 2 Track A: $+T_{\text{Cu}}$ Wicklungstemp.) |
-| **Streckenparameter** | $T_m = 0{,}05\,\mathrm{s}$, $K_S = 2{,}5\,\mathrm{rad/(s\cdot V)}$ (Code-Property: `Km`), $u_{\max} = 10\,\mathrm{V}$ | $R_A = 2{,}0\,\Omega$, $L_A = 0{,}05\,\mathrm{H}$,<br>$K_m = K_e = 0{,}1$, $U_{\max} = 24\,\mathrm{V}$ |
+| **Streckenparameter** | $T_m = 0{,}05\,\mathrm{s}$, $K_S = 2{,}5\,\mathrm{rad/(s\cdot V)}$ (Code-Property: `Km`), $u_{\max} = 10\,\mathrm{V}$ (Plot: $2{,}5\,\mathrm{V}$) | $R_A = 2{,}0\,\Omega$, $L_A = 0{,}05\,\mathrm{H}$,<br>$K_m = K_e = 0{,}1$, $U_{\max} = 24\,\mathrm{V}$ |
 | **I-Anteil-Skalierung** | $\dot{x}_I = K_i \cdot e$,<br>$u_{\text{raw}} = K_p e + x_I - K_d \omega$ | $\dot{x}_i = e$,<br>$u_{\text{raw}} = K_p e + K_i x_i + K_d \dot{e}$ |
 | **Solver-Aufruf** | `new RungeKutta4Solver(model)`<br>`.Solve(dt, tMax)` | `RungeKutta4Solver.Step(`<br>`system, t, x, u, h)` |
 
-> **Didaktischer Zusammenhang:** Bei konstantem Sollwert gilt $\dot{e} = -\omega$, und das Auslagern von $K_i$ in $u_{\text{raw}}$ ermöglicht direktes Anti-Windup-Clamping auf $\dot{x}_i = e$ (Plot-Vergleich: $+60{,}13\,\%$ vs. $+2{,}37\,\%$ Überschwinger).
+> **Didaktischer Zusammenhang:** Bei konstantem Sollwert gilt $\dot{e} = -\omega$; das Auslagern von $K_i$ in $u_{\text{raw}}$ erlaubt direktes Clamping auf $\dot{x}_i = e$ (Plot-Szenario: $u_{\max} = 2{,}5\,\mathrm{V}$, $K_p=55$, $K_i=345$, $K_d=1{,}3 \implies +60{,}13\,\%$ vs. $+2{,}37\,\%$).
 
 ---
 

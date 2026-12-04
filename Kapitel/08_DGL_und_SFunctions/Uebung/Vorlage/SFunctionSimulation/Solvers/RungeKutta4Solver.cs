@@ -66,12 +66,13 @@ namespace SFunctionSimulation.Solvers
         }
 
         // TODO [Stufe 1 - Aufgabe 1.1]:
-        // Implementieren Sie einen expliziten Euler-Schritt:
-        //   public static double[] StepEuler(ISFunction system, double t, double[] x, double[] u, double h)
-        // und testen Sie die numerische Stabilitätsgrenze bei h >= 0.025 s (T_el = L_A / R_A = 25 ms)!
+        // Erstellen Sie im Ordner Solvers/ eine eigene statische Klasse EulerExplicitSolver mit:
+        //   public static double[] Step(ISFunction system, double t, double[] x, double[] u, double h)
+        // und testen Sie den Oszillationsbeginn (z = -1) ab h > 0.025 s (T_el = L_A / R_A = 25 ms)
+        // sowie die Dahlquist-Stabilitätsgrenze (z = -2, Divergenz) bei h > 0.050 s!
 
         // TODO [Stufe 2 - Track A]:
-        // Implementieren Sie das 2-stufige Verfahren von Heun (RK2):
-        //   public static double[] StepHeun(ISFunction system, double t, double[] x, double[] u, double h)
+        // Erstellen Sie im Ordner Solvers/ eine eigene statische Klasse HeunSolver mit dem 2-stufigen Verfahren von Heun (RK2):
+        //   public static double[] Step(ISFunction system, double t, double[] x, double[] u, double h)
     }
 }

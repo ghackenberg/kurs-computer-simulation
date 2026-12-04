@@ -90,7 +90,7 @@ Warum wird in produktiven C\#-Simulationskernen stattdessen fast immer die Anwei
 }
 
 
-::Q4_7_Zustandsraum_Butcher_und_Fehlerordnung::[markdown]Welche der folgenden Aussagen zur Überführung mechanischer Differentialgleichungen in den Zustandsraum sowie zu expliziten Runge-Kutta-Verfahren sind **mathematisch und numerisch zutreffend**? *(Wählen Sie alle richtigen Aussagen)* {
+::Q4_7_Zustandsraum_SFunction_und_Fehlerordnung::[markdown]Welche der folgenden Aussagen zur Überführung mechanischer Differentialgleichungen in den Zustandsraum sowie zu expliziten Runge-Kutta-Verfahren sind **mathematisch und numerisch zutreffend**? *(Wählen Sie alle richtigen Aussagen)* {
 ~%50%Eine Bewegungsgleichung zweiter Ordnung (m*x'' + d*x' + c*x = F(t)) wird über den Zustandsvektors x = (x1, x2)^T = (x, x')^T in ein System aus zwei gekoppelten Differentialgleichungen erster Ordnung überführt. #Richtig! Jede DGL n-ter Ordnung lässt sich in ein System von n DGLs 1. Ordnung transformieren.
 ~%50%Das klassische Runge-Kutta-Verfahren 4. Ordnung (RK4) wertet die rechte Seite pro Zeitschritt viermal aus (k1, k2, k3, k4) und besitzt einen lokalen Fehler der Ordnung O(h^5) sowie einen globalen Fehler von O(h^4). #Richtig! Bei Einschrittverfahren ist die globale Fehlerordnung stets um eins niedriger als die lokale Fehlerordnung.
 ~%-50%Halbiert man beim expliziten Euler-Verfahren (Konvergenzordnung p = 1) die Zeitschrittweite h -> h/2, so sinkt der globale Integrationsfehler am Ende des Simulationsintervalls auf ein Sechzehntel (1/16) seines ursprünglichen Werts. #Falsch! Beim Euler-Verfahren (p = 1) halbiert sich der globale Fehler lediglich auf 1/2; der Faktor 1/16 = (1/2)^4 gilt nur für RK4.

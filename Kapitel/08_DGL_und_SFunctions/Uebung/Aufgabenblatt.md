@@ -116,7 +116,7 @@ $$\frac{\mathrm{d}x_{\text{i}}}{\mathrm{d}t} = \begin{cases} 0 & \text{wenn ges�
 - Öffnen Sie die Solution `Vorlage/SFunctionSimulation.sln` und untersuchen Sie das S-Function-Interface (`Core/ISFunction.cs`), den klassischen RK4-Integrator (`Solvers/RungeKutta4Solver.cs`), das 4-Zustands-Servomotormodell (`Models/DCMotorWithAntiWindup.cs`) sowie die `ScottPlot`-Visualisierung in `MainWindow.xaml.cs`.
 
 1. **Aufgabe 1.1 – Expliziter Euler (`EulerExplicitSolver.Step`) & Stabilitätsgrenze testen:**
-   - Erstellen Sie im Ordner `Solvers/` (oder in `RungeKutta4Solver.cs`) eine statische Methode `EulerExplicitSolver.Step(ISFunction system, double t, double[] x, double[] u, double h)`:
+   - Erstellen Sie im Ordner `Solvers/` eine statische Klasse `EulerExplicitSolver` mit der Methode `EulerExplicitSolver.Step(ISFunction system, double t, double[] x, double[] u, double h)`:
      $$\mathbf{x}_{k+1} = \mathbf{x}_k + h \cdot \mathbf{f}(t_k, \mathbf{x}_k, \mathbf{u}_k)$$
    - Testen Sie in `MainWindow.xaml.cs` (`RunSimulation`) für größere Schrittweiten (z. B. $h = 0{,}025\,\text{s}$ bzw. $h = 0{,}055\,\text{s}$), ab welcher Schrittweite der explizite Euler wegen des schnellen elektrischen Eigenwerts ($\lambda_{\text{el}} \approx -40\,\text{s}^{-1}$, Dahlquist-Grenze $|1 + h\lambda| \le 1 \implies h_{\max,\text{Euler}} \approx 50\,\text{ms}$) numerisch oszilliert/explodiert, während `RungeKutta4Solver` ($|R(h\lambda)| \le 1$ bis $|h\lambda| \approx 2{,}785$) stabil bleibt!
 2. **Aufgabe 1.2 – Eigenständige Klasse `PidController` extrahieren:**
@@ -235,7 +235,7 @@ Für die volle Punktzahl (10 Punkte) müssen folgende Kriterien erfüllt sein:
 | :--- | :---: | :--- |
 | **S-Function & Mehrstufen-Solver** | 3 P. | Mathematisch korrekte Kapselung der DGLn in `ISFunction`; saubere Implementierung von Euler (RK1), Heun (RK2) und RK4 ohne Seiteneffekte. |
 | **PID-Kapselung & Anti-Windup Clamping** | 3 P. | Vollständige Implementierung von Conditional Integration ($e \cdot u_{\text{raw}} > 0$) in einer eigenständigen `PidController`-Klasse. |
-| **Erweiterte Domänenmodellierung & Plots** | 2 P. | **Track A:** Elektro-thermisches 5-Zustands-Modell ($T_{\text{Cu}}$) mit Derating & Solver-Vergleich.<br>**Track B:** Nichtlineare 6-DOF-Booster-Landung bei Windböe MIT vs. OHNE Anti-Windup in ScottPlot 5. |
+| **Erweiterte Domänenmodellierung & Plots** | 2 P. | **Track A:** Elektro-thermisches 5-Zustands-Modell ($T_{\text{Cu}}$) mit Derating & Solver-Vergleich.<br>**Track B:** Nichtlineare 3-DOF-Booster-Landung (6 Zustände) bei Windböe MIT vs. OHNE Anti-Windup in ScottPlot 5. |
 | **Numerische Validierung & Bericht** | 2 P. | Abgleich gegen den analytischen Grenzfall ($\omega_{\infty} = 200\,\text{rad/s}$ für $t \to 8\,\text{s}$) sowie Schrittweiten-/Stabilitätsdiskussion in `README.md`. |
 | **Gesamt** | **10 P.** | **100 % der Übungseinheit** |
 
