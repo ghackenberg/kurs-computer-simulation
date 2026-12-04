@@ -1,4 +1,4 @@
-# Quiz 03 - Test 01 (Vorbereitungstest): 1D-FEM-Stab, Amdahl-Speedup & 3D-Kamera
+# Quiz 03 - Test 01 (Vorbereitungstest): 1D-FEM-Kette, Amdahl mit Overhead & OrbitCamera-Tracing
 
 **Test-ID:** `Test_01_Vorbereitung`  
 **Kategorie:** `$course$/Quiz_03_Termin_08/Test_01_Vorbereitung`  
@@ -6,192 +6,206 @@
 
 ---
 
-## Frage 1 [Q03_T01_Q1]: Elastischer 1D-Fachwerkstab: Axiale Federsteifigkeit und Knotenverschiebung *(cloze, 2.0 Pkt.)*
+## Frage 1 [Q03_T01_Q1]: Elastische 1D-Fachwerkkette: Knotenverschiebung und Normalkraftverteilung *(cloze, 2.0 Pkt.)*
 
-Ein horizontaler Stahl-Zugstab eines ebenen Fachwerks ist am linken Knoten $0$ fest eingespannt ($u_{0x} = 0$, $u_{0y} = 0$) und wird am rechten Knoten $1$ in positiver X-Richtung mit einer statischen Horizontalkraft von $F_x = 84\,\text{kN}$ belastet. Die Material- und Geometriekennwerte betragen: Elastizitätsmodul $E = 210\,\text{GPa} = 2{,}1 \cdot 10^{11}\,\text{N/m}^2$, Querschnittsfläche $A = 2{,}0\,\text{cm}^2 = 2{,}0 \cdot 10^{-4}\,\text{m}^2$ und unverformte Stablänge $L = 2{,}5\,\text{m}$.
+Zwei kollineare Stahl-Zugstäbe ($E = 200\,\text{GPa}$) bilden eine gerade 1D-Kette entlang der X-Achse. Stab 1 verbindet den fest eingespannten Knoten $0$ ($x_0 = 0$) mit Knoten $1$ ($x_1 = 2{,}0\,\text{m}$) bei einer Querschnittsfläche von $A_1 = 3{,}0\,\text{cm}^2$. Stab 2 schließt von Knoten $1$ bis zum ebenfalls fest eingespannten Knoten $2$ ($x_2 = 4{,}0\,\text{m}$) mit einer Querschnittsfläche von $A_2 = 1{,}5\,\text{cm}^2$ an ($u_{0x} = u_{2x} = 0$). Am mittleren Knoten $1$ greift eine horizontale Einzellast $F_{1x} = +45\,\text{kN}$ an.
 
-**a)** Berechnen Sie die axiale Stabsteifigkeit $k$ in **Meganewton pro Meter ($\text{MN/m}$)**: {1:NUMERICAL:=16.8:0.1#Exakt! k = (2.1e11 * 2.0e-4) / 2.5 = 4.2e7 / 2.5 = 1.68e7 N/m = 16.8 MN/m.~%50%16800000:1000#Teilpunkte: 16800000 ist der Wert in N/m statt in MN/m (Faktor 10^6).~%50%168:1#Teilpunkte: Einheitenfehler bei der Querschnittsfläche (cm^2 zu m^2 ist Faktor 10^-4, nicht 10^-3).}
+**a)** Berechnen Sie die resultierende horizontale Verschiebung $u_{1x}$ des mittleren Knotens $1$ in **Millimetern ($\text{mm}$)**: {1:NUMERICAL:=1.0:0.02#Exakt! Mit k1 = 30 MN/m und k2 = 15 MN/m wirkt K_ff = k1 + k2 = 45 MN/m, also u1 = 45 kN / 45 MN/m = 1.0 mm.~%50%1.5:0.02#Teilpunkte: 1.5 mm beruecksichtigt nur Stab 1 (45 kN / 30 MN/m) ohne die Parallelschaltung beider Staebe.~%50%0.001:0.0002#Teilpunkte: 0.001 m ist die Knotenverschiebung in Metern statt in Millimetern (1.0 mm).~%50%3.0:0.02#Teilpunkte: 3.0 mm betrachtet nur den weicheren Stab 2 (45 kN / 15 MN/m) statt der gekoppelten Gesamtkette.}
 
-**b)** Berechnen Sie die resultierende horizontale Knotenverschiebung $u_{1x}$ in **Millimetern ($\text{mm}$)**: {1:NUMERICAL:=5.0:0.05#Richtig! u_1x = 84000 N / 1.68e7 N/m = 0.005 m = 5.0 mm.~%50%0.005:0.0005#Teilpunkte: 0.005 m ist die Verschiebung in Metern statt in Millimetern (5.0 mm).~%50%50:0.5#Teilpunkte: Folgefehler aus der Zehnerpotenz-Umrechnung von kN oder cm^2.}
+**b)** Berechnen Sie die axiale Normalkraft $N_1$ in **Stab 1** (zwischen Knoten $0$ und $1$) in **Kilonewton ($\text{kN}$)** inklusive Vorzeichen: {1:NUMERICAL:=30.0:0.2#Richtig! Stab 1 wird durch u1 = +1.0 mm gedehnt, sodass N1 = k1 * u1 = 30 MN/m * 0.001 m = +30.0 kN (Zug) entsteht.~%50%-30.0:0.2#Teilpunkte: Betrag korrekt, aber Vorzeichenfehler! Da u1 > u0 gilt, erfährt Stab 1 Zug (N1 > 0).~%50%45.0:0.2#Teilpunkte: 45.0 kN weist die gesamte Knotenkraft Stab 1 zu, ohne den Lastabtrag über Stab 2 (-15 kN Druck) einzurechnen.~%50%15.0:0.2#Teilpunkte: 15.0 kN ist der Betrag der Normalkraft in Stab 2 statt in Stab 1.}
 
 
 **Musterherleitung & Gesamt-Feedback:**
 
 **Musterherleitung:**
 
-  * **Axiale Stabsteifigkeit:** $k = \frac{E \cdot A}{L} = \frac{2{,}1 \cdot 10^{11}\,\text{N/m}^2 \cdot 2{,}0 \cdot 10^{-4}\,\text{m}^2}{2{,}5\,\text{m}} = \frac{4{,}2 \cdot 10^7\,\text{N}}{2{,}5\,\text{m}} = 1{,}68 \cdot 10^7\,\text{N/m} = 16{,}8\,\text{MN/m}$.
+  * **Einzelsteifigkeiten:** $k_1 = \frac{2{,}0 \cdot 10^{11}\,\text{N/m}^2 \cdot 3{,}0 \cdot 10^{-4}\,\text{m}^2}{2{,}0\,\text{m}} = 30{,}0\,\text{MN/m}$ und $k_2 = \frac{2{,}0 \cdot 10^{11} \cdot 1{,}5 \cdot 10^{-4}}{2{,}0} = 15{,}0\,\text{MN/m}$.
 
-  * **Knotenverschiebung:** Aus $k \cdot u_{1x} = F_x$ folgt mit $F_x = 84\,000\,\text{N}$: $u_{1x} = \frac{8{,}4 \cdot 10^4\,\text{N}}{1{,}68 \cdot 10^7\,\text{N/m}} = 0{,}005\,\text{m} = 5{,}0\,\text{mm}$.
+  * **Knotenverschiebung:** Am gemeinsamen freien Knoten $1$ addieren sich beide Federsteifigkeiten zu $K_{ff} = k_1 + k_2 = 45{,}0\,\text{MN/m}$. Damit folgt $u_{1x} = \frac{F_{1x}}{K_{ff}} = \frac{45\,000\,\text{N}}{45 \cdot 10^6\,\text{N/m}} = 0{,}001\,\text{m} = 1{,}0\,\text{mm}$.
+
+  * **Normalkraft in Stab 1:** $N_1 = k_1 \cdot (u_{1x} - u_{0x}) = 30 \cdot 10^6\,\text{N/m} \cdot 0{,}001\,\text{m} = +30\,000\,\text{N} = +30{,}0\,\text{kN}$ (Stab 2 erhält im Gegenzug $-15{,}0\,\text{kN}$ Druck; Summe $30 - (-15) = 45\,\text{kN}$).
 
 ---
 
-## Frage 2 [Q03_T01_Q2]: Amdahlsches Gesetz: Parallelen Speedup auf 4 Kernen berechnen *(numerical, 1.5 Pkt.)*
+## Frage 2 [Q03_T01_Q2]: Amdahlsches Gesetz mit Synchronisations-Overhead: Effektiven Speedup berechnen *(numerical, 1.5 Pkt.)*
 
-Ein simulationsgestützter Berechnungsalgorithmus benötigt für einen Lauf auf einem einzelnen Prozessorkern genau $100\,\text{ms}$. Eine Profiling-Analyse ergibt, dass $20\,\%$ dieser Laufzeit auf zwingend sequentielle Vorbereitungs- und Synchronisationsroutinen entfallen ($s = 0{,}20$). Der verbleibende Anteil von $80\,\%$ ($f_{\text{par}} = 0{,}80$) lässt sich ohne Kommunikationsverlust parallelisieren.
+Eine Partikelsimulation benötigt auf einem einzelnen Prozessorkern genau $T_1 = 200\,\text{ms}$. Davon entfallen $20\,\%$ ($s = 0{,}20$) auf rein sequentielle Vor- und Nachbereitung. Beim Ausführen auf $p = 4$ CPU-Kernen fällt pro Durchlauf zusätzlich ein konstanter Barrier- und ThreadPool-Overhead von $\Delta T_{\text{sync}} = 20\,\text{ms}$ an.
 
-Berechnen Sie den theoretisch maximal erreichbaren Gesamt-Speedup $S(4)$ bei Ausführung auf einer Workstation mit $p = 4$ identischen Prozessorkernen.
+Berechnen Sie den tatsächlich erreichten **effektiven Speedup** $S_{\text{eff}}(4)$ auf $4$ Kernen.
 
 **Automatische Bewertung & Teilpunkte (`numerical`):**
-* **Wert `2.5` (± `0.05`) → 100%:** Exakt! S(4) = 1 / (0.20 + 0.80 / 4) = 1 / 0.40 = 2.50.
-* **Wert `3.2` (± `0.05`) → 50%:** Teilpunkte: Sie haben f_par * p = 0.80 * 4 = 3.2 gerechnet statt die sequentielle Basiszeit im Nenner von Amdahls Gesetz zu berücksichtigen.
-* **Wert `0.4` (± `0.01`) → 50%:** Teilpunkte: 0.40 ist die relative Laufzeit T(4)/T(1), gefragt war aber deren Kehrwert (Speedup S = 1 / 0.40 = 2.5).
+* **Wert `2.0` (± `0.02`) → 100%:** Exakt! Ohne Overhead wäre T_4 = 200 * (0.20 + 0.80 / 4) = 80 ms; mit 20 ms Overhead ergibt sich T_4 = 100 ms und S_eff(4) = 200 / 100 = 2.0.
+* **Wert `2.5` (± `0.02`) → 50%:** Teilpunkte: 2.5 ist der theoretische Amdahl-Speedup ohne Berücksichtigung des Synchronisations-Overheads von 20 ms.
+* **Wert `0.5` (± `0.02`) → 50%:** Teilpunkte: 0.50 ist das Laufzeitverhältnis T_4 / T_1 (100 ms / 200 ms), gefragt war jedoch dessen Kehrwert S_eff(4).
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Musterherleitung (Amdahlsches Gesetz):**
+**Musterherleitung:**
 
-Die normierte Laufzeit auf $p = 4$ Kernen beträgt $\frac{T_4}{T_1} = s + \frac{1 - s}{p} = 0{,}20 + \frac{0{,}80}{4} = 0{,}20 + 0{,}20 = 0{,}40$.  
+1. Idealer Amdahl-Anteil auf $4$ Kernen: $T_{4,\text{ideal}} = T_1 \cdot \left(s + \frac{1 - s}{4}\right) = 200\,\text{ms} \cdot (0{,}20 + 0{,}20) = 80\,\text{ms}$.
 
-Der Speedup ist der Kehrwert: $S(4) = \frac{1}{0{,}40} = 2{,}50$.
+2. Gesamtlaufzeit inkl. Synchronisation: $T_{4,\text{eff}} = 80\,\text{ms} + 20\,\text{ms} = 100\,\text{ms} \implies S_{\text{eff}}(4) = \frac{T_1}{T_{4,\text{eff}}} = \frac{200\,\text{ms}}{100\,\text{ms}} = 2{,}0$.
 
 ---
 
-## Frage 3 [Q03_T01_Q3]: C#-Code-Tracing: Kartesische Kameraposition aus Kugelkoordinaten (`OrbitCamera`) *(numerical, 1.5 Pkt.)*
+## Frage 3 [Q03_T01_Q3]: C#-Code-Tracing: Mehrstufige Kameraschwenk-Schleife (`OrbitCamera`) *(numerical, 1.5 Pkt.)*
 
-Eine `OrbitCamera` in einer `SharpGL`-Anwendung blickt auf den Zielpunkt `(2.0, 1.0, 3.0)` und ermittelt ihre kartesische Augenposition mit folgendem C#-Code:
+Eine `OrbitCamera` durchläuft zwei aufeinanderfolgende Pan-Kommandos bei wechselndem Azimutwinkel mit anschließender Grenzwertkorrektur auf `lookZ`:
 
 ```csharp
-double lookAtX = 2.0;
-double distance = 10.0;
-double azRad = 30.0 * Math.PI / 180.0; // Azimut theta = 30 Grad
-double elRad = 60.0 * Math.PI / 180.0; // Elevation phi = 60 Grad
-double eyeX = lookAtX + distance * Math.Cos(elRad) * Math.Sin(azRad);
+double lookX = 1.0;
+double lookZ = -2.0;
+double[] azimuts = { 0.0, 90.0 };
+double[] dRight  = { 3.0,  4.0 };
+
+for (int i = 0; i < azimuts.Length; i++)
+{
+    double th = azimuts[i] * Math.PI / 180.0;
+    lookX -= dRight[i] * Math.Cos(th);
+    lookZ += dRight[i] * Math.Sin(th);
+    if (lookX < 0.0)
+        lookZ += 0.5;
+}
+
+double result = lookX + lookZ;
 ```
 
-Welchen exakten numerischen Wert (in Metern) besitzt die Variable `eyeX` nach Ausführung dieses Ausschnitts?
+Welchen exakten numerischen Wert besitzt `result` nach Beendigung der Schleife?
 
 **Automatische Bewertung & Teilpunkte (`numerical`):**
-* **Wert `4.5` (± `0.02`) → 100%:** Richtig! cos(60°) = 0.5 und sin(30°) = 0.5; eyeX = 2.0 + 10.0 * 0.5 * 0.5 = 4.5 m.
-* **Wert `2.5` (± `0.02`) → 50%:** Teilpunkte: Sie haben den Zielpunkt-Offset lookAtX = 2.0 m vergessen (0 + 2.5 = 2.5 m).
-* **Wert `7.0` (± `0.02`) → 50%:** Teilpunkte: Sie haben den Faktor cos(60°) = 0.5 der Elevation vergessen (2.0 + 10.0 * 0.5 = 7.0 m).
+* **Wert `1.0` (± `0.02`) → 100%:** Richtig! Schritt 0 liefert lookX = -2.0, lookZ = -1.5; Schritt 1 liefert lookX = -2.0, lookZ = 2.5 + 0.5 = 3.0; Summe = -2.0 + 3.0 = 1.0.
+* **Wert `0.5` (± `0.02`) → 50%:** Teilpunkte: Die Korrektur if (lookX < 0.0) greift in beiden Schleifendurchläufen und nicht nur einmal (ergäbe -2.0 + 2.5 = 0.5).
+* **Wert `0.0` (± `0.02`) → 50%:** Teilpunkte: Sie haben die bedingte Korrektur lookZ += 0.5 vollständig übersehen (-2.0 + 2.0 = 0.0).
+* **Wert `6.0` (± `0.02`) → 50%:** Teilpunkte: Vorzeichenfehler bei lookX -= dRight * cos(th); mit positivem Vorzeichen steigt lookX auf 4.0 (4.0 + 2.0 = 6.0).
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Musterherleitung:** Mit $\cos(60^\circ) = 0{,}5$ und $\sin(30^\circ) = 0{,}5$ ergibt sich $x_{\text{eye}} = x_{\text{look}} + r \cdot \cos\phi \cdot \sin\theta = 2{,}0 + 10{,}0 \cdot 0{,}5 \cdot 0{,}5 = 4{,}5\,\text{m}$.
+**Musterherleitung:**
+
+  * **Iteration $i = 0$ ($\theta = 0^\circ$, $\Delta_{\text{right}} = 3{,}0$):** $\cos(0^\circ) = 1$, $\sin(0^\circ) = 0 \implies$ `lookX = 1.0 - 3.0 = -2.0`, `lookZ = -2.0`. Da `lookX < 0.0` gilt, folgt `lookZ = -1.5`.
+
+  * **Iteration $i = 1$ ($\theta = 90^\circ$, $\Delta_{\text{right}} = 4{,}0$):** $\cos(90^\circ) = 0$, $\sin(90^\circ) = 1 \implies$ `lookX = -2.0`, `lookZ = -1.5 + 4.0 = 2.5`. Erneut ist `lookX < 0.0`, daher `lookZ = 3.0`. Ergebnis: `result = -2.0 + 3.0 = 1.0`.
 
 ---
 
-## Frage 4 [Q03_T01_Q4]: C#-Code-Lückentext: Matrix-Stack-Isolation in `SceneNode.Render` *(gapselect, 1.0 Pkt.)*
+## Frage 4 [Q03_T01_Q4]: C#-Code-Lückentext: Lokale Geometrie-Isolation mit dem Einheitswürfel *(gapselect, 1.0 Pkt.)*
 
-Vervollständigen Sie die rekursive Methode `Render(OpenGL gl)` der Klasse `SceneNode`, damit die Transformation eines Elternknotens korrekt auf alle Kindknoten wirkt, Geschwisterknoten jedoch isoliert bleiben:
+Vervollständigen Sie die Hilfsmethode `RenderArmSegment`, die einen um den Ursprung zentrierten Einheitswürfel (`[-0.5, +0.5]^3`) als Ausleger der Länge `length` entlang der lokalen `+X`-Achse zeichnet, ohne die Matrix für nachfolgende Bauteile zu verändern:
 
 ```csharp
-public virtual void Render(OpenGL gl)
+public void RenderArmSegment(OpenGL gl, float length, float thickness)
 {
     gl.[[1]]();
-    gl.Translate(Tx, Ty, Tz);
-    // Rotationen & Skalierung ...
-    RenderCustomGeometry?.Invoke(gl);
-    foreach (var child in Children)
-    {
-        child.[[2]](gl);
-    }
+    gl.[[2]](0.5f * length, 0.0f, 0.0f);
+    gl.Scale(length, thickness, thickness);
+    DrawUnitCube(gl);
     gl.[[3]]();
 }
 ```
 
 **Dropdown-Optionen (`gapselect`):**
 * `[[1]]` (Gruppe 1): `PushMatrix`
-* `[[2]]` (Gruppe 2): `Render`
+* `[[2]]` (Gruppe 2): `Translate`
 * `[[3]]` (Gruppe 3): `PopMatrix`
 * `[[4]]` (Gruppe 1): `LoadIdentity`
-* `[[5]]` (Gruppe 1): `MatrixMode`
-* `[[6]]` (Gruppe 2): `RemoveChild`
-* `[[7]]` (Gruppe 2): `GetWorldMatrix`
-* `[[8]]` (Gruppe 3): `Flush`
-* `[[9]]` (Gruppe 3): `Clear`
+* `[[5]]` (Gruppe 1): `Flush`
+* `[[6]]` (Gruppe 2): `Scale`
+* `[[7]]` (Gruppe 2): `Normal`
+* `[[8]]` (Gruppe 3): `LoadIdentity`
+* `[[9]]` (Gruppe 3): `End`
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Erklärung:** `gl.PushMatrix()` sichert die aktuelle ModelView-Matrix des Elternknotens auf dem OpenGL-Matrix-Stack. Nach dem Zeichnen des Knotens und dem rekursiven Aufruf `child.Render(gl)` für alle Kinder stellt `gl.PopMatrix()` exakt die ursprüngliche Elternmatrix für nachfolgende Geschwisterknoten wieder her.
+**Erklärung:** `gl.PushMatrix()` sichert die aktuelle Knotenmatrix auf dem Stack. Anschließend verschiebt `gl.Translate(0.5f * length, 0.0f, 0.0f)` den Einheitswürfel so, dass ein Ende im Gelenkpunkt `(0, 0, 0)` liegt, während `gl.Scale(length, ...)` auf die Baulänge streckt. `gl.PopMatrix()` stellt abschließend die ursprüngliche Matrix für Geschwister- und Kindknoten wieder her.
 
 ---
 
-## Frage 5 [Q03_T01_Q5]: Konzept-Zuordnung: Statik-Modelle & Lösungsverfahren (Kapitel 07) *(matching, 1.0 Pkt.)*
+## Frage 5 [Q03_T01_Q5]: Konzept-Zuordnung: Statik-Problemstellungen & Lösungsverfahren (Kapitel 07) *(matching, 1.0 Pkt.)*
 
-Ordnen Sie den vier ingenieurwissenschaftlichen Problemstellungen aus Kapitel 07 jeweils den passenden mathematischen Ansatz bzw. Löser zu (beachten Sie die zwei Überhang-Distraktoren).
+Ordnen Sie den vier konkreten Berechnungsaufgaben aus der Tragwerks- und Roboteranalyse jeweils das passende mathematische Verfahren zu (beachten Sie zwei Überhang-Distraktoren).
 
 **Zuordnungspaare & Überhang-Distraktoren (`matching`):**
-* Stabkräfte eines statisch bestimmten idealen Fachwerks aus Knotengleichgewichten mit unsymmetrischer Geometriematrix berechnen $\to$ **LU-Zerlegung für reguläre unsymmetrische Systeme A*s = b**
-* Verschiebungen eines auch statisch überbestimmten elastischen Fachwerks nach Blockpartitionierung lösen $\to$ **Cholesky-Zerlegung K_ff = L*L^T für symmetrisch positiv definite Matrizen**
-* Iterative Lösung nichtlinearer Gleichungen der inversen SCARA-Kinematik abseits von Singularitäten $\to$ **Newton-Raphson-Verfahren mit Jacobi-Matrix J*delta = -r**
-* Numerisch stabiles Lösen der SCARA-Inverskinematik nahe der gestreckten Singularität det(J) = 0 $\to$ **Damped Least Squares (J^T*J + lambda^2*I)*delta = -J^T*r**
-* *(Überhang-Distraktor)* $\to$ Unbeschränkte Strafzahl-Addition k_global[dof,dof] += 1e19 (Penalty-Verfahren)
-* *(Überhang-Distraktor)* $\to$ Explizites Umstellen jeder Spalte ohne Partitionierung per Matrix.Inverse()
+* Stabkräfte einer Brücke ohne elastische Dehnung bei statisch bestimmter Lagerung aus Gleichgewichtszeilen bestimmen $\to$ **LU-Zerlegung für quadratische, unsymmetrische Koeffizientenmatrizen**
+* Knotenverschiebungen eines mehrfach überkreuzten elastischen Kragträgers nach Abtrennung der Festlager berechnen $\to$ **Cholesky-Faktorisierung auf der reduzierten symmetrisch positiv definiten Teilmatrix**
+* Gelenkwinkelkorrekturen für einen Zielpunkt im Inneren des SCARA-Arbeitsraums iterativ bestimmen $\to$ **Newton-Raphson-Verfahren auf der regulären quadratischen Jacobi-Matrix**
+* Gelenkwinkelschritt nahe der voll gestreckten SCARA-Grenzlage numerisch stabilisieren $\to$ **Damped Least Squares über gedämpfte Normalengleichungen**
+* *(Überhang-Distraktor)* $\to$ Damped Least Squares für lineare Stabtragwerke ohne Konvergenzprobleme
+* *(Überhang-Distraktor)* $\to$ Direktes Invertieren der ungelagerten Systemmatrix vor dem Lagereinbau
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Lösung:** Ideale Fachwerke liefern eine unsymmetrische Matrix $\mathbf{A}$ (LU), elastische FEM-Systeme eine SPD-Matrix $\mathbf{K}_{ff}$ (Cholesky), nichtlineare Kinematik nutzt Newton-Raphson und nahe Singularitäten stabilisiert Damped Least Squares.
+**Lösung:** Statisch bestimmte ideale Systeme führen auf unsymmetrische Koeffizientenmatrizen (LU), elastische Fachwerke nach Blockpartitionierung auf SPD-Systeme (Cholesky), nichtlineare Kinematik abseits der Grenzen auf Newton-Raphson und gestreckte Randposen ($\det\mathbf{J} \approx 0$) auf Damped Least Squares.
 
 ---
 
-## Frage 6 [Q03_T01_Q6]: 3D-Orbitkamera: Schutz vor Pol-Singularität (Gimbal Lock) *(multichoice, 1.0 Pkt.)*
+## Frage 6 [Q03_T01_Q6]: 3D-Orbitkamera: Hintergrund der Elevationsbegrenzung *(multichoice, 1.0 Pkt.)*
 
-In der Klasse `OrbitCamera` bewegt sich die Kamera in Kugelkoordinaten um `LookAt`, während `gl.LookAt` den festen Welt-Up-Vektor $\vec{e}_{\text{up}} = (0, 1, 0)^\top$ übergibt. Warum wird `ElevationDeg` per `Math.Clamp(value, -85.0, 85.0)` begrenzt?
+In `OrbitCamera` wird der Elevationswinkel `ElevationDeg` intern auf das Intervall `[-85.0, +85.0]` Grad begrenzt, während `gl.LookAt` den festen Welt-Up-Vektor `(0, 1, 0)` verwendet. Welcher mathematische Effekt tritt auf, wenn auf diese Begrenzung verzichtet wird und der Nutzer genau `+90°` erreicht?
 
 **Antwortoptionen (Single-Choice):**
-* [x] **(100%)** Bei genau 90 Grad verläuft der Sehstrahl parallel zum festen Up-Vektor, sodass das Kreuzprodukt für den Kamera-Rechtsvektor zum Nullvektor kollabiert.
-  * *Feedback:* Richtig! Wenn Blickrichtung f und Up-Vektor e_up kollinear sind, verschwindet f x e_up und die View-Matrix entartet bzw. springt unkontrolliert um 180 Grad.
-* [ ] (0%) Oberhalb von 85 Grad schneidet die hintere Clipping-Ebene zFar immer direkt den Weltursprung, sodass alle Dreiecke vor dem Zeichnen verworfen werden.
-  * *Feedback:* Falsch. Die Clipping-Ebenen zNear und zFar hängen vom Kamera-Abstand Distance ab und nicht vom Elevationswinkel ElevationDeg.
-* [ ] (0%) Die Methoden Math.Sin und Math.Cos sind in der .NET-Runtime nur bis maximal 85 Grad definiert und werfen bei genau 90 Grad eine ArithmeticException.
-  * *Feedback:* Falsch. Trigonometrische Standardfunktionen sind in .NET für beliebige reelle Winkel im Bogenmaß ohne Ausnahme definiert.
-* [ ] (0%) Ab einem Winkel von 90 Grad vertauscht die Grafikkarte automatisch alle Normalenvektoren nach innen, wodurch das Backface-Culling das gesamte Modell ausblendet.
-  * *Feedback:* Falsch. Eine Kameradrehung ändert nur die Sichtmatrix, invertiert jedoch keine Oberflächennormalen oder den Umlaufsinn von Polygonen.
+* [x] **(100%)** Der Blickvektor verläuft kollinear zum festen Welt-Up-Vektor, wodurch das Kreuzprodukt der Seitenachse kollabiert.
+  * *Feedback:* Richtig! `gl.LookAt` bildet die lokale Kamera-Rechtsachse über das Kreuzprodukt f x e_up; bei parallelen Vektoren wird es null und die View-Matrix springt unkontrolliert.
+* [ ] (0%) Die zNear-Clipping-Ebene schneidet ab exakt 90 Grad den Zielpunkt LookAt, weshalb die Geometrie abgeschnitten wird.
+  * *Feedback:* Falsch. Die Clipping-Ebenen zNear und zFar beziehen sich auf den radialen Abstand entlang der Blickachse, unabhängig von der Elevation.
+* [ ] (0%) Der modulo-basierte Azimut-Wrap auf 360 Grad kehrt bei 90 Grad das Vorzeichen von zEye in der View-Matrix um.
+  * *Feedback:* Falsch. Der Azimutwinkel steuert die Rotation in der XZ-Ebene unabhängig vom Polabstand phi und erzeugt keinen Vorzeichenwechsel bei 90 Grad.
+* [ ] (0%) Die Normalenvektoren im Phong-Modell wechseln in der Kameratransformation ihr Vorzeichen und verdunkeln die Szene.
+  * *Feedback:* Falsch. Eine View-Drehung erhält die Determinante +1 einer reinen Rotation und invertiert weder Oberflächennormalen noch die Lichtrichtung.
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Begründung:** `gl.LookAt` bildet ein orthonormales Kamerasystem über $\vec{s} = \vec{f} \times \vec{e}_{\text{up}}$. Im Zenit oder Nadir ($\phi = \pm 90^\circ$) gilt $\vec{f} \parallel \vec{e}_{\text{up}}$, damit $\vec{s} = \vec{0}$ (Pol-Singularität / Gimbal Lock). Die $5^\circ$-Polkappe $[-85^\circ, +85^\circ]$ verhindert diese Entartung zuverlässig.
+**Begründung:** Für den Aufbau der orthonormalen Kamerabasis berechnet `gl.LookAt` die seitliche X-Achse der Kamera als $\vec{s} = \vec{f} \times \vec{e}_{\text{up}}$. Im Zenit ($\phi = +90^\circ$) und Nadir ($\phi = -90^\circ$) stehen Blickrichtung $\vec{f}$ und Welt-Up-Vektor $\vec{e}_{\text{up}} = (0, 1, 0)^\top$ parallel, sodass $\vec{s} = \vec{0}$ entsteht (Pol-Singularität / Gimbal Lock).
 
 ---
 
-## Frage 7 [Q03_T01_Q7]: C#-Bug-Diagnose: Race Condition (Lost Update) in `Parallel.For` *(multichoice, 1.0 Pkt.)*
+## Frage 7 [Q03_T01_Q7]: C#-Code-Diagnose: Parallele Zählerschleife mit inkonsistentem Ergebnis *(multichoice, 1.0 Pkt.)*
 
-In einer Monte-Carlo-Simulation soll gezählt werden, wie viele von $10\,000$ zufälligen Baugruppen die Toleranzprüfung bestehen:
+Ein Simulationsskript prüft $10\,000$ deterministisch erzeugte Geometrievarianten parallel auf Maßhaltigkeit:
 
 ```csharp
+var opts = new ParallelOptions { MaxDegreeOfParallelism = 4 };
 int validCount = 0;
-Parallel.For(0, 10_000, i =>
+
+Parallel.For(0, 10_000, opts, i =>
 {
-    if (IsWithinTolerance(i))
+    bool ok = IsWithinTolerance(i);
+    if (ok)
         validCount++;
 });
 ```
 
-Obwohl alle Einzelprüfungen deterministisch sind, liefert `validCount` bei jedem Programmstart unterschiedliche, zu niedrige Werte. Was ist die exakte Ursache und welche Behebung nutzt die Vorlesung?
+Obwohl `IsWithinTolerance(i)` deterministisch arbeitet, liefert `validCount` bei wiederholten Programmläufen schwankende, zu kleine Ganzzahlen. Welche Ursache erklärt dieses Verhalten?
 
 **Antwortoptionen (Single-Choice):**
-* [x] **(100%)** Das Inkrement validCount++ ist eine nicht-atomare Read-Modify-Write-Folge mit Lost Updates; die Lösung ist eine atomare Operation wie Interlocked.Increment.
-  * *Feedback:* Exakt! Mehrere Threads lesen gleichzeitig denselben alten Zählerstand, erhöhen lokal um 1 und überschreiben beim Zurückschreiben gegenseitig ihre Erhöhungen.
-* [ ] (0%) Die Methode Parallel.For beendet alle Worker-Threads vorzeitig nach 50 Millisekunden, weshalb am Ende viele Schleifendurchläufe ausgelassen werden.
-  * *Feedback:* Falsch. Parallel.For blockiert so lange, bis wirklich sämtliche Iterationen von 0 bis 9999 vollständig abgearbeitet wurden.
-* [ ] (0%) In C# werden lokale int-Variablen vom Garbage Collector verschoben, wenn sie innerhalb eines Lambda-Ausdrucks mehr als tausendmal verändert werden.
-  * *Feedback:* Falsch. Der Garbage Collector erzeugt keine Lost Updates; die Ursache ist der ungeschützte gleichzeitige Schreibzugriff mehrerer CPU-Kerne.
-* [ ] (0%) Ein vorangestelltes volatile vor validCount genügt in C#, damit zusammengesetzte Inkremente auf allen Prozessorkernen vollständig atomar ablaufen.
-  * *Feedback:* Falsch. Das Schlüsselwort volatile verhindert nur Compiler-Caching in Registern, macht Lesen-Ändern-Schreiben aber niemals atomar.
+* [x] **(100%)** Das Inkrement zerfällt in Lesen, Addieren und Zurückschreiben, wodurch sich parallele Threads gegenseitig überschreiben.
+  * *Feedback:* Exakt! Bei dieser klassischen Race Condition (Lost Update) überschreiben Threads zwischendurch geänderte Zählerstände mit veralteten Summen.
+* [ ] (0%) Die vier Einträge des ParallelOptions-Objekts teilen sich eine gemeinsame Cache-Line und blockieren damit die Zählervariable.
+  * *Feedback:* Falsch. False Sharing verlangsamt lediglich den Durchsatz durch Cache-Kohärenzverkehr, verfälscht aber niemals die korrekte Endsumme.
+* [ ] (0%) Der Lambda-Ausdruck erfasst validCount zu Beginn als lokale Wertkopie, sodass jeder Thread nur sein eigenes Objekt erhöht.
+  * *Feedback:* Falsch. C# erfasst geschlossene lokale Variablen über eine gemeinsame Referenzklasse im Heap, sodass alle Threads auf dasselbe Feld zugreifen.
+* [ ] (0%) Die Parallel.For-Schleife bricht nach Ablauf eines festen ThreadPool-Zeitbudgets ab und überspringt restliche Iterationen.
+  * *Feedback:* Falsch. Parallel.For wartet ohne Timeout bis zur vollständigen Bearbeitung sämtlicher Indizes von 0 bis 9999.
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Lösung:** `validCount++` zerfällt in Lesen, Addieren und Schreiben. Für reine Zähler nutzt man `Interlocked.Increment(ref validCount)` bzw. noch schneller: einen thread-lokalen Zwischenzähler je Partition mit abschließendem `Interlocked.Add`.
+**Lösung:** `validCount++` ist keine atomare CPU-Anweisung, sondern eine dreistufige Read-Modify-Write-Folge (*Lost Update*). Korrekte Abhilfe schaffen `Interlocked.Increment(ref validCount)` oder noch schneller eine thread-lokale Partitionssumme mit abschließendem `Interlocked.Add`.
 
 ---
 
 ## Frage 8 [Q03_T01_Q8]: Systemanalyse: 2D- vs. 3D-FEM-Fachwerke, Starrkörpermoden & Cholesky *(multichoice, 1.0 Pkt.)*
 
-Welche **zwei** Aussagen zu statischen 2D- und 3D-FEM-Fachwerken sowie zur Cholesky-Zerlegung sind mathematisch zutreffend?
+Welche **zwei** Aussagen zu statischen 2D- und 3D-FEM-Fachwerken sowie den mathematischen Voraussetzungen der Cholesky-Zerlegung treffen zu?
 
 **Antwortoptionen (Multiple-Select):**
-* [x] **(50%)** Während ein freies 2D-Fachwerk 3 Starrkörpermoden besitzt, erfordert ein 3D-Fachwerk mit 6x6-Elementmatrizen die Sperrung aller 6 räumlichen Starrkörpermoden.
-  * *Feedback:* Richtig! In 2D gibt es 2 Translationen plus 1 Drehung (2N = M + r), im 3D-Raum 3 Translationen plus 3 Drehungen (3N = M + r).
-* [x] **(50%)** Nach sauberer Blockpartitionierung auf K_ff ist die reduzierte Steifigkeitsmatrix eines stabil gelagerten Fachwerks symmetrisch positiv definit und per Cholesky lösbar.
-  * *Feedback:* Richtig! Alle freien Freiheitsgrade liefern dann strikt positive Eigenwerte und positive Formänderungsenergie für jede Auslenkung u_f != 0.
-* [ ] (-50%) Die ungelagerte Gesamtsteifigkeitsmatrix K besitzt bereits vor dem Einbau der Auflager nur strikt positive Eigenwerte und ist direkt regulär invertierbar.
-  * *Feedback:* Falsch. Ohne Lagerungen sind Starrkörperbewegungen ohne Dehnung möglich, sodass K singulär ist (3 bzw. 6 Null-Eigenwerte, nur positiv semidefinit).
-* [ ] (-50%) Das topologische Abzählkriterium 2N = M + r hängt direkt von Betrag und Angriffsrichtung der äußeren Lasten F ab und ändert sich bei Verdopplung der Last.
-  * *Feedback:* Falsch. Statische Bestimmtheit ist eine reine Eigenschaft von Knotenanzahl N, Stabanzahl M und Lagerreaktionen r unabhängig von F.
+* [x] **(50%)** Während ein ungelagertes 2D-Fachwerk 3 Starrkörpermoden aufweist, erfordert ein 3D-Modell die Sperrung von 6 Moden.
+  * *Feedback:* Richtig! In 2D bestehen 2 Translationen plus 1 Rotation (2N = M + r), im 3D-Raum dagegen 3 Translationen plus 3 Rotationen (3N = M + r).
+* [x] **(50%)** Nach sauberer Blockpartitionierung ist K_ff bei statisch stabiler Lagerung symmetrisch positiv definit und direkt lösbar.
+  * *Feedback:* Richtig! Jede Auslenkung u_f != 0 erzeugt positive elastische Formänderungsenergie, sodass alle Eigenwerte strikt größer Null sind.
+* [ ] (-50%) Bereits die ungelagerte Gesamtsteifigkeitsmatrix K besitzt strikt positive Eigenwerte und ist direkt regulär invertierbar.
+  * *Feedback:* Falsch. Ohne Auflager erlauben Starrkörperbewegungen Verschiebungen ohne Stabdehnung, weshalb K singulär (nur positiv semidefinit) ist.
+* [ ] (-50%) Das topologische Abzählkriterium 2N = M + r hängt direkt von den Beträgen der äußeren Knotenkraftkomponenten im Lastvektor ab.
+  * *Feedback:* Falsch. Statische Bestimmtheit ist rein geometrisch-topologisch über Knoten N, Stäbe M und Lagerreaktionen r unabhängig vom Lastvektor f definiert.
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Zusammenfassung:** Für eine erfolgreiche Cholesky-Zerlegung $\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^\top$ müssen alle Starrkörpermoden (3 in 2D, 6 in 3D) ohne innere Mechanismen durch nicht-kollineare Auflager gesperrt sein.
-
----
+**Zusammenfassung:** Eine erfolgreiche Cholesky-Faktorisierung $\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^\top$ erfordert die Sperrung sämtlicher Starrkörpermoden (3 in 2D, 6 in 3D) ohne innere kinematische Mechanismen.

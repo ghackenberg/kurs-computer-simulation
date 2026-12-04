@@ -1,4 +1,4 @@
-# Quiz 03 - Test 03 (Vorbereitungstest): SCARA-Pose, 45°-Stabkraft & TPL-Architektur
+# Quiz 03 - Test 03 (Vorbereitungstest): SCARA-Pose, Schrägstab-Normalkraft & TPL-Architektur
 
 **Test-ID:** `Test_03_Vorbereitung`  
 **Kategorie:** `$course$/Quiz_03_Termin_08/Test_03_Vorbereitung`  
@@ -6,144 +6,158 @@
 
 ---
 
-## Frage 1 [Q03_T03_Q1]: SCARA-Kinematik: Horizontale Reichweite x und vertikale Pinolen-Höhe y *(cloze, 2.0 Pkt.)*
+## Frage 1 [Q03_T03_Q1]: SCARA-Kinematik: Horizontale TCP-Koordinaten bei kombinierten Schwenkwinkeln *(cloze, 2.0 Pkt.)*
 
-Ein 4-Achs-SCARA-Roboter besitzt im OpenGL-Szenengraphen die Geometrieabmessungen $H_{\text{Base}} = 0{,}60\,\text{m}$, $L_1 = 1{,}20\,\text{m}$ und $L_2 = 0{,}80\,\text{m}$. In der aktuellen Teach-In-Pose stehen die beiden Schwenkwinkel auf $\theta_1 = +30^\circ$ und $\theta_2 = +60^\circ$, während die vertikale Pinole um $d_3 = 0{,}25\,\text{m}$ nach unten ausgefahren ist.
+Ein 4-Achs-SCARA-Roboter besitzt im rechtshändigen OpenGL-Szenengraphen (`+Y` nach oben als Drehachse der Schwenkgelenke) die Auslegerlängen $L_1 = 1{,}20\,\text{m}$ und $L_2 = 0{,}80\,\text{m}$ bei einer Sockelhöhe $H_{\text{Base}} = 0{,}60\,\text{m}$. In der aktuellen Teach-In-Pose betragen die Gelenkwinkel $\theta_1 = +30^\circ$ und $\theta_2 = +15^\circ$, während die Pinole um $d_3 = 0{,}25\,\text{m}$ nach unten ausgefahren ist.
 
-**a)** Berechnen Sie die globale X-Koordinate $x_{\text{TCP}}$ des Greifers in **Metern** (auf drei Nachkommastellen gerundet): {1:NUMERICAL:=1.039:0.01#Exakt! x = 1.20 * cos(30°) + 0.80 * cos(30° + 60°) = 1.20 * 0.8660 + 0.80 * 0 = 1.039 m.~%50%1.439:0.01#Teilpunkte: Sie haben cos(60°) statt cos(theta_1 + theta_2) = cos(90°) gerechnet (relativer Winkel statt Summenwinkel).~%50%0.6:0.01#Teilpunkte: Sie haben sin(30°) = 0.5 statt cos(30°) für die X-Komponente verwendet.}
+**a)** Berechnen Sie die globale X-Koordinate $x_{\text{TCP}}$ des Greifers in **Metern** (auf drei Nachkommastellen gerundet): {1:NUMERICAL:=1.605:0.005#Exakt! x_TCP = 1.20 * cos(30°) + 0.80 * cos(30° + 15°) = 1.0392 + 0.5657 = 1.605 m.~%50%1.812:0.005#Teilpunkte: Sie haben für den zweiten Arm cos(15°) statt des Summenwinkels cos(theta_1 + theta_2) = cos(45°) eingesetzt.~%50%1.166:0.005#Teilpunkte: 1.166 m verwendet den Sinus statt des Cosinus für die X-Komponente.}
 
-**b)** Berechnen Sie die globale OpenGL-Höhenkoordinate $y_{\text{TCP}}$ des Greifers in **Metern**: {1:NUMERICAL:=0.35:0.01#Richtig! y = H_Base - d_3 = 0.60 - 0.25 = 0.35 m.~%50%0.85:0.01#Teilpunkte: Vorzeichenfehler! Da die Pinole nach unten (-Y) ausfährt, gilt H_Base - d_3 statt H_Base + d_3.}
+**b)** Berechnen Sie die globale Z-Koordinate $z_{\text{TCP}}$ des Greifers in **Metern** (inklusive Vorzeichen, auf drei Nachkommastellen gerundet): {1:NUMERICAL:=-1.166:0.005#Richtig! Im rechtshändigen OpenGL-System gilt z_TCP = -(1.20 * sin(30°) + 0.80 * sin(45°)) = -(0.6000 + 0.5657) = -1.166 m.~%50%1.166:0.005#Teilpunkte: Betrag korrekt, aber Vorzeichenfehler! Eine positive Drehung um +Y schwenkt +X in Richtung -Z.~%50%-0.807:0.005#Teilpunkte: Sie haben für Arm 2 den Relativwinkel sin(15°) statt des Summenwinkels sin(45°) verwendet.}
 
 
 **Musterherleitung & Gesamt-Feedback:**
 
 **Musterherleitung:**
 
-  * **X-Koordinate (Vorwärtskinematik):** $x_{\text{TCP}} = L_1\cos\theta_1 + L_2\cos(\theta_1 + \theta_2) = 1{,}20\cos(30^\circ) + 0{,}80\cos(90^\circ) = 1{,}20 \cdot 0{,}8660 + 0 = 1{,}039\,\text{m}$.
+  * **Absolute Ausrichtung des zweiten Arms:** $\theta_1 + \theta_2 = 30^\circ + 15^\circ = 45^\circ$.
 
-  * **Y-Koordinate (Vertikalhub nach unten):** $y_{\text{TCP}} = H_{\text{Base}} - d_3 = 0{,}60\,\text{m} - 0{,}25\,\text{m} = 0{,}35\,\text{m}$.
+  * **X-Koordinate:** $x_{\text{TCP}} = L_1\cos\theta_1 + L_2\cos(\theta_1 + \theta_2) = 1{,}20\cos(30^\circ) + 0{,}80\cos(45^\circ) = 1{,}0392 + 0{,}5657 = 1{,}605\,\text{m}$.
+
+  * **Z-Koordinate (rechtshändig um `+Y`):** $z_{\text{TCP}} = -\big(L_1\sin\theta_1 + L_2\sin(\theta_1 + \theta_2)\big) = -(1{,}20\sin(30^\circ) + 0{,}80\sin(45^\circ)) = -(0{,}6000 + 0{,}5657) = -1{,}166\,\text{m}$.
 
 ---
 
-## Frage 2 [Q03_T03_Q2]: 2D-FEM Post-Processing: Normalkraft aus Knotenverschiebung unter 45 Grad *(numerical, 1.5 Pkt.)*
+## Frage 2 [Q03_T03_Q2]: 2D-FEM Post-Processing: Stabnormalkraft aus beidseitigen Knotenverschiebungen *(numerical, 1.5 Pkt.)*
 
-Ein schräger Fachwerkstab ist unter $\alpha = 45^\circ$ geneigt ($\cos 45^\circ = \sin 45^\circ = \frac{1}{\sqrt{2}} \approx 0{,}7071$) und hat die unverformte Länge $L = 2{,}0\,\text{m}$, den Elastizitätsmodul $E = 200\,\text{GPa}$ sowie die Querschnittsfläche $A = 2{,}0\,\text{cm}^2 = 2{,}0 \cdot 10^{-4}\,\text{m}^2$. Die Cholesky-Lösung liefert am Startknoten $1$ die Verschiebung $\vec{u}_1 = (0;\; 0)^\top$ und am Endknoten $2$ die Verschiebung $\vec{u}_2 = (1{,}414\,\text{mm};\; 1{,}414\,\text{mm})^\top$ (entsprechend $\sqrt{2}\,\text{mm}$ in X- und Y-Richtung).
+Ein gerader Stahl-Fachwerkstab ($E = 200\,\text{GPa}$, Querschnittsfläche $A = 2{,}5\,\text{cm}^2$) verläuft von Knoten $1$ bei $(0{,}0;\; 0{,}0)\,\text{m}$ zu Knoten $2$ bei $(3{,}0;\; 4{,}0)\,\text{m}$. Die statische FEM-Lösung liefert an beiden Knoten die Verschiebungen $\vec{u}_1 = (+0{,}5;\; -1{,}0)^\top\,\text{mm}$ und $\vec{u}_2 = (+2{,}5;\; +1{,}5)^\top\,\text{mm}$.
 
-Berechnen Sie die axiale Stabnormalkraft $N$ in **Kilonewton ($\text{kN}$)** (Zug positiv).
+Berechnen Sie die axiale Stabnormalkraft $N$ in **Kilonewton ($\text{kN}$)** (inklusive Vorzeichen).
 
 **Automatische Bewertung & Teilpunkte (`numerical`):**
-* **Wert `40.0` (± `0.2`) → 100%:** Exakt! DeltaL = 0.7071 * 1.414 mm + 0.7071 * 1.414 mm = 2.0 mm = 0.002 m; N = (2e11 * 2e-4 / 2.0) * 0.002 = 40000 N = 40.0 kN.
-* **Wert `40000` (± `200`) → 50%:** Teilpunkte: 40000 N ist die Normalkraft in Newton statt in Kilonewton (40.0 kN).
-* **Wert `28.28` (± `0.2`) → 50%:** Teilpunkte: Sie haben nur eine Koordinatenkomponente oder ohne Projektion gerechnet statt beide Anteile in Stabrichtung aufzusummieren.
+* **Wert `32.0` (± `0.1`) → 100%:** Exakt! Mit L = 5.0 m, c = 0.6, s = 0.8 gilt DeltaL = 0.6*(2.5 - 0.5) + 0.8*(1.5 - (-1.0)) = 3.2 mm und k = 10 MN/m, also N = +32.0 kN.
+* **Wert `-32.0` (± `0.1`) → 50%:** Teilpunkte: Betrag korrekt, aber Sie haben (u_1 - u_2) statt (u_2 - u_1) gebildet und damit Zug als Druck gewertet.
+* **Wert `32000` (± `10`) → 50%:** Teilpunkte: 32000 ist die Normalkraft in Newton statt in Kilonewton (+32.0 kN).
+* **Wert `31.0` (± `0.1`) → 50%:** Teilpunkte: Sie haben die Richtungskomponenten c = dx/L und s = dy/L bei der Projektion vertauscht (0.8*2.0 + 0.6*2.5 = 3.1 mm).
 
 **Musterherleitung & Gesamt-Feedback:**
 
 **Musterherleitung:**
 
-1. Projektion der Relativverschiebung auf die Stabachse: $\Delta L = c(u_{x2} - u_{x1}) + s(u_{y2} - u_{y1}) = \frac{1}{\sqrt{2}}\sqrt{2}\,\text{mm} + \frac{1}{\sqrt{2}}\sqrt{2}\,\text{mm} = 2{,}0\,\text{mm} = 0{,}002\,\text{m}$.
+1. Geometrie und Steifigkeit: $L = \sqrt{3^2 + 4^2} = 5{,}0\,\text{m}$, Einheitsvektor $\vec{n} = (c;\; s)^\top = (0{,}6;\; 0{,}8)^\top$, Federsteifigkeit $k = \frac{2{,}0 \cdot 10^{11}\,\text{N/m}^2 \cdot 2{,}5 \cdot 10^{-4}\,\text{m}^2}{5{,}0\,\text{m}} = 10{,}0\,\text{MN/m}$.
 
-2. Axiale Normalkraft: $N = \frac{E \cdot A}{L} \cdot \Delta L = \frac{2{,}0\cdot 10^{11} \cdot 2{,}0\cdot 10^{-4}}{2{,}0} \cdot 0{,}002\,\text{N} = 2{,}0\cdot 10^7 \cdot 0{,}002 = 40\,000\,\text{N} = +40{,}0\,\text{kN}$ (Zug).
+2. Axiale Dehnung und Normalkraft: $\Delta L = 0{,}6\,(2{,}5 - 0{,}5) + 0{,}8\,(1{,}5 - (-1{,}0)) = 1{,}2 + 2{,}0 = +3{,}2\,\text{mm} = 0{,}0032\,\text{m} \implies N = 10^7\,\text{N/m} \cdot 0{,}0032\,\text{m} = +32\,000\,\text{N} = +32{,}0\,\text{kN}$.
 
 ---
 
-## Frage 3 [Q03_T03_Q3]: C#-Code-Tracing: Benchmark-Auswertung in `ParallelRunner` *(numerical, 1.5 Pkt.)*
+## Frage 3 [Q03_T03_Q3]: C#-Code-Tracing: Gedrosselte Fortschrittsmeldung in `ParticleField` *(numerical, 1.5 Pkt.)*
 
-In einem Multi-Core-Benchmark werden sequentielle Laufzeit `t1` und parallele Laufzeit `tp` auf `p = 6` Kernen nach dem JIT-Warmup gemessen:
+In einer gekoppelten Partikelsimulation (`ParticleField`) wird die UI-Fortschrittsmeldung per Modulo-Prüfung gedrosselt und der Endschritt zusätzlich erzwungen:
 
 ```csharp
-double t1 = 120.0; // ms auf 1 Kern
-double tp = 40.0;  // ms auf 6 Kernen
-int p = 6;
-double speedup = t1 / tp;
-double efficiencyPercent = (speedup / p) * 100.0;
+int totalSteps = 12;
+int reports = 0;
+double progressSum = 0.0;
+
+for (int step = 1; step <= totalSteps; step++)
+{
+    field.StepSequential(0.01);
+    if (step % 5 == 0 || step == totalSteps)
+    {
+        reports++;
+        progressSum += ((double)step / totalSteps) * 100.0;
+    }
+}
+
+double checkSum = reports * 100.0 + progressSum;
 ```
 
-Welchen exakten numerischen Wert (in Prozent) besitzt die Variable `efficiencyPercent`?
+Welchen exakten numerischen Wert besitzt `checkSum` nach Ablauf der Schleife?
 
 **Automatische Bewertung & Teilpunkte (`numerical`):**
-* **Wert `50.0` (± `0.1`) → 100%:** Richtig! speedup = 120.0 / 40.0 = 3.0; efficiencyPercent = (3.0 / 6) * 100.0 = 50.0 %.
-* **Wert `3.0` (± `0.05`) → 50%:** Teilpunkte: 3.0 ist nur der Speedup S(6) ohne Division durch die Kernanzahl p = 6 und Prozent-Umrechnung.
-* **Wert `0.5` (± `0.01`) → 50%:** Teilpunkte: 0.5 ist die Effizienz als Dezimalwert statt in Prozent (50.0 %).
+* **Wert `525.0` (± `0.1`) → 100%:** Richtig! Gemeldet wird bei step = 5, 10 und 12 (reports = 3); progressSum = (5 + 10 + 12)/12 * 100 = 225.0, somit checkSum = 300.0 + 225.0 = 525.0.
+* **Wert `325.0` (± `0.1`) → 50%:** Teilpunkte: Sie haben die Zusatzbedingung step == totalSteps am Schleifenende übersehen (nur step = 5 und 10 -> reports = 2, progressSum = 125.0).
+* **Wert `400.0` (± `0.1`) → 50%:** Teilpunkte: 400.0 ergibt sich bei fehlerhafter C#-Ganzzahldivision step / totalSteps ohne (double)-Cast (0 + 0 + 100 = 100.0 plus 300.0).
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Musterherleitung:** Aus $S(6) = \frac{T_1}{T_6} = \frac{120{,}0}{40{,}0} = 3{,}0$ ergibt sich die parallele Effizienz $E(6) = \frac{3{,}0}{6} = 0{,}50 = 50{,}0\,\%$.
+**Musterherleitung:** Die `if`-Bedingung greift genau dreimal bei `step = 5`, `step = 10` und beim Endschritt `step = 12` (`reports = 3`). Damit summieren sich die Prozentwerte auf `progressSum = (5/12 + 10/12 + 12/12) * 100 = (27/12) * 100 = 225.0`, und `checkSum = 3 * 100.0 + 225.0 = 525.0`.
 
 ---
 
 ## Frage 4 [Q03_T03_Q4]: C#-Code-Lückentext: Stabnormalkraft in `TrussElement.ComputeNormalForce` *(gapselect, 1.0 Pkt.)*
 
-Vervollständigen Sie die FEM-Post-Processing-Methode `ComputeNormalForce` für einen 2D-Fachwerkstab (mit Einheitsrichtungsvektor `(c, s)`):
+Vervollständigen Sie die Implementierung von `ComputeNormalForce` für ein 2D-Fachwerkelement (mit Einheitsrichtungsvektor `(c, s)` von `Node1` zu `Node2`):
 
 ```csharp
 public double ComputeNormalForce(Vector<double> u)
 {
     var (c, s) = Direction;
     double dux = u[Node2.DofX] - u[Node1.DofX];
-    double duy = u[Node2.DofY] - u[Node1.DofY];
-    double deltaL = c * [[1]] + s * duy;
-    return [[2]] * Area * deltaL / [[3]];
+    double duy = [[1]] - u[Node1.DofY];
+    double deltaL = c * dux + s * duy;
+    double strain = deltaL / [[2]];
+    return YoungsModulus * [[3]] * strain;
 }
 ```
 
 **Dropdown-Optionen (`gapselect`):**
-* `[[1]]` (Gruppe 1): `dux`
-* `[[2]]` (Gruppe 2): `YoungsModulus`
-* `[[3]]` (Gruppe 3): `Length`
-* `[[4]]` (Gruppe 1): `duy`
-* `[[5]]` (Gruppe 1): `Length`
-* `[[6]]` (Gruppe 2): `Node1.DofX`
-* `[[7]]` (Gruppe 2): `u.L2Norm()`
-* `[[8]]` (Gruppe 3): `Area`
-* `[[9]]` (Gruppe 3): `c`
+* `[[1]]` (Gruppe 1): `u[Node2.DofY]`
+* `[[2]]` (Gruppe 2): `Length`
+* `[[3]]` (Gruppe 3): `Area`
+* `[[4]]` (Gruppe 1): `u[Node1.DofX]`
+* `[[5]]` (Gruppe 1): `u[Node2.DofX]`
+* `[[6]]` (Gruppe 2): `Area`
+* `[[7]]` (Gruppe 2): `YoungsModulus`
+* `[[8]]` (Gruppe 3): `Length`
+* `[[9]]` (Gruppe 3): `deltaL`
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Erklärung:** Die Längenänderung $\Delta L$ ergibt sich aus dem Skalarprodukt $\vec{n}^\top (\vec{u}_2 - \vec{u}_1) = c \cdot \text{dux} + s \cdot \text{duy}$. Über das Hooke'sche Gesetz folgt $N = E \cdot A \cdot \frac{\Delta L}{L}$.
+**Erklärung:** Die relative Y-Verschiebung lautet `u[Node2.DofY] - u[Node1.DofY]`. Aus der Längenänderung `deltaL` folgt die Dehnung `strain = deltaL / Length`, und das Hooke'sche Gesetz $\sigma = E \cdot \varepsilon$ ergibt multipliziert mit dem Querschnitt `Area` die Normalkraft $N = E \cdot A \cdot \varepsilon$.
 
 ---
 
-## Frage 5 [Q03_T03_Q5]: Konzept-Zuordnung: Asynchrone WPF- und TPL-Bausteine (Kapitel 06) *(matching, 1.0 Pkt.)*
+## Frage 5 [Q03_T03_Q5]: Konzept-Zuordnung: Fehlerbilder & TPL-Mechanismen (Kapitel 06) *(matching, 1.0 Pkt.)*
 
-Ordnen Sie den vier Anforderungen einer reaktiven Multi-Core-WPF-Simulation jeweils den geeigneten .NET-Mechanismus zu (beachten Sie die zwei Überhang-Distraktoren).
+Ordnen Sie den vier Fehlerbildern einer mehrkernigen WPF-Partikelsimulation jeweils die passende technische Lösung aus Kapitel 06 zu (beachten Sie zwei Überhang-Distraktoren).
 
 **Zuordnungspaare & Überhang-Distraktoren (`matching`):**
-* Lange Parallelrechnung aus einem Click-Handler auslagern, um das Einfrieren der GUI zu verhindern $\to$ **await Task.Run(...) in einer async void Event-Methode**
-* Thread-sichere, gedrosselte Fortschrittsmeldung vom Worker an die ProgressBar ohne WPF-Kopplung $\to$ **IProgress<T> mit new Progress<T>(...) aus dem UI-Thread**
-* Sauberer, kooperativer Abbruch einer laufenden Berechnung durch den Benutzer ohne Datenkorruption $\to$ **CancellationTokenSource mit token.ThrowIfCancellationRequested()**
-* Konfliktfreie Zufallszahlen in einer Parallel.For-Schleife ohne Zustandskorruption auf System.Random $\to$ **ThreadLocal<Random> mit eindeutigem Seed oder Random.Shared**
-* *(Überhang-Distraktor)* $\to$ Thread.Abort() unmittelbar beim Klick auf den Abbrechen-Button
-* *(Überhang-Distraktor)* $\to$ Ungefiltertes Dispatcher.Invoke() in jedem einzelnen Partikelschritt
+* Das Simulationsfenster friert beim Starten einer langen Berechnung vollständig ein und verarbeitet keine Klicks mehr $\to$ **Auslagern der Rechenschleife mit await Task.Run(...) in den ThreadPool**
+* Ein Hintergrund-Thread löst beim Schreiben auf eine Statusanzeige eine InvalidOperationException wegen Thread-Affinität aus $\to$ **Entkoppelte Rückmeldung über IProgress<T> mit Instanziierung im UI-Thread**
+* Ein abgebrochener Simulationslauf hinterlässt halbfertige Zustände, weil der Worker abrupt von außen beendet werden soll $\to$ **Kooperative Prüfung mittels CancellationTokenSource und OperationCanceledException**
+* Parallele Monte-Carlo-Läufe korrumpieren einen gemeinsam genutzten Zufallsgenerator lautlos zu dauerhaften Nullwerten $\to$ **Thread-isolierte Instanzen via ThreadLocal<Random> oder Random.Shared**
+* *(Überhang-Distraktor)* $\to$ Synchrones lock-Objekt auf das gesamte Partikel-Array in jedem Einzelschritt
+* *(Überhang-Distraktor)* $\to$ Ungedrosselte Fortschrittsmeldungen pro Partikel in einer Millionen-Schleife
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Lösung:** `Task.Run` befreit den STA-Dispatcher, `IProgress<T>` hält den Worker testbar und WPF-frei, `CancellationToken` bricht sauber kooperativ ab und `ThreadLocal<Random>` bzw. `Random.Shared` schützen vor korrupten Zufallsgeneratoren.
+**Lösung:** `Task.Run` hält den UI-Dispatcher reaktionsfähig, `IProgress<T>` entkoppelt Status-Updates ohne WPF-Abhängigkeit im Kernmodell, `CancellationTokenSource` garantiert geordneten kooperativen Abbruch und `ThreadLocal<Random>`/`Random.Shared` beseitigen Race Conditions auf dem Zufallszustand.
 
 ---
 
 ## Frage 6 [Q03_T03_Q6]: Numerische Lineare Algebra: Cholesky-Zerlegung vs. allgemeine LU-Zerlegung *(multichoice, 1.0 Pkt.)*
 
-Warum ist die Cholesky-Zerlegung $\mathbf{K}_{ff} = \mathbf{L}\mathbf{L}^\top$ das Standardverfahren für elastische FEM-Steifigkeitsmatrizen gegenüber einer allgemeinen LU-Zerlegung $\mathbf{A} = \mathbf{L}\mathbf{U}$?
+Aus welchem wesentlichen numerischen Grund wird für das partitionierte statische FEM-System $\mathbf{K}_{ff}\mathbf{u}_f = \mathbf{f}_f$ eine Cholesky-Faktorisierung statt einer allgemeinen LU-Zerlegung eingesetzt?
 
 **Antwortoptionen (Single-Choice):**
-* [x] **(100%)** Sie halbiert Rechenaufwand und Speicherbedarf durch Ausnutzen der Symmetrie und arbeitet bei SPD-Matrizen stabil ohne Zeilenpivotisierung.
-  * *Feedback:* Richtig! Cholesky benötigt ca. (1/3)*n^3 Operationen statt (2/3)*n^3 bei LU, speichert nur L statt L und U und erkennt fehlende positive Definitheit direkt am Radikanden <= 0.
-* [ ] (0%) Sie löst auch beliebig unsymmetrische und rechteckige Matrizen ohne vorherige Blockpartitionierung automatisch durch iterative Näherung.
-  * *Feedback:* Falsch. Cholesky ist ein direkter Löser und setzt zwingend eine quadratische, symmetrische und positiv definite (SPD) Matrix voraus.
-* [ ] (0%) Sie reduziert das Lösen großer Gleichungssysteme stets auf lineare Komplexität O(n), sodass sich die Rechenzeit bei doppelter Knotenanzahl nur verdoppelt.
-  * *Feedback:* Falsch. Auch Cholesky skaliert bei dichten Matrizen kubisch O(n^3) (mit Faktor 1/3 statt 2/3 bei LU); erst Vorwärts-/Rückwärtseinsetzen bei bestehender Faktorisierung skaliert mit O(n^2).
-* [ ] (0%) Sie ersetzt in C# alle langsamen 64-Bit-double-Operationen durch ganzzahlige Bit-Shifts und benötigt deshalb keine Gleitkommaeinheit der CPU.
-  * *Feedback:* Falsch. Cholesky rechnet regulär mit double-Gleitkommazahlen inklusive Quadratwurzeln auf den Hauptdiagonalelementen.
+* [x] **(100%)** Durch Ausnutzung der Symmetrie von K_ff sinkt der Rechenaufwand auf rund ein Drittel von LU und Zeilenpivotisierung entfällt.
+  * *Feedback:* Richtig! Cholesky benötigt bei dichten Matrizen ca. (1/3)*n^3 Operationen (gegenüber (2/3)*n^3 bei LU), speichert nur L und erkennt Singularitäten direkt am Radikanden <= 0.
+* [ ] (0%) Sie reduziert auch bei vollbesetzten Steifigkeitsmatrizen die Faktorisierungszeit von kubischer auf quadratische Komplexität.
+  * *Feedback:* Falsch. Die Cholesky-Zerlegung selbst bleibt O(n^3); erst das nachfolgende Vorwärts- und Rückwärtseinsetzen skaliert mit O(n^2).
+* [ ] (0%) Sie faktorisiert ebenso rechteckige Matrizen überbestimmter idealer Fachwerke ohne vorherige Separation der Lagerzeilen.
+  * *Feedback:* Falsch. Cholesky verlangt zwingend eine quadratische, symmetrische und positiv definite (SPD) Teilmatrix K_ff nach der Blockpartitionierung.
+* [ ] (0%) Durch eine interne Umsortierung der Freiheitsgrade überführt sie jedes ebene Tragwerk vorab auf eine Bandbreite von höchstens zwei.
+  * *Feedback:* Falsch. Die Bandbreite hängt von der Netztopologie und Knotennummerierung ab; eine dichte Matrix besitzt keine feste Bandbreite von zwei.
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Begründung:** Bei symmetrisch positiv definiten Systemmatrizen ist $\mathbf{U} = \mathbf{L}^\top$. Dadurch halbiert sich die Zahl der Gleitkommaoperationen ($\frac{1}{3}n_f^3$ statt $\frac{2}{3}n_f^3$), und Zeilenvertauschungen (Pivotisierung) sind mathematisch nicht erforderlich.
+**Begründung:** Da $\mathbf{K}_{ff}$ symmetrisch positiv definit (SPD) ist, gilt $\mathbf{U} = \mathbf{L}^\top$. Dadurch halbiert sich sowohl der Speicherbedarf als auch die Anzahl der Gleitkommaoperationen ($\frac{1}{3}n_f^3$ gegenüber $\frac{2}{3}n_f^3$ bei LU), während auf numerische Pivotisierung verzichtet werden kann.
 
 ---
 
-## Frage 7 [Q03_T03_Q7]: C#-Bug-Diagnose: Vergessener MatrixMode-Wechsel in `OpenGlView_Resized` *(multichoice, 1.0 Pkt.)*
+## Frage 7 [Q03_T03_Q7]: C#-Code-Diagnose: Verschwindende 3D-Szene nach Fenster-Resize *(multichoice, 1.0 Pkt.)*
 
-In einer SharpGL-Anwendung sieht der Event-Handler beim Vergrößern des Fensters wie folgt aus:
+In einer `SharpGL`-WPF-Anwendung wird nach dem Ändern der Fenstergröße beim anschließenden Rendern plötzlich keine Geometrie mehr im Viewport angezeigt:
 
 ```csharp
 private void OpenGlView_Resized(object sender, OpenGLRoutedEventArgs args)
@@ -154,42 +168,51 @@ private void OpenGlView_Resized(object sender, OpenGLRoutedEventArgs args)
     double aspect = OpenGlView.ActualWidth / Math.Max(OpenGlView.ActualHeight, 1.0);
     gl.Perspective(45.0, aspect, 0.1, 100.0);
 }
+
+private void OpenGlView_OpenGLDraw(object sender, OpenGLRoutedEventArgs args)
+{
+    var gl = args.OpenGL;
+    gl.Clear(OpenGL.GL_COLOR_BUFFER_BIT | OpenGL.GL_DEPTH_BUFFER_BIT);
+    gl.LoadIdentity();
+    _camera.Apply(gl);
+    _rootNode.Render(gl);
+}
 ```
 
-Wenn im nachfolgenden Zeichencode `gl.MatrixMode(OpenGL.GL_MODELVIEW)` versehentlich ebenfalls fehlt, bricht die komplette 3D-Szene zusammen oder verschwindet nach einem Fenster-Resize. Warum?
+Welche exakte Zustandsursache führt zum Verschwinden der gesamten 3D-Szene?
 
 **Antwortoptionen (Single-Choice):**
-* [x] **(100%)** OpenGL bleibt im Projektions-Modus, sodass nachfolgende LookAt- und Szenengraph-Transformationen in GL_PROJECTION statt in GL_MODELVIEW geschrieben werden.
-  * *Feedback:* Exakt! Da OpenGL eine Zustandsmaschine ist, bleibt GL_PROJECTION aktiv, bis explizit wieder auf gl.MatrixMode(OpenGL.GL_MODELVIEW) umgeschaltet wird.
-* [ ] (0%) Der Aufruf gl.Perspective löscht jedes Mal den gesamten Inhalt des Depth Buffers und deaktiviert dauerhaft alle aktiven Lichtquellen der Szene.
-  * *Feedback:* Falsch. gl.Perspective multipliziert nur eine Projektionsmatrix auf den aktiven Stack und verändert weder Z-Buffer noch Lichtzustände.
-* [ ] (0%) Das Seitenverhältnis aspect muss in OpenGL stets kleiner als 1.0 sein, weshalb ein breites Querformatfenster zu einer Division durch Null führt.
-  * *Feedback:* Falsch. Bei normalen Breitbildfenstern (z. B. 16:9) ist aspect > 1.0 völlig korrekt und regulär vorgesehen.
-* [ ] (0%) Die Methode OpenGlView_Resized wird von WPF in einem separaten Hintergrund-Thread ausgeführt und sperrt den Zugriff auf die ModelView-Matrix.
-  * *Feedback:* Falsch. Die UI-Events OpenGLInitialized, Resized und OpenGLDraw laufen alle nacheinander auf dem WPF-UI-Thread.
+* [x] **(100%)** Der aktive Matrix-Modus bleibt auf GL_PROJECTION stehen, sodass LoadIdentity und Kameraaufruf in Draw die Projektionsmatrix überschreiben.
+  * *Feedback:* Exakt! Da weder am Ende von Resized noch zu Beginn von OpenGLDraw auf GL_MODELVIEW umgeschaltet wird, löscht gl.LoadIdentity() die Perspektivmatrix.
+* [ ] (0%) Die Methode gl.Perspective multipliziert die neue Projektion auf eine ungelöschte View-Matrix und kippt damit die Sichtpyramide aus dem Raum.
+  * *Feedback:* Falsch. Unmittelbar vor gl.Perspective wird gl.LoadIdentity() im Projektions-Stack aufgerufen; erst das fehlende Umschalten auf GL_MODELVIEW zerstört die Projektion.
+* [ ] (0%) Bei einem Querformatfenster wird das Seitenverhältnis aspect größer als eins, was bei 45 Grad Öffnungswinkel zu einer nahen Clipping-Abschneidung führt.
+  * *Feedback:* Falsch. Für übliche Breitbildfenster gilt aspect > 1.0 völlig regulär und passt lediglich den horizontalen Bildausschnitt an das Fenster an.
+* [ ] (0%) Das Resize-Ereignis läuft in WPF auf einem separaten Render-Thread ab und leert beim Verlassen den gemeinsamen Depth Buffer des Hauptfensters.
+  * *Feedback:* Falsch. Alle SharpGL-Events laufen auf demselben UI-Thread; außerdem verstellt Resized hier keinen Tiefenpuffer, sondern lässt den MatrixMode im Projektionszustand.
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Lösung:** Am Ende von `OpenGlView_Resized` (und zu Beginn von `OpenGLDraw`) schaltet man sicherheitshalber immer sofort mit `gl.MatrixMode(OpenGL.GL_MODELVIEW)` in den ModelView-Modus zurück.
+**Lösung:** OpenGL ist eine Zustandsmaschine. Am Ende von `OpenGlView_Resized` (und defensiv am Anfang von `OpenGlView_OpenGLDraw`) muss zwingend `gl.MatrixMode(OpenGL.GL_MODELVIEW);` stehen, bevor `gl.LoadIdentity()` und `_camera.Apply(gl)` ausgeführt werden.
 
 ---
 
 ## Frage 8 [Q03_T03_Q8]: Systemanalyse: WPF Thread-Affinität & Fortschritts-Drosselung *(multichoice, 1.0 Pkt.)*
 
-Welche **zwei** Regeln müssen bei der Kommunikation zwischen parallelen Hintergrundberechnungen (`Task.Run`) und der WPF-Benutzeroberfläche zwingend eingehalten werden?
+Welche **zwei** architektonischen Vorgaben sind bei der Kopplung einer parallelen `Task.Run`-Simulation mit einer WPF-Oberfläche einzuhalten?
 
 **Antwortoptionen (Multiple-Select):**
-* [x] **(50%)** Direkte Schreibzugriffe auf UI-Elemente wie ProgressBar.Value oder WriteableBitmap aus einem Worker-Thread werfen sofort eine InvalidOperationException.
-  * *Feedback:* Richtig! WPF erzwingt strenge STA-Thread-Affinität: Nur der erstellende UI-Dispatcher-Thread darf auf Controls zugreifen.
-* [x] **(50%)** Meldungen über `IProgress<T>` müssen im Worker zeitlich oder per Modulo-Schritt gedrosselt werden, um den UI-Dispatcher nicht durch tausende Events zu überfluten.
-  * *Feedback:* Richtig! Ungedrosseltes progress.Report() in jedem der Millionen Schritte verstopft die Windows-Message-Queue und lässt die UI einfrieren.
-* [ ] (-50%) Die Simulationsmethode im Worker sollte in jeder inneren Schleifeniteration direkt synchron Dispatcher.Invoke() aufrufen, um maximale Skalierung auf 16 Kernen zu erzielen.
-  * *Feedback:* Falsch. Synchrones Dispatcher.Invoke() bremst parallele Threads extrem aus (Serialisierung auf den einen UI-Thread) und koppelt die Physik hart an WPF.
-* [ ] (-50%) Jeder Button-Click-Handler darf ausschließlich als blockierende void-Methode ohne async und await implementiert werden, da sonst die Thread-ID verfälscht wird.
-  * *Feedback:* Falsch. Gerade async void BtnStart_Click mit await Task.Run(...) ist das empfohlene Muster, damit die UI während der Berechnung bedienbar bleibt.
+* [x] **(50%)** Direkte Schreibzugriffe aus einem Worker-Thread auf UI-Steuerelemente wie ProgressBar.Value lösen durch STA-Bindung eine InvalidOperationException aus.
+  * *Feedback:* Richtig! Nur der UI-Dispatcher-Thread besitzt Eigentumsrecht an WPF-Controls; Hintergrund-Threads benötigen Entkopplung über IProgress<T>.
+* [x] **(50%)** Statusmeldungen über IProgress<T> müssen im Worker durch Modulo oder Zeitintervall gedrosselt werden, damit die UI-Message-Queue nicht überlastet wird.
+  * *Feedback:* Richtig! Hunderttausende ungefilterte Report()-Aufrufe pro Sekunde blockieren die Ereigniswarteschlange und machen die Oberfläche unbedienbar.
+* [ ] (-50%) Die physikalische Schrittschleife im Worker sollte pro Iteration synchron Dispatcher.Invoke aufrufen, um Thread-Wechsel zwischen den Kernen zu minimieren.
+  * *Feedback:* Falsch. Synchrones Dispatcher.Invoke serialisiert alle parallelen Threads auf den einen UI-Thread und zerstört die Trennung von Logik und GUI.
+* [ ] (-50%) Ein Start-Click-Handler darf kein async und await verwenden, weil jede asynchrone Fortsetzung nach Task.Run die UI-Elemente für andere Threads öffnet.
+  * *Feedback:* Falsch. Gerade async void mit await Task.Run(...) kehrt nach dem Hintergrundlauf sauber in den SynchronizationContext des UI-Threads zurück.
 
 **Musterherleitung & Gesamt-Feedback:**
 
-**Zusammenfassung:** Saubere UI-Entkopplung nutzt `async`/`await` + `Task.Run` im Click-Handler (inkl. Button-Sperre gegen Doppelklick), gedrosseltes `IProgress<T>` für Status-Updates und `CancellationToken` für den Abbruch.
+**Zusammenfassung:** Saubere WPF-TPL-Architektur entkoppelt das Rechenmodell vollständig von WPF-Typen: Der UI-Handler nutzt `async`/`await` + `Task.Run`, während der Worker lediglich gedrosselt über `IProgress<T>` berichtet und kooperativ auf `CancellationToken` reagiert.
 
 ---
